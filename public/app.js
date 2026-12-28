@@ -231,7 +231,7 @@ function askPin() {
 
 // ---------- Colocación ----------
 function layout() {
-  const n = S.items.length, asp = $('stage').clientWidth / $('stage').clientHeight, inXR = !!xr.session;
+  const n = S.items.length, asp = $('stage').clientWidth / $('stage').clientHeight, inXR = !!xr.session || look.on;
   if (!n) return;
   const cols = inXR ? Math.min(5, n) : Math.max(2, Math.min(5, Math.round(Math.sqrt(n * Math.max(.6, asp - .5)) * 1.02))), rows = Math.ceil(n / cols);
   const wide = asp > 1.05, side = Math.max(.8, Math.min(1.25, rows * .3)); // en pantalla: proyecto a la izquierda, o arriba si es estrecha
@@ -262,10 +262,10 @@ const toggleSpin = () => { S.spin = !S.spin; store.set('spin', S.spin); render()
 function step(dt) {
   const e = 1 - Math.exp(-dt * 7);
   for (const it of all()) {
-    const on = S.sel === it, inXR = !!xr.session, big = it.hero && it.realSize && inXR;
-    const goal = on && !inXR ? [0, .02, it.hero ? -1.4 : -1.1] : it.moved || (big ? [0, xr.floor + it.c.size[1] / 2000 * it.k, -it.c.size[2] / 2000 * it.k - 1.3] : on && !it.hero ? SELPOS : it.home);
-    const base = it.realSize || (S.real && !it.hero) ? Math.max(...it.c.size) / 1000 : it.hero ? on && !inXR ? .72 : it.side : on ? inXR ? .3 : .5 : .22;
-    let s = base * it.k; if (S.sel && !on && !it.drag && !(S.sel.hero && inXR)) s *= inXR ? .45 : .001;
+    const on = S.sel === it, inXR = !!xr.session || look.on, big = it.hero && it.realSize && !!xr.session;
+    const goal = on && look.on ? look.front : on && !inXR ? [0, .02, it.hero ? -1.4 : -1.1] : it.moved || (big ? [0, xr.floor + it.c.size[1] / 2000 * it.k, -it.c.size[2] / 2000 * it.k - 1.3] : on && !it.hero ? SELPOS : it.home);
+    const base = it.realSize || (S.real && !it.hero) ? Math.max(...it.c.size) / 1000 : it.hero ? on && !xr.session ? .72 : it.side : on ? xr.session ? .3 : .42 : .22;
+    let s = base * it.k; if (S.sel && !on && !it.drag && !(S.sel.hero && xr.session)) s *= xr.session ? .45 : .001;
     if (inXR && !it.hero && !on && S.hero?.realSize && !it.drag) s = .001; // a tamaño real, las piezas sueltas estorban
     if (!it.drag) it.pos = v3.lerp(it.pos, goal, e);
     it.s += (s - it.s) * (it.drag ? 1 - Math.exp(-dt * 30) : e);
@@ -474,7 +474,7 @@ function editText() {
 
 // ---------- Interfaz en pantalla ----------
 function render() {
-  con.dirty = det.dirty = true; all().forEach((i) => { i.label.dirty = true; });
+  document.body.classList.toggle('sel', !!S.sel); con.dirty = det.dirty = true; all().forEach((i) => { i.label.dirty = true; });
   $('msg').textContent = S.msg || (S.trans ? t('Traduciendo los componentes…') : '') || (S.pending ? t('Diseñando los modelos 3D… quedan {0}', S.pending) : ''); $('msg').className = S.err ? 'err' : '';
   $('go').disabled = S.busy; $('go').textContent = t(S.busy ? 'Pensando…' : 'Ver componentes');
   $('spin').hidden = !S.project; $('spin').textContent = t(S.spin ? 'Parar giro' : 'Activar giro');
@@ -663,6 +663,39 @@ function setCountry(c) { S.country = c; store.set('country', c); if (S.project &
 
 // ---------- Dibujo ----------
 const cam = { fov: .8, yaw: 0, pitch: 0, fit: 0, z: 0 };
+// ---------- Realidad mixta en el móvil ----------
+// Muchos móviles no admiten sesiones de realidad aumentada (dependen de una lista de Google). Aquí basta con la cámara y el giroscopio.
+const look = { on: false, video: null, R: null, now: null, zero: null, front: [0, .16, -1.15] };
+const isPhone = matchMedia('(pointer: coarse)').matches && !/OculusBrowser|Quest|Pico|VisionOS|Wolvic/i.test(navigator.userAgent) && !!navigator.mediaDevices?.getUserMedia;
+const rad = Math.PI / 180;
+function tilt(e) { // giro del teléfono → giro de la cámara, con Y hacia arriba
+  if (e.alpha === null || e.beta === null) return; const a = (ax, g) => mat.axis(ax, g * rad), scr = screen.orientation?.angle ?? window.orientation ?? 0;
+  const R = mat.mul(mat.mul(mat.mul(mat.mul(a([0, 1, 0], e.alpha), a([1, 0, 0], e.beta)), a([0, 0, 1], -e.gamma)), a([1, 0, 0], -90)), a([0, 0, 1], -scr));
+  look.now = R; if (look.zero === null) { const f = mat.dir(R, [0, 0, -1]), u = mat.dir(R, [0, 1, 0]), h = Math.abs(f[1]) > .85 ? v3.mul(u, -Math.sign(f[1])) : f; look.zero = Math.atan2(-h[0], -h[2]); }
+}
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+function lookView() {
+  if (!look.now) return mat.trs([0, 0, 0], cam.yaw, cam.pitch);
+  if (!look.R) look.R = look.now; // suaviza el temblor del sensor
+  const m = look.R.map((v, i) => v + (look.now[i] - v) * .4), z = v3.norm([m[8], m[9], m[10]]), x = v3.norm(cross([m[4], m[5], m[6]], z)), y = cross(z, x);
+  look.R = new Float32Array([...x, 0, ...y, 0, ...z, 0, 0, 0, 0, 1]); return mat.mul(mat.trs([0, 0, 0], cam.yaw - look.zero), look.R);
+}
+async function enterCam() {
+  if (look.on) return;
+  try {
+    const ask = window.DeviceOrientationEvent?.requestPermission?.().catch(() => {}); // iPhone lo pide dentro del toque
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } }); await ask;
+    const v = el('video', { muted: true, playsInline: true, autoplay: true, id: 'camera', srcObject: stream }); $('stage').prepend(v); v.play().catch(() => {});
+    Object.assign(look, { on: true, video: v, R: null, now: null, zero: null }); cam.yaw = cam.pitch = 0; addEventListener('deviceorientation', tilt); document.body.classList.add('cam'); $('camtip').hidden = false; $('xrmsg').textContent = '';
+    history.pushState({ cam: true }, ''); // el botón Atrás del móvil cierra la cámara
+    if (!S.project && !S.busy && S.cfg.ai === 'demo') example(...EXAMPLES()[0]); layout(); render(); scrollTo(0, 0);
+  } catch (e) { console.warn(e); S.help = 'No se ha podido abrir la cámara. Da permiso en el navegador y vuelve a intentarlo.'; $('xrmsg').textContent = t(S.help); }
+}
+function leaveCam(back) {
+  if (!look.on) return; look.on = false; removeEventListener('deviceorientation', tilt); look.video.srcObject.getTracks().forEach((x) => x.stop()); look.video.remove(); look.video = null;
+  document.body.classList.remove('cam'); $('camtip').hidden = true; cam.fov = .8; cam.yaw = cam.pitch = 0; select(null); layout(); render(); if (!back && history.state?.cam) history.back();
+}
+addEventListener('popstate', () => leaveCam(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) leaveCam(); });
 const ball = eng.fromBuilder(new Builder().sph(1, 0, 0, 0, 0xffffff)), beam = eng.fromBuilder(new Builder().cyl(1, 1, 0, 0, -.5, 0xffffff, 'z', 1, 8));
 let beach = null, beachTime = 0;
 function readyBeach() { // se prepara antes de dibujar: usa sus propios búferes
@@ -695,7 +728,8 @@ function flat(t) {
   step(Math.min(.05, (t - last) / 1000)); last = t;
   const z = S.sel ? 0 : cam.fit; cam.z += (z - cam.z) * .12;
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  cam.V = mat.mul(mat.trs([0, 0, -1.4]), mat.mul(mat.trs([0, 0, 0], cam.yaw, cam.pitch), mat.trs([0, 0, 1.4 + cam.z])));
+  if (look.on) { cam.fov = H > W ? 1.1 : .75; cam.V = lookView(); const d = mat.dir(cam.V, [0, H > W ? .14 : 0, -1]); look.front = v3.mul(v3.norm(d), 1.15); }
+  else cam.V = mat.mul(mat.trs([0, 0, -1.4]), mat.mul(mat.trs([0, 0, 0], cam.yaw, cam.pitch), mat.trs([0, 0, 1.4 + cam.z])));
   cam.VP = mat.mul(mat.persp(cam.fov, W / H, .05, 30), mat.inv(cam.V));
   scene(cam.VP, mat.pt(cam.V, [0, 0, 0]));
 }
@@ -714,6 +748,7 @@ function flat(t) {
       const a = v3.sub(was, other), b = v3.sub(now, other); zoom(S.sel, v3.len(b) / Math.max(1, v3.len(a)));
       turn(S.sel, [0, 0, 1], Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
     } else if (S.sel) { turn(S.sel, [0, 1, 0], dx * .01); turn(S.sel, [1, 0, 0], dy * .01); }
+    else if (look.on) { cam.yaw += dx * .003; if (!look.now) cam.pitch = Math.max(-1, Math.min(1, cam.pitch + dy * .003)); }
     else { cam.yaw = Math.max(-.7, Math.min(.7, cam.yaw - dx * .003)); cam.pitch = Math.max(-.4, Math.min(.5, cam.pitch - dy * .003)); }
   };
   c.onpointerup = (e) => { pts.delete(e.pointerId); S.hold = pts.size > 0; if (moved < 6 && !pts.size && !S.sel) { const h = pickItem(...ray(e)); if (h) select(h.it); } };
@@ -873,5 +908,7 @@ async function start() {
     }));
     if (!ok.some(Boolean)) help(OPEN);
   }
+  if (isPhone && window.isSecureContext) { $('ar').hidden = false; $('ar').onclick = enterCam; if (S.help === OPEN) { S.help = ''; $('xrmsg').textContent = ''; } }
+  $('camend').onclick = () => leaveCam();
 }
 start().catch((e) => { console.error(e); if (S.cfg) say(e.message, true); else $('msg').textContent = e.message; });

@@ -276,3 +276,5 @@
 276 Kunci hanya disimpan di browser ini. Jangan gunakan di perangkat bersama dan tetapkan batas pengeluaran.
 277 Hanya berfungsi di komputer yang menjalankan Ollama. Tutup dulu, lalu buka lagi dengan variabel OLLAMA_ORIGINS={0}.
 278 Browser ini tidak dapat menampilkan grafik 3D (WebGL 2). Perbarui, aktifkan akselerasi perangkat keras, atau coba browser lain.
+279 Gerakkan ponsel untuk melihat sekeliling, dan ketuk komponen untuk melihatnya dari dekat.
+280 Kamera tidak dapat dibuka. Izinkan di browser lalu coba lagi.

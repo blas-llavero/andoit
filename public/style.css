@@ -69,3 +69,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:600;min-height:32px}det
 .people li span,.parts li span{text-align:start}
 .owner label{margin:12px 0 6px}.owner select{width:auto}.mono{font:13px/1.5 ui-monospace,Consolas,monospace}blockquote{margin:12px 0;padding:2px 0 2px 14px;border-inline-start:3px solid var(--green);white-space:pre-line}.judge p{grid-column:1/-1;margin:0}
 .give .judge{grid-template-columns:1fr}
+#camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.cam{overflow:hidden}body.cam #stage{position:fixed;inset:0;z-index:50;background:#111}body.cam #modes,body.cam #spin{display:none}
+#camtip{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}#camtip p{margin:0;background:rgb(27 42 41/.82);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px}#camtip button{flex:none}
+body.cam aside>*:not(#detail){display:none}body.cam aside{display:none}body.cam.sel aside{display:block;position:fixed;left:0;right:0;bottom:0;max-height:44dvh;overflow:auto;z-index:60;border-radius:18px 18px 0 0;padding:16px 20px 24px}body.cam.sel #camtip p{visibility:hidden}

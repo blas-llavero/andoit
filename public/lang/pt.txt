@@ -276,3 +276,5 @@
 276 A chave fica guardada só neste navegador. Não a use num dispositivo partilhado e defina um limite de gastos.
 277 Funciona só no computador onde está o Ollama. Antes, feche-o e abra-o com a variável OLLAMA_ORIGINS={0}.
 278 Este navegador não consegue mostrar gráficos 3D (WebGL 2). Atualize-o, ative a aceleração por hardware ou experimente outro navegador.
+279 Mova o telemóvel para olhar à sua volta e toque numa peça para a ver de perto.
+280 Não foi possível abrir a câmara. Dê permissão no navegador e tente outra vez.

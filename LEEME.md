@@ -93,6 +93,10 @@ Las claves se quedan en el servidor y nunca llegan al visor.
 - **Tamaño real:** enseña las piezas con sus medidas.
 - **Comprar:** sale de la vista inmersiva y abre la tienda en el navegador. Al volver, tu proyecto sigue ahí.
 
+## Realidad mixta en el móvil
+
+En un móvil, **Realidad mixta** usa la cámara y el giroscopio: las piezas quedan a tu alrededor y giras el teléfono para mirarlas. Funciona aunque el móvil no admita los servicios de realidad aumentada de Google. Sigue el giro del teléfono, no tus pasos: si caminas, las piezas se mueven contigo. Para andar alrededor de ellas hacen falta las Quest.
+
 ## Precios
 
 - Con Claude, ChatGPT, Grok u OpenRouter, **Buscar precio real con IA** busca una oferta en la web y guarda su enlace. Cada búsqueda consume saldo. La IA puede equivocarse: confirma el precio en la tienda.

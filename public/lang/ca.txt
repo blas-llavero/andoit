@@ -276,3 +276,5 @@
 276 La clau es desa només en aquest navegador. No la facis servir en un dispositiu compartit i posa-hi un límit de despesa.
 277 Funciona només a l'ordinador on hi hagi Ollama. Abans, tanca'l i obre'l amb la variable OLLAMA_ORIGINS={0}.
 278 Aquest navegador no pot mostrar gràfics 3D (WebGL 2). Actualitza'l, activa l'acceleració per maquinari o prova-ho amb un altre navegador.
+279 Mou el mòbil per mirar al teu voltant i toca una peça per veure-la de prop.
+280 No s'ha pogut obrir la càmera. Dona permís al navegador i torna-ho a provar.
