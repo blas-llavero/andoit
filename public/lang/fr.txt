@@ -273,3 +273,5 @@
 273 Si l'argent n'est pas réuni à temps, il est rendu ou on vous demande votre accord pour prolonger le délai.
 274 Si l'argent n'est pas réuni en {0} ans, je le rendrai ou je demanderai un délai aux personnes qui ont contribué.
 275 Le projet « {0} », auquel vous avez contribué, n'a pas réuni l'argent à temps et demande un délai, jusqu'au {1}.
+276 La clé est enregistrée uniquement dans ce navigateur. Ne l'utilisez pas sur un appareil partagé et fixez une limite de dépenses.
+277 Fonctionne uniquement sur l'ordinateur où se trouve Ollama. Fermez-le d'abord, puis rouvrez-le avec la variable OLLAMA_ORIGINS={0}.

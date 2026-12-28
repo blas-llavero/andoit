@@ -273,3 +273,5 @@
 273 Si els diners no es reuneixen a temps, es tornen o se't demana permís per ampliar el termini.
 274 Si en {0} anys no es reuneixen els diners, els tornaré o demanaré més temps a qui hi ha aportat.
 275 El projecte «{0}», al qual vas aportar, no ha reunit els diners a temps i demana més termini, fins al {1}.
+276 La clau es desa només en aquest navegador. No la facis servir en un dispositiu compartit i posa-hi un límit de despesa.
+277 Funciona només a l'ordinador on hi hagi Ollama. Abans, tanca'l i obre'l amb la variable OLLAMA_ORIGINS={0}.

@@ -1,0 +1,70 @@
+1 Drone quadcopter 5"
+2 Empat motor pada rangka karbon, dikendalikan pengontrol terbang dan ditenagai LiPo 4S.
+3 Rangka karbon 5"
+4 Menahan semua komponen dan meredam benturan.
+5 Motor tanpa sikat 2207
+6 Memutar setiap baling-baling.
+7 Baling-baling tiga bilah 5"
+8 Menghasilkan daya dorong; termasuk cadangan.
+9 Pengontrol terbang F7
+10 Menstabilkan drone dengan membaca giroskop.
+11 ESC 4-in-1
+12 Mengatur daya keempat motor.
+13 Baterai LiPo 4S 1500 mAh
+14 Memberi daya sekitar 5 menit.
+15 Kamera FPV
+16 Mengirim gambar langsung.
+17 Penerima ELRS
+18 Menerima perintah dari remote.
+19 Set sekrup M3
+20 Menyatukan rangka, motor, dan elektronik.
+21 Penyiraman otomatis
+22 ESP32 membaca kelembapan tanah dan menyalakan pompa saat kering.
+23 Papan ESP32
+24 Menentukan waktu menyiram dan terhubung ke Wi-Fi.
+25 Sensor kelembapan kapasitif
+26 Mengukur kadar air tanah.
+27 Pompa air mini 5 V
+28 Mendorong air ke pot.
+29 Modul relai
+30 Memungkinkan ESP32 menyalakan pompa.
+31 Selang silikon 1 m
+32 Mengalirkan air dari tangki ke tanaman.
+33 Tangki 5 liter
+34 Menyimpan air.
+35 Adaptor USB 5 V 2 A
+36 Memberi daya papan dan pompa.
+37 Kabel Dupont
+38 Menghubungkan sensor, relai, dan papan.
+39 Robot penghindar rintangan
+40 Arduino mengukur jarak dengan ultrasonik dan mengarahkan dua motor.
+41 Arduino Uno
+42 Otak robot ini.
+43 Motor dengan gearbox
+44 Memutar setiap roda.
+45 Roda karet 65 mm
+46 Menyalurkan gerakan ke lantai.
+47 Driver L298N
+48 Memberi daya ke motor.
+49 Sensor ultrasonik HC-SR04
+50 Mengukur jarak ke rintangan.
+51 Servo SG90
+52 Memutar sensor untuk melihat ke samping.
+53 Baterai 18650
+54 Memberi daya motor dan papan.
+55 Sasis akrilik
+56 Dasar tempat semua disekrup.
+57 Sekrup M3
+58 Mengencangkan bagian ke sasis.
+59 Lampu meja yang dapat diredupkan
+60 Dasar dan lengan kayu, bohlam LED, dan peredup pada kabel.
+61 Bohlam LED E27
+62 Memberi cahaya.
+63 Papan kayu pinus
+64 Untuk dasar dan lengan.
+65 Fiting E27 dengan kabel
+66 Menahan dan menghubungkan bohlam.
+67 Peredup
+68 Mengatur kecerahan.
+69 Sekrup kayu
+70 Menyatukan lengan dengan dasar.

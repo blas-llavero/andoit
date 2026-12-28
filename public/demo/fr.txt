@@ -1,0 +1,70 @@
+1 Drone quadricoptère 5"
+2 Quatre moteurs sur un châssis en carbone, pilotés par un contrôleur et alimentés par une LiPo 4S.
+3 Châssis en carbone 5"
+4 Tient tous les composants et absorbe les chocs.
+5 Moteur sans balais 2207
+6 Fait tourner chaque hélice.
+7 Hélice tripale 5"
+8 Produit la poussée ; avec des pièces de rechange.
+9 Contrôleur de vol F7
+10 Stabilise le drone grâce au gyroscope.
+11 Variateur ESC 4 en 1
+12 Règle la puissance des quatre moteurs.
+13 Batterie LiPo 4S 1500 mAh
+14 Alimente le tout pendant environ 5 minutes.
+15 Caméra FPV
+16 Envoie l'image en direct.
+17 Récepteur ELRS
+18 Reçoit les ordres de la télécommande.
+19 Jeu de vis M3
+20 Assemble châssis, moteurs et électronique.
+21 Arrosage automatique
+22 Un ESP32 lit l'humidité de la terre et lance la pompe quand elle est sèche.
+23 Carte ESP32
+24 Décide quand arroser et se connecte au Wi-Fi.
+25 Capteur d'humidité capacitif
+26 Mesure l'eau contenue dans la terre.
+27 Mini-pompe à eau 5 V
+28 Pousse l'eau jusqu'au pot.
+29 Module relais
+30 Permet à l'ESP32 d'allumer la pompe.
+31 Tuyau en silicone 1 m
+32 Amène l'eau du réservoir à la plante.
+33 Réservoir de 5 litres
+34 Stocke l'eau.
+35 Alimentation USB 5 V 2 A
+36 Alimente la carte et la pompe.
+37 Câbles Dupont
+38 Relient le capteur, le relais et la carte.
+39 Robot mobile qui évite les obstacles
+40 Un Arduino mesure les distances par ultrasons et dirige deux moteurs.
+41 Arduino Uno
+42 C'est le cerveau du robot.
+43 Motoréducteur
+44 Entraîne chaque roue.
+45 Roue en caoutchouc 65 mm
+46 Transmet le mouvement au sol.
+47 Contrôleur L298N
+48 Fournit la puissance aux moteurs.
+49 Capteur à ultrasons HC-SR04
+50 Mesure la distance des obstacles.
+51 Servo SG90
+52 Tourne le capteur pour regarder sur les côtés.
+53 Pile 18650
+54 Alimente les moteurs et la carte.
+55 Châssis acrylique
+56 La base où tout est vissé.
+57 Vis M3
+58 Fixent les pièces au châssis.
+59 Lampe de bureau à intensité réglable
+60 Socle et bras en bois, ampoule LED et variateur sur le câble.
+61 Ampoule LED E27
+62 Donne la lumière.
+63 Planche de pin
+64 Sert pour le socle et le bras.
+65 Douille E27 avec câble
+66 Tient et branche l'ampoule.
+67 Variateur d'intensité
+68 Règle la luminosité.
+69 Vis à bois
+70 Fixent le bras au socle.

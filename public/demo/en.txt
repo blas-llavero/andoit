@@ -1,0 +1,70 @@
+1 5" quadcopter drone
+2 Four motors on a carbon frame, run by a flight controller and powered by a 4S LiPo.
+3 5" carbon frame
+4 Holds all the components and absorbs knocks.
+5 2207 brushless motor
+6 Drives each propeller.
+7 5" three-blade propeller
+8 Produces the thrust; spares included.
+9 F7 flight controller
+10 Stabilises the drone by reading the gyroscope.
+11 4-in-1 ESC
+12 Regulates the power of the four motors.
+13 4S 1500 mAh LiPo battery
+14 Powers everything for about 5 minutes.
+15 FPV camera
+16 Sends live video.
+17 ELRS receiver
+18 Receives commands from the transmitter.
+19 M3 screw set
+20 Joins the frame, motors and electronics.
+21 Automatic watering
+22 An ESP32 reads the soil moisture and starts the pump when it is dry.
+23 ESP32 board
+24 Decides when to water and connects to Wi-Fi.
+25 Capacitive moisture sensor
+26 Measures the water in the soil.
+27 5 V mini water pump
+28 Pushes the water to the pot.
+29 Relay module
+30 Lets the ESP32 switch on the pump.
+31 Silicone tube, 1 m
+32 Carries water from the tank to the plant.
+33 5-litre tank
+34 Stores the water.
+35 USB power supply 5 V 2 A
+36 Powers the board and the pump.
+37 Dupont wires
+38 Connect the sensor, the relay and the board.
+39 Obstacle-avoiding robot
+40 An Arduino measures distances with ultrasound and steers two motors.
+41 Arduino Uno
+42 It is the robot's brain.
+43 Geared motor
+44 Drives each wheel.
+45 65 mm rubber wheel
+46 Transfers the motion to the ground.
+47 L298N driver
+48 Supplies power to the motors.
+49 HC-SR04 ultrasonic sensor
+50 Measures the distance to obstacles.
+51 SG90 servo
+52 Turns the sensor to look sideways.
+53 18650 cell
+54 Powers the motors and the board.
+55 Acrylic chassis
+56 The base everything is screwed to.
+57 M3 screws
+58 Fix the parts to the chassis.
+59 Dimmable desk lamp
+60 Wooden base and arm, LED bulb and a dimmer on the cable.
+61 E27 LED bulb
+62 Gives the light.
+63 Pine board
+64 Used for the base and the arm.
+65 E27 lamp holder with cable
+66 Holds and connects the bulb.
+67 Dimmer
+68 Adjusts the brightness.
+69 Wood screws
+70 Join the arm to the base.

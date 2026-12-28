@@ -3,7 +3,7 @@ import { part } from './parts.js';
 import { LIB } from './library.js';
 import { Beach, SCENES } from './beach.js';
 import { Music, TRACK_IDS } from './music.js';
-import { LANGS, has, pickLang, setLang, t } from './i18n.js';
+import { LANGS, has, parse, pickLang, setLang, t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
@@ -22,11 +22,13 @@ const money = (v, c) => new Intl.NumberFormat(S.lang, { style: 'currency', curre
 const coin = (c) => new Intl.NumberFormat(S.lang, { style: 'currency', currency: c, maximumFractionDigits: 0 }).format(1);
 const countryName = (c) => c === 'XX' ? '🌍' : new Intl.DisplayNames(S.lang, { type: 'region' }).of(c);
 // Los errores del servidor llegan en castellano y se traducen aquí.
-const tErr = (m) => has(m) ? t(m) : t('Algo ha fallado.');
+const tErr = (m) => m && has(m) ? t(m) : t('Algo ha fallado.');
 const cur = () => S.cfg.countries[S.country].currency;
 
 // ---------- Datos ----------
+let web = null; // módulo que sustituye al servidor cuando no lo hay
 async function api(path, data) {
+  if (web) try { return await web.local(path, data); } catch (e) { throw new Error(tErr(e.message)); }
   const headers = { 'x-pin': store.get('pin') || '' };
   if (data) headers['content-type'] = 'application/json';
   const r = await fetch(path, { method: data ? 'POST' : 'GET', headers, body: data && JSON.stringify(data) }).catch(() => { throw new Error(t('No hay conexión con el servidor.')); });
@@ -62,9 +64,18 @@ function applyTexts(p, d, l) {
   p.title = d.title; p.summary = d.summary; p.eco = d.eco; p.components.forEach((c, i) => Object.assign(c, d.components[i])); p.shown = l;
   if (S.hero) { S.hero.c.name = p.title; S.hero.c.role = p.summary; } render(); save();
 }
+// Los ejemplos ya vienen traducidos: no hace falta IA.
+async function demoTexts(p, l) {
+  try {
+    const get = async (x) => { const r = await fetch(new URL(`demo/${x}.txt`, import.meta.url)); if (!r.ok) throw new Error(x); return parse(await r.text()); };
+    const [k, v] = await Promise.all([get('es'), get(l)]), m = new Map(k.map((x, i) => [x, v[i]])), o = p.tr.es || texts(p), T = (x) => { if (x && !m.has(x)) throw new Error(x); return x ? m.get(x) : ''; };
+    p.tr[l] = { title: T(o.title), summary: T(o.summary), eco: '', components: o.components.map((c) => ({ name: T(c.name), role: T(c.role), eco: '' })) };
+  } catch (e) { console.warn('Ejemplo sin traducir:', e.message); }
+}
 async function localize() {
   const p = S.project, l = S.lang, id = run; if (!p || S.trans) return; p.lang ||= 'es'; const now = p.shown || p.lang; if (now === l) return;
-  p.tr ||= {}; if (!p.tr[p.lang]) p.tr[p.lang] = texts(p); // el original siempre se conserva
+  p.tr ||= {}; if (p.source === 'demo' && !p.tr[l]) await demoTexts(p, l); if (id !== run || S.lang !== l) return S.lang !== l ? localize() : undefined;
+  if (!p.tr[p.lang]) p.tr[p.lang] = texts(p); // el original siempre se conserva
   if (p.tr[l]) return applyTexts(p, p.tr[l], l);
   if (S.cfg.ai === 'demo') return;
   S.trans = true; render();
@@ -346,8 +357,8 @@ function paintConsole(g, p, w, h) {
   EXAMPLES().forEach(([k, d], i) => { btn(g, p, 'e' + i, t(k), 40 + i * (bw + 14), 186, bw, 58, () => example(k, d), 'alt', 23); });
   btn(g, p, 'go', S.busy ? t('Pensando…') : t('Ver componentes'), 40, 266, 380, 84, S.busy ? null : analyze, 'hot', 32);
   btn(g, p, 'kb', t('Teclado de la app'), 434, 266, 250, 84, () => show('keyboard'), 'alt', 26);
-  btn(g, p, 'set', t('Ajustes'), 698, 266, pr ? 180 : w - 738, 84, () => show('settings'), 'alt', 26);
-  if (pr) btn(g, p, 'fundp', t('Financiar el proyecto'), 892, 266, w - 932, 84, () => select(S.hero), 'ink', 26);
+  btn(g, p, 'set', t('Ajustes'), 698, 266, pr && !web ? 180 : w - 738, 84, () => show('settings'), 'alt', 26);
+  if (pr && !web) btn(g, p, 'fundp', t('Financiar el proyecto'), 892, 266, w - 932, 84, () => select(S.hero), 'ink', 26);
   g.fillStyle = S.err ? HOT : INK; font(g, 30, S.msg && S.err ? 650 : 600);
   const status = S.msg || (S.trans ? t('Traduciendo los componentes…') : '') || (S.pending ? t('Diseñando los modelos 3D… quedan {0}', S.pending) : '');
   if (status) wrap(g, status, 44, 400, w - 88, 38, 2);
@@ -367,7 +378,7 @@ const pct = (v) => Math.round(v * 100) + ' %', step10 = (v, d) => Math.max(0, Ma
 function setOpt(k, v) { S.set[k] = v; store.set('settings', S.set); applySound(); render(); drawSettings(); }
 function applySound() {
   const o = S.set, id = songs().includes(o.track) ? o.track : 'breeze';
-  music.set({ on: o.music, id: SONGS[id] ? id : '/music/' + encodeURIComponent(id), vol: o.vol * o.vol, sea: xr.session && !xr.ar && o.bg !== 'none' ? o.sea * .5 : 0 });
+  music.set({ on: o.music, id: SONGS[id] ? id : 'music/' + encodeURIComponent(id), vol: o.vol * o.vol, sea: xr.session && !xr.ar && o.bg !== 'none' ? o.sea * .5 : 0 });
 }
 async function changeLang(l) { if (!LANGS[l]) return; S.lang = l; store.set('lang', l); await setLang(l).catch(() => {}); S.msg = ''; staticTexts(); render(); drawSettings(); drawMe(); if ($('aidlg').open) drawAi(); localize(); }
 function paintSettings(g, p, w, h) {
@@ -404,7 +415,7 @@ function paintDetail(g, p, w, h) {
   if (!c.price?.real && S.cfg.webPrices) { btn(g, p, 'find', it.searching ? t('Buscando…') : t('Buscar precio real con IA'), 44, y, W, 70, it.searching ? null : () => findPrice(it), 'alt', 28); y += 80; }
   if (c.price) btn(g, p, 'buy', t(c.price.real ? 'Comprar en {0}' : 'Buscar en {0}', c.price.shop), 44, y, W, 84, () => buy(it), 'ink', 32); y += 104;
   const k = c.campaign;
-  if (!k) { btn(g, p, 'fund', t('Pedir microdonaciones de {0}', coin(pcur())), 44, y, W, 84, c.price && !it.busy ? () => fund(it) : null, 'hot', 30); y += 120; }
+  if (!k && !web) { btn(g, p, 'fund', t('Pedir microdonaciones de {0}', coin(pcur())), 44, y, W, 84, c.price && !it.busy ? () => fund(it) : null, 'hot', 30); y += 120; }
   else {
     rr(g, 44, y, W, 24, 12, '#d6dcd5'); rr(g, 44, y, Math.max(24, W * Math.min(1, k.net / k.goalCents)), 24, 12, GREEN);
     g.fillStyle = INK; font(g, 28, 650); y += 60;
@@ -429,7 +440,7 @@ function paintHero(g, p, w, h, it) {
   if (it.done) { btn(g, p, 'rs', t(it.realSize ? 'Volver a la maqueta' : 'Ver a tamaño real delante de mí'), 44, y, W, 78, () => { it.realSize = !it.realSize; resetPose(it); render(); }, 'ink', 28); y += 92; }
   if (canDesign()) { btn(g, p, 'redo', t(it.designing ? 'Diseñando el modelo…' : 'Rehacer modelo 3D'), 44, y, W, 70, it.designing ? null : () => designHero(), 'alt', 28); y += 84; }
   const k = S.project.campaign;
-  if (!k) { btn(g, p, 'fundp', t('Pedir microdonaciones de {0}', coin(pcur())), 44, y, W, 84, it.busy || it.designing ? null : () => publish(), 'hot', 30); y += 118; g.fillStyle = SOFT; font(g, 22, 500); if (!it.note) { wrap(g, t('Al conseguir el objetivo, quien lo crea tiene {0} días para subir un vídeo en el que aparezca junto al proyecto hecho. Si no lo sube, se devuelve todo el dinero a quienes han aportado.', S.cfg.videoDays), 44, y, W, 28, 5); return; } }
+  if (!k && web) { /* sin servidor no se recauda */ } else if (!k) { btn(g, p, 'fundp', t('Pedir microdonaciones de {0}', coin(pcur())), 44, y, W, 84, it.busy || it.designing ? null : () => publish(), 'hot', 30); y += 118; g.fillStyle = SOFT; font(g, 22, 500); if (!it.note) { wrap(g, t('Al conseguir el objetivo, quien lo crea tiene {0} días para subir un vídeo en el que aparezca junto al proyecto hecho. Si no lo sube, se devuelve todo el dinero a quienes han aportado.', S.cfg.videoDays), 44, y, W, 28, 5); return; } }
   else { rr(g, 44, y, W, 24, 12, '#d6dcd5'); rr(g, 44, y, Math.max(24, W * Math.min(1, k.net / k.goalCents)), 24, 12, GREEN); y += 58; g.fillStyle = INK; fitText(g, raised(k) + ' · ' + t('{0} aportaciones', k.donors), 44, y, W, 28, 650); y += 20; btn(g, p, 'camp', t('Abrir la campaña'), 44, y, W, 76, () => openLink(k.url, c.name), 'hot', 28); y += 104; }
   g.fillStyle = it.note ? HOT : SOFT; font(g, 22, 500); wrap(g, it.note || t('Maqueta orientativa: no sirve como plano de construcción.'), 44, Math.min(y, h - 60), W, 28, 2);
 }
@@ -480,7 +491,7 @@ function render() {
         const b = el('button', { type: 'button' }, el('b', { textContent: i.c.name }), el('span', { textContent: i.c.price ? (i.c.price.real ? '' : '≈ ') + money(lineCost(i.c), pcur()) : '…' }), el('small', { textContent: '× ' + i.c.quantity }));
         b.dataset.f = 'i' + i.c.id; b.onclick = () => { select(i); $('detail').querySelector('button')?.focus(); }; return el('li', {}, b);
       })), el('p', { className: 'total' }, el('span', { textContent: t('Total') }), el('span', { textContent: money(total(), pcur()) })),
-      el('button', { type: 'button', className: 'hot', textContent: t('Financiar el proyecto'), onclick: openPub }),
+      web ? '' : el('button', { type: 'button', className: 'hot', textContent: t('Financiar el proyecto'), onclick: openPub }),
       p.campaign ? campBox(p.campaign) : '',
       p.eco ? el('p', { className: 'eco' }, el('b', { textContent: '🌱 ' + t('Sostenibilidad') + '. ' }), p.eco + ' ' + t('Valoración orientativa de la IA.')) : '',
       el('p', { className: 'small', textContent: t('≈ indica un precio estimado.') }),
@@ -493,7 +504,7 @@ function render() {
       el('p', { className: 'price', textContent: money(total(), pcur()) }), el('p', { className: 'small', textContent: t('Total de los componentes') + (it.done ? '. ' + sizeText(it) : '') }),
       el('div', { className: 'row' }, B(t('Reducir'), 'alt', () => zoom(it, 1 / 1.3)), B(t('Ampliar'), 'alt', () => zoom(it, 1.3))),
       el('div', { className: 'row' }, B(t('Girar'), 'alt', () => turn(it, [0, 1, 0], Math.PI / 4)), B(t('Restablecer'), 'alt', () => resetPose(it))),
-      canDesign() ? el('div', { className: 'stack' }, B(t('Financiar el proyecto'), 'hot', openPub), B(t(it.designing ? 'Diseñando el modelo…' : 'Rehacer modelo 3D'), 'alt', () => designHero(), it.designing)) : '',
+      canDesign() ? el('div', { className: 'stack' }, web ? '' : B(t('Financiar el proyecto'), 'hot', openPub), B(t(it.designing ? 'Diseñando el modelo…' : 'Rehacer modelo 3D'), 'alt', () => designHero(), it.designing)) : '',
       el('p', { className: it.note ? 'small err' : 'small', textContent: it.note || t('Maqueta orientativa: no sirve como plano de construcción.') + ' ' + t('Un profesional debe revisar la estructura, la electricidad y el gas.') }));
   } else if (it) {
     const c = it.c, k = c.campaign, B = (textContent, cls, fn, f) => { const b = el('button', { type: 'button', textContent, className: cls, onclick: fn }); b.dataset.f = f; return b; };
@@ -511,7 +522,7 @@ function render() {
     if (c.price) {
       st.append(B(t(c.price.real ? 'Comprar en {0}' : 'Buscar en {0}', c.price.shop), '', () => buy(it), 'buy'));
       if (c.price.real) st.append(B(t('Buscar en {0}', 'Amazon'), 'alt', () => openLink(c.price.amazon, c.name + ' · Amazon'), 'amz'));
-      if (!k) st.append(B(t('Pedir microdonaciones de {0}', coin(pcur())), 'hot', () => fund(it), 'fund'));
+      if (!k && !web) st.append(B(t('Pedir microdonaciones de {0}', coin(pcur())), 'hot', () => fund(it), 'fund'));
     }
     if (k) st.append(campBox(k));
     kids.push(st, it.note ? el('p', { className: 'small', textContent: it.note }) : null);
@@ -535,15 +546,15 @@ const PICKS = {
 async function openAi() {
   AI.msg = ''; AI.err = false; $('aikey').value = '';
   try { AI.data = await api('/api/ai'); } catch (e) { say(e.message, true); if (e.status === 401) askPin(); return; }
-  const act = AI.data.active; if (act) AI.pick = act === 'openai' ? 'chatgpt' : act === 'openrouter' ? /^anthropic/.test(AI.data.providers.openrouter.model) ? 'claude' : /^x-ai/.test(AI.data.providers.openrouter.model) ? 'grok' : 'openrouter' : act;
+  const act = AI.data.active; if (act) AI.pick = act === 'openai' ? 'chatgpt' : act === 'openrouter' ? /^anthropic/.test(AI.data.providers.openrouter.model) ? 'claude' : /^x-ai/.test(AI.data.providers.openrouter.model) ? 'grok' : web && /^openai/.test(AI.data.providers.openrouter.model) ? 'chatgpt' : 'openrouter' : act;
   $('aiown').open = false;
   drawAi(); if (!$('aidlg').open) $('aidlg').showModal();
 }
 function drawAi() {
   const k = PICKS[AI.pick], p = AI.data.providers[k.key], act = AI.data.providers[AI.data.active], more = ['openrouter', 'huggingface', 'custom'].includes(AI.pick);
   for (const b of document.querySelectorAll('[data-pick]')) b.setAttribute('aria-pressed', b.dataset.pick === AI.pick); $('aimore').value = more ? AI.pick : '';
-  $('ainote').textContent = t(k.note); const go = k.connect || k.direct;
-  $('aigo').hidden = !go; $('aigo').disabled = AI.busy; $('aigo').textContent = AI.busy ? t('Comprobando…') : AI.pick === 'chatgpt' ? 'Continue with ChatGPT' : t('Conectar con {0}', k.name);
+  $('ainote').textContent = t(k.note) + (web && AI.pick === 'ollama' ? ' ' + t('Funciona solo en el ordenador donde esté Ollama. Antes, ciérralo y ábrelo con la variable OLLAMA_ORIGINS={0}.', location.origin) : ''); const go = k.connect || k.direct;
+  $('aigo').hidden = !go; $('aigo').disabled = AI.busy; $('aigo').textContent = AI.busy ? t('Comprobando…') : k.connect === 'chatgpt' ? 'Continue with ChatGPT' : t('Conectar con {0}', k.name);
   $('aihow').hidden = !k.connect; $('aihow').textContent = k.connect ? t('Se abrirá la página de {0}. Inicia sesión y autoriza Andoit: no hay que copiar ninguna clave.', k.page) : '';
   $('aiown').hidden = !!k.direct; if (!k.connect) $('aiown').open = true;
   $('aiurlbox').hidden = AI.pick !== 'custom'; if (AI.pick === 'custom' && !$('aiurl').value) $('aiurl').value = p.url;
@@ -560,6 +571,7 @@ function drawAi() {
 // Abre la web del servicio; al autorizar, vuelve sola y aquí se detecta la conexión.
 async function connectAi() {
   const k = PICKS[AI.pick]; if (k.direct) return sendAi({ provider: 'ollama' }, t('Conectado. Ya puedes crear cualquier proyecto.'));
+  if (web) { try { sessionStorage.setItem('andoit.text', S.text); } catch { /* sin almacenamiento */ } return web.connect(k.want); }
   const w = window.open('', '_blank'); AI.busy = true; AI.msg = ''; drawAi(); const before = JSON.stringify([AI.data.active, AI.data.providers.openrouter.last4, AI.data.providers.openrouter.model]);
   try {
     const { url } = await api('/api/connect', { provider: k.connect, want: k.want }); if (w) w.location = url; else location.href = url;
@@ -656,7 +668,7 @@ let beach = null, beachTime = 0;
 function readyBeach() { // se prepara antes de dibujar: usa sus propios búferes
   const id = S.set.bg; if (xr.ar || id === 'none') return; const want = SCENES[id] ? id : 'beach';
   if (beach?.id !== want) { beach?.dispose(); beach = new Beach(eng, want); }
-  if (id === 'photo' && !beach.asked) { beach.asked = true; beach.loadPhoto('/background/360.jpg').catch((e) => console.warn(e)); }
+  if (id === 'photo' && !beach.asked) { beach.asked = true; beach.loadPhoto('background/360.jpg').catch((e) => console.warn(e)); }
 }
 function scene(vp, eye) {
   eng.begin(vp, eye);
@@ -835,7 +847,12 @@ async function enter(mode) {
 // ---------- Arranque ----------
 async function start() {
   S.lang = [store.get('lang')].find((l) => Object.hasOwn(LANGS, l || '')) || pickLang(navigator.languages?.length ? navigator.languages : [navigator.language]);
-  await setLang(S.lang); S.cfg = await api('/api/config');
+  await setLang(S.lang); S.cfg = await api('/api/config').catch((e) => { if (e.status !== 404) throw e; });
+  if (!S.cfg?.countries) { // página estática: la app trabaja sola en el navegador
+    web = await import('./local.js'); const back = await web.returning(); S.cfg = await api('/api/config');
+    Object.assign(PICKS.chatgpt, { connect: 'openrouter', page: 'OpenRouter', want: 'openai', note: PICKS.claude.note }); $('mebtn').hidden = $('explore').hidden = true; $('aisafe').dataset.t = 'La clave se guarda solo en este navegador. No la uses en un dispositivo compartido y pon un límite de gasto.';
+    if (back !== null) { S.text = sessionStorage.getItem('andoit.text') || ''; $('text').value = S.text; openAi().then(() => { AI.err = !!back; AI.msg = t(back || 'Conectado. Ya puedes crear cualquier proyecto.'); drawAi(); }); }
+  }
   const eu = { 'Europe/Madrid': 'ES', 'Atlantic/Canary': 'ES', 'Africa/Ceuta': 'ES', 'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/Rome': 'IT', 'Europe/Dublin': 'IE', 'Europe/Amsterdam': 'NL', 'America/Mexico_City': 'MX', 'Europe/Lisbon': 'PT', 'Europe/Andorra': 'AD', 'Europe/Brussels': 'BE', 'Europe/Vienna': 'AT', 'Asia/Kolkata': 'IN', 'Asia/Dhaka': 'BD', 'Asia/Jakarta': 'ID', 'Asia/Shanghai': 'CN', 'America/Sao_Paulo': 'BR', 'Europe/Moscow': 'RU' };
   const saved = store.get('country'), region = navigator.language.split('-')[1], guess = eu[Intl.DateTimeFormat().resolvedOptions().timeZone] || region;
   S.country = [saved, guess, 'XX'].find((c) => c && Object.hasOwn(S.cfg.countries, c));
@@ -857,4 +874,4 @@ async function start() {
     if (!ok.some(Boolean)) help(OPEN);
   }
 }
-start().catch((e) => say(e.message, true));
+start().catch((e) => { console.error(e); if (S.cfg) say(e.message, true); else $('msg').textContent = e.message; });

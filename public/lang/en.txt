@@ -273,3 +273,5 @@
 273 If the money isn't raised in time, it is returned or you are asked to agree to a longer deadline.
 274 If the money isn't raised within {0} years, I will return it or ask contributors for more time.
 275 The project “{0}”, which you contributed to, didn't raise the money in time and is asking for more time, until {1}.
+276 The key is stored only in this browser. Don't use it on a shared device, and set a spending limit.
+277 Works only on the computer running Ollama. First close it and reopen it with the variable OLLAMA_ORIGINS={0}.

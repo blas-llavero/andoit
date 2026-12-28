@@ -1,5 +1,9 @@
 # Andoit
 
+**Sin instalar nada:** abre https://blasllavero.com/andoit/ en las Quest 3, el ordenador o el móvil. La app funciona entera en el navegador. Las cuentas, los proyectos publicados y los donativos necesitan el servidor que se explica en esta guía.
+
+En esa versión, la clave de la IA y el último proyecto se guardan solo en el navegador de cada dispositivo. Claude, ChatGPT y Grok se conectan con una cuenta de OpenRouter. Con Ollama hay que abrirlo antes con `OLLAMA_ORIGINS=https://blasllavero.com`. No hay modelos de Poly Pizza ni precios de eBay, porque sus claves no pueden estar en una página pública.
+
 Escribes qué quieres construir y los componentes aparecen en 3D a tu alrededor, con precio, enlace de compra y microdonaciones de 1 € o 1 $. Funciona en el navegador de las Meta Quest 3; no hay que instalar nada en el visor.
 
 ## Ponerla en marcha

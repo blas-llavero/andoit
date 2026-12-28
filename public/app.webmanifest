@@ -1,1 +1,1 @@
-{"name":"Andoit","short_name":"Andoit","start_url":"/","display":"standalone","background_color":"#e4e8e3","theme_color":"#1b2a29","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{"name":"Andoit","short_name":"Andoit","start_url":"./","display":"standalone","background_color":"#e4e8e3","theme_color":"#1b2a29","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}

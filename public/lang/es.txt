@@ -273,3 +273,5 @@
 273 Si el dinero no se reúne a tiempo, se devuelve o se te pide permiso para ampliar el plazo.
 274 Si en {0} años no se reúne el dinero, lo devolveré o pediré más tiempo a quienes han aportado.
 275 El proyecto «{0}», al que aportaste, no ha reunido el dinero a tiempo y pide más plazo, hasta el {1}.
+276 La clave se guarda solo en este navegador. No la uses en un dispositivo compartido y pon un límite de gasto.
+277 Funciona solo en el ordenador donde esté Ollama. Antes, ciérralo y ábrelo con la variable OLLAMA_ORIGINS={0}.

@@ -1,0 +1,70 @@
+1 Dron quadricòpter de 5"
+2 Quatre motors sobre un xassís de carboni, governats per una controladora i alimentats per una LiPo 4S.
+3 Xassís de carboni 5"
+4 Subjecta tots els components i absorbeix cops.
+5 Motor sense escombretes 2207
+6 Mou cada hèlix.
+7 Hèlix tripala 5"
+8 Genera l'empenta; porta recanvis.
+9 Controladora de vol F7
+10 Estabilitza el dron llegint el giroscopi.
+11 Variador ESC 4 en 1
+12 Regula la potència dels quatre motors.
+13 Bateria LiPo 4S 1500 mAh
+14 Ho alimenta tot durant uns 5 minuts.
+15 Càmera FPV
+16 Envia la imatge en directe.
+17 Receptor ELRS
+18 Rep les ordres de l'emissora.
+19 Joc de cargols M3
+20 Uneix xassís, motors i electrònica.
+21 Reg automàtic
+22 Un ESP32 llegeix la humitat de la terra i engega la bomba quan és seca.
+23 Placa ESP32
+24 Decideix quan regar i es connecta al wifi.
+25 Sensor d'humitat capacitiu
+26 Mesura l'aigua que té la terra.
+27 Minibomba d'aigua 5 V
+28 Empeny l'aigua fins al test.
+29 Mòdul relé
+30 Permet que l'ESP32 engegui la bomba.
+31 Tub de silicona 1 m
+32 Porta l'aigua del dipòsit a la planta.
+33 Dipòsit de 5 litres
+34 Guarda l'aigua.
+35 Font USB 5 V 2 A
+36 Alimenta la placa i la bomba.
+37 Cables Dupont
+38 Connecten el sensor, el relé i la placa.
+39 Robot mòbil que evita obstacles
+40 Un Arduino mesura distàncies amb ultrasons i dirigeix dos motors.
+41 Arduino Uno
+42 És el cervell del robot.
+43 Motor amb reductora
+44 Mou cada roda.
+45 Roda de goma 65 mm
+46 Transmet el moviment al terra.
+47 Controlador L298N
+48 Dona potència als motors.
+49 Sensor ultrasònic HC-SR04
+50 Mesura la distància als obstacles.
+51 Servo SG90
+52 Gira el sensor per mirar als costats.
+53 Pila 18650
+54 Alimenta motors i placa.
+55 Xassís acrílic
+56 És la base on es cargola tot.
+57 Cargols M3
+58 Fixen les peces al xassís.
+59 Llum d'escriptori regulable
+60 Base i braç de fusta, bombeta LED i regulador al cable.
+61 Bombeta LED E27
+62 Fa la llum.
+63 Tauló de fusta de pi
+64 Serveix per a la base i el braç.
+65 Portalàmpades E27 amb cable
+66 Subjecta i connecta la bombeta.
+67 Regulador d'intensitat
+68 Ajusta la brillantor.
+69 Cargols per a fusta
+70 Uneixen el braç a la base.

@@ -7,7 +7,7 @@ let map = new Map(), lang = 'es';
 export const t = (k, ...a) => fill(map.get(k) || k, a);
 export const has = (k) => lang === 'es' || map.has(k);
 export async function setLang(l) {
-  const get = async (x) => parse(await (await fetch(`/lang/${x}.txt`)).text());
+  const get = async (x) => parse(await (await fetch(new URL(`lang/${x}.txt`, import.meta.url))).text());
   const [k, v] = await Promise.all([get('es'), get(l)]); map = new Map(k.map((x, i) => [x, v[i]])); lang = l;
   document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
 }

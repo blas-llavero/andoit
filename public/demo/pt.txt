@@ -1,0 +1,70 @@
+1 Drone quadricóptero de 5"
+2 Quatro motores num chassis de carbono, comandados por uma controladora e alimentados por uma LiPo 4S.
+3 Chassis de carbono 5"
+4 Segura todos os componentes e absorve pancadas.
+5 Motor sem escovas 2207
+6 Move cada hélice.
+7 Hélice de três pás 5"
+8 Gera o impulso; inclui sobressalentes.
+9 Controladora de voo F7
+10 Estabiliza o drone lendo o giroscópio.
+11 Variador ESC 4 em 1
+12 Regula a potência dos quatro motores.
+13 Bateria LiPo 4S 1500 mAh
+14 Alimenta tudo durante cerca de 5 minutos.
+15 Câmara FPV
+16 Envia a imagem em direto.
+17 Recetor ELRS
+18 Recebe as ordens do comando.
+19 Conjunto de parafusos M3
+20 Une chassis, motores e eletrónica.
+21 Rega automática
+22 Um ESP32 lê a humidade da terra e liga a bomba quando está seca.
+23 Placa ESP32
+24 Decide quando regar e liga-se ao Wi-Fi.
+25 Sensor de humidade capacitivo
+26 Mede a água que há na terra.
+27 Minibomba de água 5 V
+28 Empurra a água até ao vaso.
+29 Módulo relé
+30 Permite que o ESP32 ligue a bomba.
+31 Tubo de silicone 1 m
+32 Leva a água do depósito à planta.
+33 Depósito de 5 litros
+34 Guarda a água.
+35 Fonte USB 5 V 2 A
+36 Alimenta a placa e a bomba.
+37 Cabos Dupont
+38 Ligam o sensor, o relé e a placa.
+39 Robô móvel que evita obstáculos
+40 Um Arduino mede distâncias com ultrassons e dirige dois motores.
+41 Arduino Uno
+42 É o cérebro do robô.
+43 Motor com redutora
+44 Move cada roda.
+45 Roda de borracha 65 mm
+46 Transmite o movimento ao chão.
+47 Controlador L298N
+48 Dá potência aos motores.
+49 Sensor ultrassónico HC-SR04
+50 Mede a distância aos obstáculos.
+51 Servo SG90
+52 Roda o sensor para olhar para os lados.
+53 Pilha 18650
+54 Alimenta os motores e a placa.
+55 Chassis acrílico
+56 É a base onde tudo é aparafusado.
+57 Parafusos M3
+58 Fixam as peças ao chassis.
+59 Candeeiro de secretária regulável
+60 Base e braço de madeira, lâmpada LED e regulador no cabo.
+61 Lâmpada LED E27
+62 Dá a luz.
+63 Tábua de pinho
+64 Serve para a base e o braço.
+65 Suporte E27 com cabo
+66 Segura e liga a lâmpada.
+67 Regulador de intensidade
+68 Ajusta o brilho.
+69 Parafusos para madeira
+70 Unem o braço à base.

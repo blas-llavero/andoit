@@ -1,0 +1,70 @@
+1 Dron cuadricóptero de 5"
+2 Cuatro motores sobre un chasis de carbono, gobernados por una controladora y alimentados por una LiPo 4S.
+3 Chasis de carbono 5"
+4 Sujeta todos los componentes y absorbe golpes.
+5 Motor sin escobillas 2207
+6 Mueve cada hélice.
+7 Hélice tripala 5"
+8 Genera el empuje; lleva repuestos.
+9 Controladora de vuelo F7
+10 Estabiliza el dron leyendo el giroscopio.
+11 Variador ESC 4 en 1
+12 Regula la potencia de los cuatro motores.
+13 Batería LiPo 4S 1500 mAh
+14 Alimenta todo durante unos 5 minutos.
+15 Cámara FPV
+16 Envía la imagen en directo.
+17 Receptor ELRS
+18 Recibe las órdenes de la emisora.
+19 Juego de tornillos M3
+20 Une chasis, motores y electrónica.
+21 Riego automático
+22 Un ESP32 lee la humedad de la tierra y enciende la bomba cuando está seca.
+23 Placa ESP32
+24 Decide cuándo regar y se conecta al wifi.
+25 Sensor de humedad capacitivo
+26 Mide el agua que tiene la tierra.
+27 Minibomba de agua 5 V
+28 Empuja el agua hasta la maceta.
+29 Módulo relé
+30 Permite que el ESP32 encienda la bomba.
+31 Tubo de silicona 1 m
+32 Lleva el agua del depósito a la planta.
+33 Depósito de 5 litros
+34 Guarda el agua.
+35 Fuente USB 5 V 2 A
+36 Alimenta la placa y la bomba.
+37 Cables Dupont
+38 Conectan el sensor, el relé y la placa.
+39 Robot móvil que evita obstáculos
+40 Un Arduino mide distancias con ultrasonidos y dirige dos motores.
+41 Arduino Uno
+42 Es el cerebro del robot.
+43 Motor con reductora
+44 Mueve cada rueda.
+45 Rueda de goma 65 mm
+46 Transmite el movimiento al suelo.
+47 Controlador L298N
+48 Da potencia a los motores.
+49 Sensor ultrasónico HC-SR04
+50 Mide la distancia a los obstáculos.
+51 Servo SG90
+52 Gira el sensor para mirar a los lados.
+53 Pila 18650
+54 Alimenta motores y placa.
+55 Chasis acrílico
+56 Es la base donde se atornilla todo.
+57 Tornillería M3
+58 Fija las piezas al chasis.
+59 Lámpara de escritorio regulable
+60 Base y brazo de madera, bombilla LED y regulador en el cable.
+61 Bombilla LED E27
+62 Da la luz.
+63 Tabla de madera de pino
+64 Sirve para la base y el brazo.
+65 Portalámparas E27 con cable
+66 Sujeta y conecta la bombilla.
+67 Regulador de intensidad
+68 Ajusta el brillo.
+69 Tornillos para madera
+70 Unen el brazo a la base.

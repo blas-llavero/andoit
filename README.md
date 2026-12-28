@@ -9,7 +9,13 @@
 - If the money isn't raised in 4 years, it is returned or each contributor is asked to agree to more time.
 - 11 languages. Works with Claude, ChatGPT, Grok, Ollama, OpenRouter, Hugging Face or any OpenAI-compatible service.
 
-## Run it
+## Try it
+
+Open **https://blasllavero.com/andoit/** on a Quest 3, a computer or a phone. Nothing to install. It runs entirely in your browser: connect an AI to create your own projects, or try the built-in examples. Keys stay in that browser.
+
+Accounts, published projects and donations need the server below.
+
+## Run the server
 
 You need [Node.js](https://nodejs.org) 20.12 or later. There is nothing else to install.
 

@@ -19,3 +19,10 @@ test('todas las frases usadas están en la lista', () => {
   assert.deepEqual([...miss], []);
 });
 test('elige el idioma del dispositivo', () => { assert.equal(pickLang(['ca-ES', 'es']), 'ca'); assert.equal(pickLang(['de-DE', 'pt-BR']), 'pt'); assert.equal(pickLang(['ja']), 'en'); });
+
+test('los ejemplos están traducidos a todos los idiomas y coinciden con los del servidor', async () => {
+  const { readFileSync } = await import('node:fs'), { LANGS, parse } = await import('../public/i18n.js'), { demoProject } = await import('../lib/demo.js');
+  const get = (l) => parse(readFileSync(new URL(`../public/demo/${l}.txt`, import.meta.url), 'utf8')), es = get('es');
+  assert.deepEqual(es, ['dron', 'riego', 'robot', 'lámpara'].flatMap((k) => { const p = demoProject(k); return [p.title, p.summary, ...p.components.flatMap((c) => [c.name, c.role])]; }));
+  for (const l of Object.keys(LANGS)) { const v = get(l); assert.equal(v.length, es.length, l); assert.ok(v.every(Boolean), l); }
+});
