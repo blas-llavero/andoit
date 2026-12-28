@@ -1,0 +1,28 @@
+# Andoit
+
+**Describe something you want to build and see its parts around you in mixed reality.** Andoit is a free, open-source web app for Meta Quest 3 (it also runs in any desktop browser).
+
+- Type a project. An AI lists the components, with 3D models, estimated or real prices and purchase links.
+- Move, rotate and resize the parts with your hands or controllers.
+- Publish the project so people can fund it, once or every month, from 1 € or $1.
+- Creators must upload a video next to the finished project. If they don't, contributions are returned.
+- If the money isn't raised in 4 years, it is returned or each contributor is asked to agree to more time.
+- 11 languages. Works with Claude, ChatGPT, Grok, Ollama, OpenRouter, Hugging Face or any OpenAI-compatible service.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 20.12 or later. There is nothing else to install.
+
+```
+node server.js
+```
+
+Open `http://localhost:3000` on the computer, or the `https://` address it prints on the headset. Without an AI configured you get built-in examples.
+
+Without Stripe keys, contributions are simulated and no money moves. **Fundraising for other people is regulated, and Stripe requires approval for it.** Read the guide before going live.
+
+Full guide (Spanish): [LEEME.md](LEEME.md) · Tests: `npm test`
+
+## License
+
+[MIT](LICENSE) © 2026 Blas Llavero Ruiz

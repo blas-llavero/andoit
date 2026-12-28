@@ -1,0 +1,1 @@
+Guarda aquí una foto 360 equirectangular con el nombre 360.jpg para usarla como fondo en realidad virtual.

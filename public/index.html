@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andoit</title><meta name="description" content="Describe un proyecto y ve sus componentes en 3D a tu alrededor.">
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside>
+  <header><p class="brand">Andoit</p><div class="row"><button type="button" id="setbtn" class="alt" data-t="Ajustes"></button><button type="button" id="mebtn" class="alt"></button></div></header>
+  <div class="row"><button type="button" id="aibtn"></button><a class="btn alt" id="explore" href="/projects" data-t="Ver proyectos"></a></div>
+  <div class="country"><label for="country" data-t="País de compra"></label><select id="country"></select></div>
+  <form id="form">
+    <label for="text" data-t="¿Qué quieres construir?"></label>
+    <textarea id="text" rows="3" maxlength="2000"></textarea>
+    <div class="row" id="examples"></div>
+    <button id="go"></button>
+  </form>
+  <p id="msg" role="status"></p>
+  <div id="linkbar" hidden></div>
+  <section id="list"></section>
+  <section id="detail" hidden></section>
+</aside>
+<div id="stage"><canvas id="cv" aria-label="Vista 3D de los componentes"></canvas>
+  <button id="spin" class="alt" hidden></button>
+  <div id="modes"><button id="ar" hidden data-t="Realidad mixta"></button><button id="vr" class="alt" hidden data-t="Realidad virtual"></button><p id="xrmsg"></p></div>
+</div>
+<dialog id="aidlg" aria-labelledby="aititle"><form id="aiform">
+  <h2 id="aititle" data-t="Configurar la IA"></h2>
+  <p class="small" data-t="La IA deduce los componentes, calcula precios y diseña los modelos 3D."></p>
+  <p class="lbl" data-t="¿Qué IA quieres usar?"></p>
+  <div class="picks"><button type="button" class="alt" data-pick="claude">Claude</button><button type="button" class="alt" data-pick="chatgpt">ChatGPT</button><button type="button" class="alt" data-pick="grok">Grok</button><button type="button" class="alt" data-pick="ollama">Ollama</button></div>
+  <select id="aimore" aria-label="+"><option value="" data-t="Más opciones"></option><option value="openrouter">OpenRouter</option><option value="huggingface">Hugging Face</option><option value="custom" data-t="Otro servicio compatible"></option></select>
+  <p id="ainote"></p>
+  <button type="button" id="aigo" class="wide"></button><p class="small" id="aihow"></p>
+  <details id="aiown"><summary data-t="Usar una clave de API"></summary>
+    <div id="aiurlbox" hidden><label for="aiurl" data-t="Dirección del servicio"></label><input id="aiurl" type="url" placeholder="http://localhost:1234/v1" autocomplete="off"></div>
+    <label for="aikey" id="ailabel"></label><input id="aikey" type="password" autocomplete="off" spellcheck="false">
+    <label for="aimodeltext" id="aimodeltextl" data-t="Modelo" hidden></label><input id="aimodeltext" autocomplete="off" spellcheck="false" hidden>
+    <p class="small"><a id="ailink" target="_blank" rel="noopener noreferrer"></a></p><button id="aisave"></button></details>
+  <p id="aimsg" role="status"></p>
+  <div id="ainow" hidden><p class="lbl" id="ainowname"></p><label for="aimodel" id="aimodell" data-t="Modelo"></label><select id="aimodel"></select><button type="button" class="alt" id="airemove" data-t="Borrar" hidden></button></div>
+  <p class="small" data-t="La clave se guarda solo en el ordenador donde funciona Andoit."></p>
+  <button type="button" class="alt wide" id="aiclose" data-t="Cerrar"></button>
+</form></dialog>
+<dialog id="medlg" aria-labelledby="metitle"><h2 id="metitle"></h2>
+  <div id="mein"><p class="small" data-t="Guarda tus proyectos y tu IA, y úsalos también en el visor."></p>
+    <form id="meform"><label for="mename" data-t="Usuario"></label><input id="mename" autocomplete="username" autocapitalize="none" maxlength="60" required><label for="mepass" data-t="Contraseña"></label><input id="mepass" type="password" autocomplete="current-password" maxlength="200" required>
+    <div class="row"><button data-t="Iniciar sesión"></button><button type="button" class="alt" id="mereg" data-t="Crear cuenta"></button></div><p class="small" data-t="La contraseña no se puede recuperar: guárdala en un lugar seguro."></p></form>
+    <form id="mecodeform"><label for="mecode" data-t="Código"></label><div class="row"><input id="mecode" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required><button class="alt" data-t="Entrar"></button></div></form></div>
+  <p id="memsg" role="status"></p>
+  <div id="meout"><p class="small" id="mecodehelp" data-t="Escribe este código en el otro dispositivo. Caduca en 5 minutos." hidden></p><button type="button" class="alt" id="mepair" data-t="Entrar en el visor con un código"></button>
+    <p class="lbl" data-t="Mis proyectos"></p><ul id="melist"></ul>
+    <button type="button" class="alt" id="melogout" data-t="Cerrar sesión"></button>
+    <details><summary data-t="Eliminar la cuenta"></summary><form id="medel"><label for="medelpass" data-t="Contraseña"></label><div class="row"><input id="medelpass" type="password" autocomplete="current-password" required><button class="hot" data-t="Eliminar la cuenta"></button></div></form></details></div>
+  <button type="button" class="alt wide" id="meclose" data-t="Cerrar"></button></dialog>
+<dialog id="setdlg" aria-labelledby="settitle"><h2 id="settitle" data-t="Ajustes"></h2>
+  <label for="setlang" data-t="Idioma"></label><select id="setlang"></select>
+  <label class="check"><input type="checkbox" id="setmusic"><span data-t="Música"></span></label>
+  <select id="setsong" aria-label="♪"></select>
+  <label for="setvol" data-t="Volumen"></label><input type="range" id="setvol" min="0" max="1" step="0.05">
+  <label for="setbg" data-t="Fondo en realidad virtual"></label><select id="setbg"></select>
+  <label for="setsea" data-t="Sonido del mar"></label><input type="range" id="setsea" min="0" max="1" step="0.05">
+  <label class="check"><input type="checkbox" id="seteco"><span data-t="Priorizar materiales ecológicos"></span></label>
+  <button type="button" id="setclose" data-t="Cerrar"></button></dialog>
+<dialog id="pubdlg" aria-labelledby="pubname"><form id="pubform"><h2 id="pubname"></h2><p class="price" id="pubtotal"></p><p id="pubnote"></p>
+  <label for="pubstory" data-t="¿Para quién es y por qué lo necesita?"></label><textarea id="pubstory" rows="4" maxlength="1200"></textarea>
+  <p class="small" data-t="No pongas direcciones, teléfonos ni datos privados de nadie."></p><label id="pubpact" class="check"><input type="checkbox" id="pubyes"> <span id="pubyest"></span></label><p id="pubmsg" class="err" role="status"></p>
+  <div class="row"><button id="pubgo" class="hot"></button><button type="button" class="alt" id="puboff" data-t="Retirar de la lista pública" hidden></button><button type="button" class="alt" id="pubclose" data-t="Cerrar"></button></div><div id="pubcamp"></div></form></dialog>
+<script type="module" src="/app.js"></script>
+</body></html>

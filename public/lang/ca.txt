@@ -1,0 +1,275 @@
+1 No hi ha connexió amb el servidor.
+2 Alguna cosa ha fallat.
+3 Escriu què vols construir.
+4 Deduint els components…
+5 Projecte d'exemple. Prem «Configura la IA» per crear el teu.
+6 Aquest projecte és d'una versió anterior. Prem «Mostra els components» per refer-lo.
+7 Buscant el preu…
+8 Preu que la IA ha trobat a {0}. Confirma'l a la botiga.
+9 Paquet de {0}: {1}.
+10 Preu a {0}.
+11 Enviament: {0}.
+12 Enviament inclòs.
+13 Enviament a part.
+14 Preu estimat. Comprova'l a la botiga.
+15 Buscant preus reals… {0} de {1}
+16 He trobat {0} de {1} preus. La resta són estimacions.
+17 Preus actualitzats.
+18 Creant la campanya…
+19 Si no s'ha obert sola, obre-la des d'aquí:
+20 PIN d'accés
+21 Entra
+22 Accés correcte.
+23 Dissenyant el model…
+24 Dissenyant com quedarà. Apareixerà aquí sol.
+25 Projecte acabat
+26 No s'ha pogut dissenyar. Prem aquí.
+27 Configura una IA per veure el resultat
+28 Configura la IA
+29 Què vols construir?
+30 Prem aquí per escriure
+31 Espai
+32 Esborra
+33 Tanca
+34 Mostra els components
+35 Pensant…
+36 Teclat de l'app
+37 Configuració
+38 Dissenyant els models 3D… en queden {0}
+39 Total
+40 Mida real
+41 Mida còmoda
+42 Preus amb IA
+43 Buscant…
+44 Atura el gir
+45 Activa el gir
+46 Recol·loca
+47 Surt
+48 Per unitat. En necessites {0}.
+49 Redueix
+50 Amplia
+51 Gira
+52 Restableix
+53 Refés el model 3D
+54 Busca el preu real amb IA
+55 Compra a {0}
+56 Busca a {0}
+57 Demana microdonacions de {0}
+58 Aconseguit: ja es pot comprar.
+59 {0} de {1}
+60 Obre la campanya
+61 Simulació: aquí no es mouen diners reals.
+62 Model 3D: {0}
+63 dissenyat per la IA
+64 biblioteca Andoit (CC0)
+65 Total dels components
+66 Mostra'l a mida real davant meu
+67 Torna a la maqueta
+68 Maqueta orientativa: no serveix com a plànol de construcció.
+69 Torna a la llista
+70 Mostra el projecte acabat
+71 ≈ indica un preu estimat.
+72 Cada cerca consumeix saldo del teu compte d'IA.
+73 Mides: {0}
+74 Copia l'enllaç
+75 Enllaç copiat.
+76 Aquest enllaç només funciona a la teva xarxa. Publica l'app per rebre donacions.
+77 Falten unes {0} aportacions de {1}.
+78 Realitat mixta
+79 Realitat virtual
+80 Obre aquesta pàgina al navegador de les teves Meta Quest per entrar en realitat mixta.
+81 Per fer servir el visor, obre l'adreça que comença per https://
+82 No s'ha pogut iniciar: {0}
+83 País de compra
+84 Prem «Mostra els components» per recalcular els preus amb el nou país.
+85 Refugi d'emergència
+86 Hort per a una família
+87 Cuina solar
+88 Filtre d'aigua
+89 Dron amb càmera
+90 Robot autònom
+91 Reg automàtic
+92 Llum d'escriptori
+93 Configura la IA
+94 La IA dedueix els components, calcula preus i dissenya els models 3D.
+95 Quina IA vols fer servir?
+96 Un altre servei compatible
+97 Adreça del servei
+98 Model
+99 Clau de l'API
+100 Desada
+101 Enganxa aquí la teva clau
+102 Aconsegueix una clau
+103 Desa i comprova
+104 Comprovant…
+105 Connectat. Ja pots crear qualsevol projecte.
+106 Configuració esborrada.
+107 La clau es desa només a l'ordinador on funciona Andoit.
+108 Es paga per ús. Els plans Max i Team inclouen una mica de saldo al mes.
+109 La subscripció de ChatGPT no inclou l'API: es paga a part.
+110 Una clau per a molts models oberts. També busca preus. Es paga per ús.
+111 Models oberts en diversos proveïdors. El token necessita permís per a «Inference Providers».
+112 Gratis i sense connexió. Els models petits encerten menys.
+113 Qualsevol servei compatible amb l'API d'OpenAI.
+114 Idioma
+115 Música
+116 Volum
+117 So del mar
+118 Fons en realitat virtual
+119 Platja mediterrània
+120 La teva foto 360°
+121 Sense fons
+122 Prioritza materials ecològics
+123 Activat
+124 Desactivat
+125 Brisa
+126 Capvespre
+127 Marina
+128 Finança el projecte
+129 Es crearà una pàgina pública amb el nom, la maqueta i la llista de components. Qualsevol persona podrà aportar {0}.
+130 Per a qui és i per què ho necessita?
+131 No hi posis adreces, telèfons ni dades privades de ningú.
+132 Publica
+133 Actualitza
+134 Retira de la llista pública
+135 Projectes que necessiten ajuda
+136 Mostra els projectes
+137 Comparteix
+138 Ajuda a fer realitat aquest projecte: {0}. Cada {1} compta.
+139 Amb {0} ajudes a comprar els components.
+140 Components
+141 Finançat
+142 Aporta {0}
+143 Simula una aportació de {0}
+144 Objectiu aconseguit. Gràcies a totes les persones que hi han aportat.
+145 {0} aportacions
+146 La barra descompta la comissió de pagament, uns {0} per cada {1}.
+147 Els diners els rep {0} en el moment d'aportar, encara que no s'arribi a l'objectiu.
+148 Gràcies per la teva aportació.
+149 Estem confirmant el teu pagament; pot trigar un moment.
+150 Mostra-ho a la botiga
+151 Busca projectes
+152 Encara no hi ha projectes publicats.
+153 Sostenibilitat
+154 Valoració orientativa de la IA.
+155 Peça per al projecte «{0}».
+156 PIN incorrecte.
+157 Massa peticions. Espera uns minuts.
+158 La clau de la IA no és vàlida. Revisa-la a «Configura la IA».
+159 El teu compte d'IA no té saldo.
+160 Aquest model d'IA no està disponible. Tria'n un altre.
+161 La IA no ha pogut respondre. Torna-ho a provar.
+162 La IA ha trigat massa. Torna-ho a provar.
+163 La IA no pot ajudar amb aquest projecte.
+164 La IA no ha trobat un preu fiable per a aquesta peça.
+165 Sense IA configurada només hi ha exemples. Prem «Configura la IA».
+166 No trobo Ollama en aquest ordinador. Obre'l i torna-ho a provar.
+167 L'objectiu és fora del marge permès.
+168 Per configurar això, obre l'app al mateix ordinador o amb https://
+169 Pàgina no trobada.
+170 Un professional ha de revisar l'estructura, l'electricitat i el gas.
+171 Cala turquesa
+172 Posta de sol
+173 Poble blanc
+174 Poble de colors
+175 Nit de lluna
+176 Traduint els components…
+177 Inicia la sessió
+178 El meu compte
+179 Usuari
+180 Contrasenya
+181 Crea un compte
+182 Tanca la sessió
+183 Els meus projectes
+184 Entra al visor amb un codi
+185 Codi
+186 Escriu aquest codi a l'altre dispositiu. Caduca en 5 minuts.
+187 Desa els teus projectes i la teva IA, i fes-los servir també al visor.
+188 Elimina el compte
+189 La contrasenya no es pot recuperar: desa-la en un lloc segur.
+190 Connecta amb {0}
+191 S'obrirà la pàgina de {0}. Inicia la sessió i autoritza Andoit: no cal copiar cap clau.
+192 Fes servir una clau d'API
+193 Més opcions
+194 Fes servir el teu pla Plus o Pro de ChatGPT, sense pagar l'API a part.
+195 Es connecta a través d'OpenRouter, que es paga per ús. També pots fer servir la teva pròpia clau.
+196 Usuari o contrasenya incorrectes.
+197 L'usuari necessita almenys 3 lletres i la contrasenya, 8.
+198 Aquest usuari ja existeix.
+199 El codi no és vàlid o ha caducat.
+200 Inicia la sessió.
+201 No s'ha pogut connectar. Torna-ho a provar.
+202 Connectat. Ja pots tancar aquesta finestra i tornar a Andoit.
+203 El teu compte de ChatGPT no ha donat permís per fer servir el pla en altres aplicacions.
+204 La sessió de ChatGPT ha caducat. Torna-la a connectar.
+205 Has arribat al límit d'ús del teu pla de ChatGPT. Prova-ho més tard.
+206 Obre Andoit a l'ordinador on funciona (http://localhost:3000) per connectar aquesta IA. Després també servirà al visor.
+207 ChatGPT només permet connectar així quan Andoit funciona al teu propi ordinador.
+208 Vull donar suport a projectes
+209 Vull crear un projecte
+210 Crea un projecte
+211 Quantitat
+212 Una vegada
+213 Cada mes
+214 Nom que veuran els altres (buit: anònim)
+215 Anònim
+216 {0} al mes
+217 Falten {0} per aconseguir-ho.
+218 Qui hi dona suport
+219 Encara no hi ha aportacions. La primera pot ser la teva.
+220 i {0} més
+221 Fes l'aportació
+222 Simula l'aportació
+223 L'aportació mínima és de {0}.
+224 L'aportació mensual s'atura sola quan s'aconsegueix l'objectiu. La pots cancel·lar abans a «El meu compte».
+225 Inicia la sessió per aportar cada mes.
+226 Quan s'aconsegueix l'objectiu, qui l'ha creat té {0} dies per pujar un vídeo on surti al costat del projecte fet. Si no el puja, es tornen tots els diners a qui hi ha aportat.
+227 Objectiu aconseguit. Falta el vídeo: data límit, {0}.
+228 Vídeo pendent de revisió.
+229 Projecte fet realitat
+230 Projecte cancel·lat. S'estan tornant tots els diners.
+231 Projecte cancel·lat. S'han tornat tots els diners.
+232 Aquest projecte està pendent de revisió. Només el veus tu.
+233 Puja el vídeo
+234 Grava un vídeo on surtis al costat del projecte acabat. MP4 o WebM, fins a {0} MB.
+235 Pujant… {0} %
+236 El fitxer no és un vídeo vàlid o és massa gran.
+237 Cancel·la el projecte i torna els diners
+238 Segur? Es tornaran tots els diners i no es pot desfer.
+239 Les meves aportacions
+240 Cancel·la l'aportació mensual
+241 Per revisar
+242 Aprova
+243 Rebutja
+244 Motiu
+245 El vídeo no s'ha acceptat: {0}
+246 Tornat
+247 Abans d'eliminar el compte, cancel·la les aportacions mensuals i acaba o cancel·la els teus projectes.
+248 Un projecte amb aportacions ja no es pot canviar.
+249 Publicat. Es veurà a la llista quan s'hagi revisat.
+250 Accepto pujar un vídeo al costat del projecte fet abans de {0} dies des que s'aconsegueixi l'objectiu, o que es tornin tots els diners.
+251 Inicia la sessió per publicar un projecte.
+252 Recaptant
+253 Falta el vídeo
+254 Rebutjat
+255 No s'han pogut tornar {0} aportacions. Torna-les des de Stripe.
+256 Creat per {0}
+257 Es crearà una pàgina pública amb el nom, la maqueta i la llista de components. Qualsevol podrà aportar {0} o més, una vegada o cada mes.
+258 Termini acabat
+259 Demana més temps
+260 Demana més temps
+261 Escriu a qui hi ha aportat. Cada persona decidirà si manté l'aportació o la recupera; a qui no contesti en {0} dies se li tornarà.
+262 Missatge
+263 Anys
+264 Avisos per enviar
+265 No hi ha correu configurat. Envia a cada persona el seu enllaç, per separat.
+266 El termini ha acabat sense reunir els diners. Abans del {0} es tornaran o es demanarà més temps.
+267 El termini ha acabat i s'ha demanat més temps, fins al {0}.
+268 Has decidit mantenir la teva aportació. Gràcies.
+269 Tria si mantens la teva aportació o la recuperes. Si no contestes abans del {0}, se't tornarà.
+270 Mantén la meva aportació
+271 Recupera els meus diners
+272 Termini per reunir els diners: fins al {0}.
+273 Si els diners no es reuneixen a temps, es tornen o se't demana permís per ampliar el termini.
+274 Si en {0} anys no es reuneixen els diners, els tornaré o demanaré més temps a qui hi ha aportat.
+275 El projecte «{0}», al qual vas aportar, no ha reunit els diners a temps i demana més termini, fins al {1}.

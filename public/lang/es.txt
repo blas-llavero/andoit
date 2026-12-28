@@ -1,0 +1,275 @@
+1 No hay conexión con el servidor.
+2 Algo ha fallado.
+3 Escribe qué quieres construir.
+4 Deduciendo los componentes…
+5 Proyecto de ejemplo. Pulsa «Configurar IA» para crear el tuyo.
+6 Este proyecto es de una versión anterior. Pulsa «Ver componentes» para rehacerlo.
+7 Buscando precio…
+8 Precio que la IA ha encontrado en {0}. Confírmalo en la tienda.
+9 Paquete de {0}: {1}.
+10 Precio en {0}.
+11 Envío: {0}.
+12 Envío incluido.
+13 Envío aparte.
+14 Precio estimado. Compruébalo en la tienda.
+15 Buscando precios reales… {0} de {1}
+16 He encontrado {0} de {1} precios. El resto son estimaciones.
+17 Precios actualizados.
+18 Creando la campaña…
+19 Si no se ha abierto sola, ábrela desde aquí:
+20 PIN de acceso
+21 Entrar
+22 Acceso correcto.
+23 Diseñando el modelo…
+24 Diseñando cómo quedará. Aparecerá aquí solo.
+25 Proyecto terminado
+26 No se ha podido diseñar. Pulsa aquí.
+27 Configura una IA para ver el resultado
+28 Configurar IA
+29 ¿Qué quieres construir?
+30 Pulsa aquí para escribir
+31 Espacio
+32 Borrar
+33 Cerrar
+34 Ver componentes
+35 Pensando…
+36 Teclado de la app
+37 Ajustes
+38 Diseñando los modelos 3D… quedan {0}
+39 Total
+40 Tamaño real
+41 Tamaño cómodo
+42 Precios con IA
+43 Buscando…
+44 Parar giro
+45 Activar giro
+46 Recolocar
+47 Salir
+48 Por unidad. Necesitas {0}.
+49 Reducir
+50 Ampliar
+51 Girar
+52 Restablecer
+53 Rehacer modelo 3D
+54 Buscar precio real con IA
+55 Comprar en {0}
+56 Buscar en {0}
+57 Pedir microdonaciones de {0}
+58 Conseguido: ya se puede comprar.
+59 {0} de {1}
+60 Abrir la campaña
+61 Simulación: aquí no se mueve dinero real.
+62 Modelo 3D: {0}
+63 diseñado por la IA
+64 biblioteca Andoit (CC0)
+65 Total de los componentes
+66 Ver a tamaño real delante de mí
+67 Volver a la maqueta
+68 Maqueta orientativa: no sirve como plano de construcción.
+69 Volver a la lista
+70 Ver el proyecto terminado
+71 ≈ indica un precio estimado.
+72 Cada búsqueda consume saldo de tu cuenta de IA.
+73 Medidas: {0}
+74 Copiar enlace
+75 Enlace copiado.
+76 Este enlace solo funciona en tu red. Publica la app para recibir donaciones.
+77 Faltan unas {0} aportaciones de {1}.
+78 Realidad mixta
+79 Realidad virtual
+80 Abre esta página en el navegador de tus Meta Quest para entrar en realidad mixta.
+81 Para usar el visor, abre la dirección que empieza por https://
+82 No se ha podido iniciar: {0}
+83 País de compra
+84 Pulsa «Ver componentes» para recalcular los precios con el nuevo país.
+85 Refugio de emergencia
+86 Huerto para una familia
+87 Cocina solar
+88 Filtro de agua
+89 Dron con cámara
+90 Robot autónomo
+91 Riego automático
+92 Lámpara de escritorio
+93 Configurar la IA
+94 La IA deduce los componentes, calcula precios y diseña los modelos 3D.
+95 ¿Qué IA quieres usar?
+96 Otro servicio compatible
+97 Dirección del servicio
+98 Modelo
+99 Clave de la API
+100 Guardada
+101 Pega aquí tu clave
+102 Conseguir una clave
+103 Guardar y comprobar
+104 Comprobando…
+105 Conectado. Ya puedes crear cualquier proyecto.
+106 Configuración borrada.
+107 La clave se guarda solo en el ordenador donde funciona Andoit.
+108 Se paga por uso. Los planes Max y Team incluyen algo de saldo al mes.
+109 La suscripción de ChatGPT no incluye la API: se paga aparte.
+110 Una clave para muchos modelos abiertos. También busca precios. Se paga por uso.
+111 Modelos abiertos en varios proveedores. El token necesita permiso para «Inference Providers».
+112 Gratis y sin conexión. Los modelos pequeños aciertan menos.
+113 Cualquier servicio compatible con la API de OpenAI.
+114 Idioma
+115 Música
+116 Volumen
+117 Sonido del mar
+118 Fondo en realidad virtual
+119 Playa mediterránea
+120 Tu foto 360°
+121 Sin fondo
+122 Priorizar materiales ecológicos
+123 Activado
+124 Desactivado
+125 Brisa
+126 Atardecer
+127 Marina
+128 Financiar el proyecto
+129 Se creará una página pública con el nombre, la maqueta y la lista de componentes. Cualquiera podrá aportar {0}.
+130 ¿Para quién es y por qué lo necesita?
+131 No pongas direcciones, teléfonos ni datos privados de nadie.
+132 Publicar
+133 Actualizar
+134 Retirar de la lista pública
+135 Proyectos que necesitan ayuda
+136 Ver proyectos
+137 Compartir
+138 Ayuda a hacer realidad este proyecto: {0}. Cada {1} cuenta.
+139 Con {0} ayudas a comprar los componentes.
+140 Componentes
+141 Financiado
+142 Aportar {0}
+143 Simular una aportación de {0}
+144 Objetivo conseguido. Gracias a todas las personas que han aportado.
+145 {0} aportaciones
+146 La barra descuenta la comisión de pago, unos {0} por cada {1}.
+147 El dinero lo recibe {0} en el momento de aportar, aunque no se llegue al objetivo.
+148 Gracias por tu aportación.
+149 Estamos confirmando tu pago; puede tardar un momento.
+150 Ver en la tienda
+151 Buscar proyectos
+152 Todavía no hay proyectos publicados.
+153 Sostenibilidad
+154 Valoración orientativa de la IA.
+155 Pieza para el proyecto «{0}».
+156 PIN incorrecto.
+157 Demasiadas peticiones. Espera unos minutos.
+158 La clave de la IA no es válida. Revísala en «Configurar IA».
+159 Tu cuenta de IA no tiene saldo.
+160 Ese modelo de IA no está disponible. Elige otro.
+161 La IA no ha podido responder. Prueba otra vez.
+162 La IA ha tardado demasiado. Prueba otra vez.
+163 La IA no puede ayudar con este proyecto.
+164 La IA no ha encontrado un precio fiable para esta pieza.
+165 Sin IA configurada solo hay ejemplos. Pulsa «Configurar IA».
+166 No encuentro Ollama en este ordenador. Ábrelo y prueba otra vez.
+167 El objetivo está fuera del margen permitido.
+168 Para configurar esto, abre la app en el propio ordenador o con https://
+169 Página no encontrada.
+170 Un profesional debe revisar la estructura, la electricidad y el gas.
+171 Cala turquesa
+172 Puesta de sol
+173 Pueblo blanco
+174 Pueblo de colores
+175 Noche de luna
+176 Traduciendo los componentes…
+177 Iniciar sesión
+178 Mi cuenta
+179 Usuario
+180 Contraseña
+181 Crear cuenta
+182 Cerrar sesión
+183 Mis proyectos
+184 Entrar en el visor con un código
+185 Código
+186 Escribe este código en el otro dispositivo. Caduca en 5 minutos.
+187 Guarda tus proyectos y tu IA, y úsalos también en el visor.
+188 Eliminar la cuenta
+189 La contraseña no se puede recuperar: guárdala en un lugar seguro.
+190 Conectar con {0}
+191 Se abrirá la página de {0}. Inicia sesión y autoriza Andoit: no hay que copiar ninguna clave.
+192 Usar una clave de API
+193 Más opciones
+194 Usa tu plan Plus o Pro de ChatGPT, sin pagar la API aparte.
+195 Se conecta a través de OpenRouter, que se paga por uso. También puedes usar tu propia clave.
+196 Usuario o contraseña incorrectos.
+197 El usuario necesita al menos 3 letras y la contraseña, 8.
+198 Ese usuario ya existe.
+199 El código no es válido o ha caducado.
+200 Inicia sesión.
+201 No se ha podido conectar. Vuelve a intentarlo.
+202 Conectado. Ya puedes cerrar esta ventana y volver a Andoit.
+203 Tu cuenta de ChatGPT no ha dado permiso para usar el plan en otras aplicaciones.
+204 La sesión de ChatGPT ha caducado. Vuelve a conectarla.
+205 Has llegado al límite de uso de tu plan de ChatGPT. Prueba más tarde.
+206 Abre Andoit en el ordenador donde funciona (http://localhost:3000) para conectar esta IA. Después servirá también en el visor.
+207 ChatGPT solo permite conectar así cuando Andoit funciona en tu propio ordenador.
+208 Quiero apoyar proyectos
+209 Quiero crear un proyecto
+210 Crear un proyecto
+211 Cantidad
+212 Una vez
+213 Cada mes
+214 Nombre que verán los demás (vacío: anónimo)
+215 Anónimo
+216 {0} al mes
+217 Faltan {0} para conseguirlo.
+218 Quién lo apoya
+219 Todavía no hay aportaciones. La primera puede ser la tuya.
+220 y {0} más
+221 Aportar
+222 Simular la aportación
+223 La aportación mínima es de {0}.
+224 La aportación mensual se detiene sola cuando se consigue el objetivo. Puedes cancelarla antes en «Mi cuenta».
+225 Inicia sesión para aportar cada mes.
+226 Al conseguir el objetivo, quien lo crea tiene {0} días para subir un vídeo en el que aparezca junto al proyecto hecho. Si no lo sube, se devuelve todo el dinero a quienes han aportado.
+227 Objetivo conseguido. Falta el vídeo: fecha límite, {0}.
+228 Vídeo pendiente de revisión.
+229 Proyecto hecho realidad
+230 Proyecto cancelado. Se está devolviendo todo el dinero.
+231 Proyecto cancelado. Se ha devuelto todo el dinero.
+232 Este proyecto está pendiente de revisión. Solo lo ves tú.
+233 Subir el vídeo
+234 Graba un vídeo en el que aparezcas junto al proyecto terminado. MP4 o WebM, hasta {0} MB.
+235 Subiendo… {0} %
+236 El archivo no es un vídeo válido o es demasiado grande.
+237 Cancelar el proyecto y devolver el dinero
+238 ¿Seguro? Se devolverá todo el dinero y no se puede deshacer.
+239 Mis aportaciones
+240 Cancelar la aportación mensual
+241 Por revisar
+242 Aprobar
+243 Rechazar
+244 Motivo
+245 El vídeo no se ha aceptado: {0}
+246 Devuelto
+247 Antes de eliminar la cuenta, cancela tus aportaciones mensuales y termina o cancela tus proyectos.
+248 Un proyecto con aportaciones ya no se puede cambiar.
+249 Publicado. Se verá en la lista cuando se revise.
+250 Acepto subir un vídeo junto al proyecto hecho antes de {0} días desde que se consiga el objetivo, o que se devuelva todo el dinero.
+251 Inicia sesión para publicar un proyecto.
+252 Recaudando
+253 Falta el vídeo
+254 Rechazado
+255 No se han podido devolver {0} aportaciones. Devuélvelas desde Stripe.
+256 Creado por {0}
+257 Se creará una página pública con el nombre, la maqueta y la lista de componentes. Cualquiera podrá aportar {0} o más, una vez o cada mes.
+258 Plazo terminado
+259 Pide más tiempo
+260 Pedir más tiempo
+261 Escribe a quienes han aportado. Cada persona decidirá si mantiene su aportación o la recupera; a quien no conteste en {0} días se le devolverá.
+262 Mensaje
+263 Años
+264 Avisos por enviar
+265 No hay correo configurado. Envía a cada persona su enlace, por separado.
+266 El plazo ha terminado sin reunir el dinero. Antes del {0} se devolverá o se pedirá más tiempo.
+267 El plazo ha terminado y se ha pedido más tiempo, hasta el {0}.
+268 Has decidido mantener tu aportación. Gracias.
+269 Elige si mantienes tu aportación o la recuperas. Si no contestas antes del {0}, se te devolverá.
+270 Mantener mi aportación
+271 Recuperar mi dinero
+272 Plazo para reunir el dinero: hasta el {0}.
+273 Si el dinero no se reúne a tiempo, se devuelve o se te pide permiso para ampliar el plazo.
+274 Si en {0} años no se reúne el dinero, lo devolveré o pediré más tiempo a quienes han aportado.
+275 El proyecto «{0}», al que aportaste, no ha reunido el dinero a tiempo y pide más plazo, hasta el {1}.

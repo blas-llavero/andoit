@@ -1,0 +1,9 @@
+{
+  "name": "andoit",
+  "version": "2.3.0",
+  "description": "Realidad mixta para Meta Quest 3: describe un proyecto y ve sus componentes en 3D, con precio y microdonaciones.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.12" },
+  "scripts": { "start": "node server.js", "test": "node --test" }
+}

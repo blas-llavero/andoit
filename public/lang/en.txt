@@ -1,0 +1,275 @@
+1 Can't reach the server.
+2 Something went wrong.
+3 Write what you want to build.
+4 Working out the components…
+5 Sample project. Press “Set up AI” to create your own.
+6 This project comes from an older version. Press “Show components” to rebuild it.
+7 Finding price…
+8 Price the AI found at {0}. Confirm it in the shop.
+9 Pack of {0}: {1}.
+10 Price at {0}.
+11 Shipping: {0}.
+12 Shipping included.
+13 Shipping not included.
+14 Estimated price. Check it in the shop.
+15 Finding real prices… {0} of {1}
+16 Found {0} of {1} prices. The rest are estimates.
+17 Prices updated.
+18 Creating the campaign…
+19 If it didn't open by itself, open it here:
+20 Access PIN
+21 Enter
+22 Access granted.
+23 Designing the model…
+24 Designing the finished project. It will appear here by itself.
+25 Finished project
+26 It couldn't be designed. Press here.
+27 Set up an AI to see the result
+28 Set up AI
+29 What do you want to build?
+30 Press here to write
+31 Space
+32 Delete
+33 Close
+34 Show components
+35 Thinking…
+36 App keyboard
+37 Settings
+38 Designing 3D models… {0} left
+39 Total
+40 Real size
+41 Handy size
+42 AI prices
+43 Searching…
+44 Stop spinning
+45 Start spinning
+46 Re-centre
+47 Exit
+48 Per unit. You need {0}.
+49 Smaller
+50 Larger
+51 Turn
+52 Reset
+53 Redo 3D model
+54 Find real price with AI
+55 Buy at {0}
+56 Search on {0}
+57 Ask for {0} microdonations
+58 Goal reached: it can now be bought.
+59 {0} of {1}
+60 Open the campaign
+61 Simulation: no real money moves here.
+62 3D model: {0}
+63 designed by the AI
+64 Andoit library (CC0)
+65 Total for the components
+66 See it life-size in front of me
+67 Back to the scale model
+68 Illustrative model: not a construction plan.
+69 Back to the list
+70 See the finished project
+71 ≈ marks an estimated price.
+72 Each search uses credit from your AI account.
+73 Size: {0}
+74 Copy link
+75 Link copied.
+76 This link only works on your network. Publish the app to receive donations.
+77 About {0} contributions of {1} to go.
+78 Mixed reality
+79 Virtual reality
+80 Open this page in your Meta Quest browser to enter mixed reality.
+81 To use the headset, open the address that starts with https://
+82 Couldn't start: {0}
+83 Shopping country
+84 Press “Show components” to recalculate prices for the new country.
+85 Emergency shelter
+86 Family vegetable garden
+87 Solar cooker
+88 Water filter
+89 Camera drone
+90 Autonomous robot
+91 Automatic watering
+92 Desk lamp
+93 Set up the AI
+94 The AI works out the components, estimates prices and designs the 3D models.
+95 Which AI do you want to use?
+96 Another compatible service
+97 Service address
+98 Model
+99 API key
+100 Saved
+101 Paste your key here
+102 Get a key
+103 Save and check
+104 Checking…
+105 Connected. You can now create any project.
+106 Settings deleted.
+107 The key is stored only on the computer that runs Andoit.
+108 Pay as you go. Max and Team plans include some monthly credit.
+109 A ChatGPT subscription doesn't include the API: it is billed separately.
+110 One key for many open models. It also finds prices. Pay as you go.
+111 Open models from several providers. The token needs the “Inference Providers” permission.
+112 Free and offline. Small models are less accurate.
+113 Any service compatible with the OpenAI API.
+114 Language
+115 Music
+116 Volume
+117 Sound of the sea
+118 Virtual reality background
+119 Mediterranean beach
+120 Your 360° photo
+121 No background
+122 Prefer eco-friendly materials
+123 On
+124 Off
+125 Breeze
+126 Sunset
+127 Marina
+128 Fund the project
+129 This creates a public page with the name, the model and the list of components. Anyone will be able to give {0}.
+130 Who is it for, and why do they need it?
+131 Don't include anyone's address, phone number or private details.
+132 Publish
+133 Update
+134 Remove from the public list
+135 Projects that need help
+136 See projects
+137 Share
+138 Help make this project happen: {0}. Every {1} counts.
+139 With {0} you help buy the components.
+140 Components
+141 Funded
+142 Give {0}
+143 Simulate a contribution of {0}
+144 Goal reached. Thank you to everyone who contributed.
+145 {0} contributions
+146 The bar deducts the payment fee, about {0} for every {1}.
+147 {0} receives the money when you give, even if the goal isn't reached.
+148 Thank you for your contribution.
+149 We are confirming your payment; it may take a moment.
+150 See it in the shop
+151 Search projects
+152 No projects have been published yet.
+153 Sustainability
+154 Indicative assessment by the AI.
+155 Part for the project “{0}”.
+156 Wrong PIN.
+157 Too many requests. Wait a few minutes.
+158 The AI key isn't valid. Check it in “Set up AI”.
+159 Your AI account has no credit.
+160 That AI model isn't available. Choose another one.
+161 The AI couldn't answer. Try again.
+162 The AI took too long. Try again.
+163 The AI can't help with this project.
+164 The AI didn't find a reliable price for this part.
+165 Without an AI there are only samples. Press “Set up AI”.
+166 Ollama wasn't found on this computer. Open it and try again.
+167 The goal is outside the allowed range.
+168 To set this up, open the app on the computer itself or with https://
+169 Page not found.
+170 A professional must check the structure, the electrics and the gas.
+171 Turquoise cove
+172 Sunset over the sea
+173 White village
+174 Colourful village
+175 Moonlit night
+176 Translating the components…
+177 Sign in
+178 My account
+179 Username
+180 Password
+181 Create account
+182 Sign out
+183 My projects
+184 Sign in on the headset with a code
+185 Code
+186 Enter this code on the other device. It expires in 5 minutes.
+187 Save your projects and your AI, and use them on the headset too.
+188 Delete account
+189 The password can't be recovered: keep it somewhere safe.
+190 Connect with {0}
+191 The {0} page will open. Sign in and authorise Andoit: there is no key to copy.
+192 Use an API key
+193 More options
+194 Use your ChatGPT Plus or Pro plan, without paying for the API separately.
+195 Connects through OpenRouter, which is pay as you go. You can also use your own key.
+196 Wrong username or password.
+197 The username needs at least 3 letters and the password 8 characters.
+198 That username is taken.
+199 The code isn't valid or has expired.
+200 Please sign in.
+201 Couldn't connect. Try again.
+202 Connected. You can close this window and go back to Andoit.
+203 Your ChatGPT account hasn't allowed its plan to be used in other apps.
+204 The ChatGPT session has expired. Connect it again.
+205 You've reached your ChatGPT plan's usage limit. Try later.
+206 Open Andoit on the computer that runs it (http://localhost:3000) to connect this AI. It will then work on the headset too.
+207 ChatGPT only allows this connection when Andoit runs on your own computer.
+208 I want to support projects
+209 I want to create a project
+210 Create a project
+211 Amount
+212 Once
+213 Every month
+214 Name others will see (blank: anonymous)
+215 Anonymous
+216 {0} a month
+217 {0} to go.
+218 Who supports it
+219 No contributions yet. Yours could be the first.
+220 and {0} more
+221 Contribute
+222 Simulate the contribution
+223 The minimum contribution is {0}.
+224 A monthly contribution stops by itself when the goal is reached. You can cancel it earlier in “My account”.
+225 Sign in to contribute every month.
+226 Once the goal is reached, the creator has {0} days to upload a video of themselves next to the finished project. If they don't, all the money is returned to everyone who contributed.
+227 Goal reached. The video is still missing: deadline, {0}.
+228 Video awaiting review.
+229 Project made real
+230 Project cancelled. All the money is being returned.
+231 Project cancelled. All the money has been returned.
+232 This project is awaiting review. Only you can see it.
+233 Upload the video
+234 Record a video of yourself next to the finished project. MP4 or WebM, up to {0} MB.
+235 Uploading… {0} %
+236 The file isn't a valid video or is too large.
+237 Cancel the project and return the money
+238 Are you sure? All the money will be returned and this can't be undone.
+239 My contributions
+240 Cancel the monthly contribution
+241 To review
+242 Approve
+243 Reject
+244 Reason
+245 The video wasn't accepted: {0}
+246 Returned
+247 Before deleting the account, cancel your monthly contributions and finish or cancel your projects.
+248 A project with contributions can no longer be changed.
+249 Published. It will appear in the list once reviewed.
+250 I agree to upload a video next to the finished project within {0} days of reaching the goal, or else all the money is returned.
+251 Sign in to publish a project.
+252 Raising funds
+253 Video missing
+254 Rejected
+255 {0} contributions couldn't be returned. Return them from Stripe.
+256 Created by {0}
+257 A public page will be created with the name, the model and the list of components. Anyone can contribute {0} or more, once or every month.
+258 Deadline passed
+259 Asking for more time
+260 Ask for more time
+261 Write to the people who contributed. Each one will decide whether to keep their contribution or get it back; anyone who doesn't reply within {0} days will be refunded.
+262 Message
+263 Years
+264 Notices to send
+265 Email isn't set up. Send each person their own link, separately.
+266 The deadline passed without raising the money. Before {0} it will be returned or more time will be requested.
+267 The deadline passed and more time has been requested, until {0}.
+268 You chose to keep your contribution. Thank you.
+269 Choose whether to keep your contribution or get it back. If you don't reply before {0}, it will be returned to you.
+270 Keep my contribution
+271 Get my money back
+272 Deadline to raise the money: {0}.
+273 If the money isn't raised in time, it is returned or you are asked to agree to a longer deadline.
+274 If the money isn't raised within {0} years, I will return it or ask contributors for more time.
+275 The project “{0}”, which you contributed to, didn't raise the money in time and is asking for more time, until {1}.

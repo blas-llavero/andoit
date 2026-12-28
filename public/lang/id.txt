@@ -1,0 +1,275 @@
+1 Tidak dapat terhubung ke server.
+2 Terjadi kesalahan.
+3 Tulis apa yang ingin Anda bangun.
+4 Menentukan komponen…
+5 Proyek contoh. Tekan “Atur AI” untuk membuat proyek Anda.
+6 Proyek ini dari versi lama. Tekan “Lihat komponen” untuk membuatnya ulang.
+7 Mencari harga…
+8 Harga yang ditemukan AI di {0}. Pastikan di toko.
+9 Paket isi {0}: {1}.
+10 Harga di {0}.
+11 Ongkos kirim: {0}.
+12 Termasuk ongkos kirim.
+13 Belum termasuk ongkos kirim.
+14 Harga perkiraan. Periksa di toko.
+15 Mencari harga asli… {0} dari {1}
+16 Ditemukan {0} dari {1} harga. Sisanya perkiraan.
+17 Harga diperbarui.
+18 Membuat kampanye…
+19 Jika tidak terbuka sendiri, buka di sini:
+20 PIN akses
+21 Masuk
+22 Akses diterima.
+23 Merancang model…
+24 Merancang hasil akhir. Akan muncul di sini dengan sendirinya.
+25 Proyek selesai
+26 Gagal dirancang. Tekan di sini.
+27 Atur AI untuk melihat hasilnya
+28 Atur AI
+29 Apa yang ingin Anda bangun?
+30 Tekan di sini untuk menulis
+31 Spasi
+32 Hapus
+33 Tutup
+34 Lihat komponen
+35 Berpikir…
+36 Papan ketik aplikasi
+37 Pengaturan
+38 Merancang model 3D… sisa {0}
+39 Total
+40 Ukuran asli
+41 Ukuran nyaman
+42 Harga dengan AI
+43 Mencari…
+44 Hentikan putaran
+45 Putar otomatis
+46 Atur ulang posisi
+47 Keluar
+48 Per unit. Anda perlu {0}.
+49 Perkecil
+50 Perbesar
+51 Putar
+52 Reset
+53 Buat ulang model 3D
+54 Cari harga asli dengan AI
+55 Beli di {0}
+56 Cari di {0}
+57 Minta donasi mikro {0}
+58 Tercapai: sudah bisa dibeli.
+59 {0} dari {1}
+60 Buka kampanye
+61 Simulasi: tidak ada uang sungguhan di sini.
+62 Model 3D: {0}
+63 dirancang oleh AI
+64 pustaka Andoit (CC0)
+65 Total semua komponen
+66 Lihat ukuran asli di depan saya
+67 Kembali ke maket
+68 Maket hanya gambaran: bukan denah konstruksi.
+69 Kembali ke daftar
+70 Lihat proyek yang sudah jadi
+71 ≈ menandakan harga perkiraan.
+72 Setiap pencarian memakai saldo akun AI Anda.
+73 Ukuran: {0}
+74 Salin tautan
+75 Tautan disalin.
+76 Tautan ini hanya berfungsi di jaringan Anda. Publikasikan aplikasi untuk menerima donasi.
+77 Kurang sekitar {0} donasi sebesar {1}.
+78 Realitas campuran
+79 Realitas virtual
+80 Buka halaman ini di browser Meta Quest Anda untuk masuk ke realitas campuran.
+81 Untuk memakai headset, buka alamat yang diawali https://
+82 Tidak dapat memulai: {0}
+83 Negara pembelian
+84 Tekan “Lihat komponen” untuk menghitung ulang harga dengan negara baru.
+85 Tempat berlindung darurat
+86 Kebun sayur keluarga
+87 Kompor surya
+88 Penyaring air
+89 Drone berkamera
+90 Robot otonom
+91 Penyiraman otomatis
+92 Lampu meja
+93 Atur AI
+94 AI menentukan komponen, memperkirakan harga, dan merancang model 3D.
+95 AI mana yang ingin Anda gunakan?
+96 Layanan lain yang kompatibel
+97 Alamat layanan
+98 Model
+99 Kunci API
+100 Tersimpan
+101 Tempel kunci Anda di sini
+102 Dapatkan kunci
+103 Simpan dan periksa
+104 Memeriksa…
+105 Terhubung. Anda bisa membuat proyek apa pun.
+106 Pengaturan dihapus.
+107 Kunci hanya disimpan di komputer yang menjalankan Andoit.
+108 Bayar sesuai pemakaian. Paket Max dan Team mencakup sedikit saldo bulanan.
+109 Langganan ChatGPT tidak mencakup API: dibayar terpisah.
+110 Satu kunci untuk banyak model terbuka. Juga mencari harga. Bayar sesuai pemakaian.
+111 Model terbuka dari beberapa penyedia. Token memerlukan izin “Inference Providers”.
+112 Gratis dan tanpa internet. Model kecil kurang akurat.
+113 Layanan apa pun yang kompatibel dengan API OpenAI.
+114 Bahasa
+115 Musik
+116 Volume
+117 Suara laut
+118 Latar realitas virtual
+119 Pantai Mediterania
+120 Foto 360° Anda
+121 Tanpa latar
+122 Utamakan bahan ramah lingkungan
+123 Aktif
+124 Nonaktif
+125 Angin sepoi
+126 Senja
+127 Marina
+128 Danai proyek
+129 Halaman publik akan dibuat berisi nama, maket, dan daftar komponen. Siapa pun dapat menyumbang {0}.
+130 Untuk siapa dan mengapa mereka membutuhkannya?
+131 Jangan cantumkan alamat, nomor telepon, atau data pribadi siapa pun.
+132 Publikasikan
+133 Perbarui
+134 Hapus dari daftar publik
+135 Proyek yang membutuhkan bantuan
+136 Lihat proyek
+137 Bagikan
+138 Bantu wujudkan proyek ini: {0}. Setiap {1} berarti.
+139 Dengan {0} Anda membantu membeli komponen.
+140 Komponen
+141 Terdanai
+142 Sumbang {0}
+143 Simulasikan sumbangan {0}
+144 Target tercapai. Terima kasih kepada semua yang telah menyumbang.
+145 {0} sumbangan
+146 Bilah ini sudah dikurangi biaya pembayaran, sekitar {0} untuk setiap {1}.
+147 {0} menerima uang saat Anda menyumbang, meskipun target tidak tercapai.
+148 Terima kasih atas sumbangan Anda.
+149 Kami sedang mengonfirmasi pembayaran Anda; mohon tunggu sebentar.
+150 Lihat di toko
+151 Cari proyek
+152 Belum ada proyek yang dipublikasikan.
+153 Keberlanjutan
+154 Penilaian AI sebagai gambaran saja.
+155 Komponen untuk proyek “{0}”.
+156 PIN salah.
+157 Terlalu banyak permintaan. Tunggu beberapa menit.
+158 Kunci AI tidak valid. Periksa di “Atur AI”.
+159 Akun AI Anda tidak memiliki saldo.
+160 Model AI itu tidak tersedia. Pilih yang lain.
+161 AI tidak dapat menjawab. Coba lagi.
+162 AI terlalu lama. Coba lagi.
+163 AI tidak dapat membantu proyek ini.
+164 AI tidak menemukan harga yang dapat dipercaya untuk komponen ini.
+165 Tanpa AI hanya ada contoh. Tekan “Atur AI”.
+166 Ollama tidak ditemukan di komputer ini. Buka lalu coba lagi.
+167 Target di luar batas yang diizinkan.
+168 Untuk mengatur ini, buka aplikasi di komputer itu sendiri atau dengan https://
+169 Halaman tidak ditemukan.
+170 Struktur, listrik, dan gas harus diperiksa oleh tenaga profesional.
+171 Teluk biru toska
+172 Matahari terbenam di laut
+173 Desa putih
+174 Desa berwarna
+175 Malam bulan purnama
+176 Menerjemahkan komponen…
+177 Masuk akun
+178 Akun saya
+179 Nama pengguna
+180 Kata sandi
+181 Buat akun
+182 Keluar akun
+183 Proyek saya
+184 Masuk di headset dengan kode
+185 Kode
+186 Masukkan kode ini di perangkat lain. Berlaku 5 menit.
+187 Simpan proyek dan AI Anda, lalu gunakan juga di headset.
+188 Hapus akun
+189 Kata sandi tidak dapat dipulihkan: simpan di tempat aman.
+190 Hubungkan dengan {0}
+191 Halaman {0} akan terbuka. Masuk dan izinkan Andoit: tidak perlu menyalin kunci.
+192 Gunakan kunci API
+193 Opsi lain
+194 Gunakan paket ChatGPT Plus atau Pro Anda tanpa membayar API terpisah.
+195 Terhubung melalui OpenRouter, bayar sesuai pemakaian. Anda juga bisa memakai kunci sendiri.
+196 Nama pengguna atau kata sandi salah.
+197 Nama pengguna minimal 3 huruf dan kata sandi minimal 8 karakter.
+198 Nama pengguna itu sudah ada.
+199 Kode tidak valid atau sudah kedaluwarsa.
+200 Silakan masuk dulu.
+201 Tidak dapat terhubung. Coba lagi.
+202 Terhubung. Anda dapat menutup jendela ini dan kembali ke Andoit.
+203 Akun ChatGPT Anda belum mengizinkan paketnya dipakai di aplikasi lain.
+204 Sesi ChatGPT telah berakhir. Hubungkan lagi.
+205 Anda telah mencapai batas pemakaian paket ChatGPT. Coba lagi nanti.
+206 Buka Andoit di komputer yang menjalankannya (http://localhost:3000) untuk menghubungkan AI ini. Setelah itu bisa dipakai juga di headset.
+207 ChatGPT hanya mengizinkan koneksi ini jika Andoit berjalan di komputer Anda sendiri.
+208 Saya ingin mendukung proyek
+209 Saya ingin membuat proyek
+210 Buat proyek
+211 Jumlah
+212 Sekali
+213 Setiap bulan
+214 Nama yang dilihat orang lain (kosong: anonim)
+215 Anonim
+216 {0} per bulan
+217 Kurang {0} lagi.
+218 Siapa yang mendukung
+219 Belum ada donasi. Donasi Anda bisa menjadi yang pertama.
+220 dan {0} lainnya
+221 Berdonasi
+222 Simulasikan donasi
+223 Donasi minimum adalah {0}.
+224 Donasi bulanan berhenti sendiri saat target tercapai. Anda dapat membatalkannya lebih awal di “Akun saya”.
+225 Masuk untuk berdonasi setiap bulan.
+226 Setelah target tercapai, pembuat proyek punya {0} hari untuk mengunggah video dirinya di samping proyek yang sudah jadi. Jika tidak, semua uang dikembalikan kepada para donatur.
+227 Target tercapai. Videonya belum ada: batas waktu, {0}.
+228 Video menunggu peninjauan.
+229 Proyek terwujud
+230 Proyek dibatalkan. Semua uang sedang dikembalikan.
+231 Proyek dibatalkan. Semua uang telah dikembalikan.
+232 Proyek ini menunggu peninjauan. Hanya Anda yang melihatnya.
+233 Unggah video
+234 Rekam video diri Anda di samping proyek yang sudah jadi. MP4 atau WebM, hingga {0} MB.
+235 Mengunggah… {0} %
+236 Berkas bukan video yang valid atau terlalu besar.
+237 Batalkan proyek dan kembalikan uang
+238 Yakin? Semua uang akan dikembalikan dan ini tidak dapat dibatalkan.
+239 Donasi saya
+240 Batalkan donasi bulanan
+241 Perlu ditinjau
+242 Setujui
+243 Tolak
+244 Alasan
+245 Video tidak diterima: {0}
+246 Dikembalikan
+247 Sebelum menghapus akun, batalkan donasi bulanan dan selesaikan atau batalkan proyek Anda.
+248 Proyek yang sudah menerima donasi tidak dapat diubah lagi.
+249 Diterbitkan. Akan tampil di daftar setelah ditinjau.
+250 Saya setuju mengunggah video di samping proyek yang sudah jadi dalam {0} hari setelah target tercapai, atau semua uang dikembalikan.
+251 Masuk untuk menerbitkan proyek.
+252 Menggalang dana
+253 Video belum ada
+254 Ditolak
+255 {0} donasi tidak dapat dikembalikan. Kembalikan melalui Stripe.
+256 Dibuat oleh {0}
+257 Halaman publik akan dibuat dengan nama, model, dan daftar komponen. Siapa pun dapat menyumbang {0} atau lebih, sekali atau setiap bulan.
+258 Batas waktu berakhir
+259 Meminta waktu tambahan
+260 Minta waktu tambahan
+261 Tulis kepada para donatur. Setiap orang memutuskan untuk mempertahankan donasinya atau mengambilnya kembali; yang tidak menjawab dalam {0} hari akan dikembalikan uangnya.
+262 Pesan
+263 Tahun
+264 Pemberitahuan yang harus dikirim
+265 Email belum diatur. Kirimkan tautan masing-masing orang secara terpisah.
+266 Batas waktu berakhir tanpa mencapai target. Sebelum {0} uang akan dikembalikan atau waktu tambahan akan diminta.
+267 Batas waktu berakhir dan waktu tambahan telah diminta, hingga {0}.
+268 Anda memilih mempertahankan donasi. Terima kasih.
+269 Pilih untuk mempertahankan donasi atau mengambilnya kembali. Jika tidak menjawab sebelum {0}, uang akan dikembalikan kepada Anda.
+270 Pertahankan donasi saya
+271 Kembalikan uang saya
+272 Batas waktu pengumpulan dana: {0}.
+273 Jika dana tidak terkumpul tepat waktu, uang dikembalikan atau Anda dimintai izin untuk memperpanjang waktu.
+274 Jika dalam {0} tahun dana tidak terkumpul, saya akan mengembalikannya atau meminta waktu tambahan kepada para donatur.
+275 Proyek “{0}” yang Anda dukung tidak mencapai target tepat waktu dan meminta tambahan waktu, hingga {1}.
