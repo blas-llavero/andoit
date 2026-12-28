@@ -275,3 +275,4 @@
 275 Le projet « {0} », auquel vous avez contribué, n'a pas réuni l'argent à temps et demande un délai, jusqu'au {1}.
 276 La clé est enregistrée uniquement dans ce navigateur. Ne l'utilisez pas sur un appareil partagé et fixez une limite de dépenses.
 277 Fonctionne uniquement sur l'ordinateur où se trouve Ollama. Fermez-le d'abord, puis rouvrez-le avec la variable OLLAMA_ORIGINS={0}.
+278 Ce navigateur ne peut pas afficher de graphismes 3D (WebGL 2). Mettez-le à jour, activez l'accélération matérielle ou essayez un autre navigateur.

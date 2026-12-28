@@ -275,3 +275,4 @@
 275 The project “{0}”, which you contributed to, didn't raise the money in time and is asking for more time, until {1}.
 276 The key is stored only in this browser. Don't use it on a shared device, and set a spending limit.
 277 Works only on the computer running Ollama. First close it and reopen it with the variable OLLAMA_ORIGINS={0}.
+278 This browser can't show 3D graphics (WebGL 2). Update it, turn on hardware acceleration or try another browser.

@@ -275,3 +275,4 @@
 275 O projeto «{0}», para o qual contribuiu, não reuniu o dinheiro a tempo e pede mais prazo, até {1}.
 276 A chave fica guardada só neste navegador. Não a use num dispositivo partilhado e defina um limite de gastos.
 277 Funciona só no computador onde está o Ollama. Antes, feche-o e abra-o com a variável OLLAMA_ORIGINS={0}.
+278 Este navegador não consegue mostrar gráficos 3D (WebGL 2). Atualize-o, ative a aceleração por hardware ou experimente outro navegador.

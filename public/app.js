@@ -415,7 +415,7 @@ function paintDetail(g, p, w, h) {
   if (!c.price?.real && S.cfg.webPrices) { btn(g, p, 'find', it.searching ? t('Buscando…') : t('Buscar precio real con IA'), 44, y, W, 70, it.searching ? null : () => findPrice(it), 'alt', 28); y += 80; }
   if (c.price) btn(g, p, 'buy', t(c.price.real ? 'Comprar en {0}' : 'Buscar en {0}', c.price.shop), 44, y, W, 84, () => buy(it), 'ink', 32); y += 104;
   const k = c.campaign;
-  if (!k && !web) { btn(g, p, 'fund', t('Pedir microdonaciones de {0}', coin(pcur())), 44, y, W, 84, c.price && !it.busy ? () => fund(it) : null, 'hot', 30); y += 120; }
+  if (!k && web) { /* sin servidor no se recauda */ } else if (!k) { btn(g, p, 'fund', t('Pedir microdonaciones de {0}', coin(pcur())), 44, y, W, 84, c.price && !it.busy ? () => fund(it) : null, 'hot', 30); y += 120; }
   else {
     rr(g, 44, y, W, 24, 12, '#d6dcd5'); rr(g, 44, y, Math.max(24, W * Math.min(1, k.net / k.goalCents)), 24, 12, GREEN);
     g.fillStyle = INK; font(g, 28, 650); y += 60;

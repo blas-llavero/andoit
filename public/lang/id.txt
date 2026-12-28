@@ -275,3 +275,4 @@
 275 Proyek “{0}” yang Anda dukung tidak mencapai target tepat waktu dan meminta tambahan waktu, hingga {1}.
 276 Kunci hanya disimpan di browser ini. Jangan gunakan di perangkat bersama dan tetapkan batas pengeluaran.
 277 Hanya berfungsi di komputer yang menjalankan Ollama. Tutup dulu, lalu buka lagi dengan variabel OLLAMA_ORIGINS={0}.
+278 Browser ini tidak dapat menampilkan grafik 3D (WebGL 2). Perbarui, aktifkan akselerasi perangkat keras, atau coba browser lain.
