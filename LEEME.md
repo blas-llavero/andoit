@@ -156,6 +156,21 @@ Cada persona que entra tiene su foto arriba a la derecha, con un menú: perfil, 
 
 Si guardas datos de otras personas, publica una política de privacidad y atiende sus peticiones de acceso y borrado.
 
+### Cuentas en GitHub Pages con Supabase
+
+La página estática puede tener cuentas, grupos, comentarios, mensajes y donaciones simuladas sin servidor propio.
+
+1. Crea un proyecto en https://supabase.com, en una región europea.
+2. Abre **SQL Editor**, pega todo `supabase/schema.sql` y pulsa **Run**. Al actualizar Andoit, repítelo: no borra datos.
+3. El correo que incluye Supabase solo escribe a miembros de tu equipo. Mientras no configures tu propio SMTP, desactiva la confirmación por correo en **Authentication**, en el proveedor **Email**. Así nadie comprueba que el correo sea de quien se registra.
+4. Escribe en `public/cloud.json` la dirección del proyecto y la clave **publishable**. Esa clave es pública. Nunca pongas la clave **secret** ni la **service_role**.
+5. Crea tu cuenta en la app y ejecuta en el SQL Editor `select andoit.admin('tu@correo.com');`. Desde entonces revisas los proyectos y vídeos nuevos en «Mis aportaciones y proyectos».
+6. Con SMTP propio, vuelve a activar la confirmación, añade la dirección de `community.html` en **URL Configuration** y pon `"mail": true` en `cloud.json`. Aparecerá «He olvidado la contraseña».
+
+Diferencias con el servidor de Node: para aportar hay que tener cuenta (se puede salir como anónimo), no hay aportaciones mensuales, el vídeo es un enlace de YouTube y no hay pagos reales. Los permisos están en `supabase/schema.sql`: las tablas no se pueden leer desde el navegador.
+
+Para probar el esquema en un PostgreSQL propio: `ANDOIT_PG=1 PGHOST=… PGPORT=… npm test`. Necesita el esquema `auth` y los roles `anon` y `authenticated`.
+
 ### Publicarla en Render
 
 1. Crea una cuenta en https://render.com y pulsa **New → Blueprint**. Elige este repositorio y confirma.

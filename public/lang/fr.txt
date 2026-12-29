@@ -334,3 +334,21 @@
 334 Quand vous suivez un groupe, ses membres peuvent voir votre profil.
 335 Mes créations et le casque
 336 Votre commentaire préviendra tous les membres du groupe.
+337 E-mail
+338 Nom que verront les autres
+339 E-mail ou mot de passe incorrect.
+340 Il existe déjà un compte avec cet e-mail.
+341 Le mot de passe doit avoir au moins 8 caractères.
+342 Nous vous avons envoyé un e-mail. Ouvrez le lien pour continuer.
+343 J'ai oublié mon mot de passe
+344 L'e-mail n'est pas valide.
+345 Vous avez atteint le maximum de projets enregistrés. Supprimez-en un.
+346 Requête trop volumineuse.
+347 Connectez-vous pour contribuer.
+348 Filmez-vous à côté du projet terminé, mettez la vidéo sur YouTube en public ou non répertoriée et collez le lien ici.
+349 Lien YouTube
+350 Ce lien n'est pas celui d'une vidéo YouTube.
+351 Envoyer la vidéo
+352 « {0} » est en attente de vérification.
+353 Une page publique sera créée avec le nom, la maquette et la liste des composants. Chacun pourra donner {0} ou plus.
+354 Créez un compte pour publier des projets, contribuer, commenter et écrire aux autres membres. Pour l'instant, les dons sont simulés.

@@ -334,3 +334,21 @@
 334 When you follow a group, its members can see your profile.
 335 My designs and the headset
 336 Your comment will notify every member of the group.
+337 Email
+338 Name others will see
+339 Wrong email or password.
+340 There is already an account with that email.
+341 The password needs at least 8 characters.
+342 We have sent you an email. Open the link to continue.
+343 I forgot my password
+344 The email is not valid.
+345 You have reached the maximum number of saved projects. Delete one.
+346 Request too large.
+347 Sign in to contribute.
+348 Record a video of yourself next to the finished project, upload it to YouTube as public or unlisted, and paste the link here.
+349 YouTube link
+350 That is not a link to a YouTube video.
+351 Send the video
+352 “{0}” is waiting for review.
+353 A public page will be created with the name, the model and the list of components. Anyone will be able to give {0} or more.
+354 Create an account to publish projects, contribute, comment and write to other members. For now, donations are simulated.

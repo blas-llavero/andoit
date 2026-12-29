@@ -334,3 +334,21 @@
 334 Al seguir un grupo, sus miembros pueden ver tu perfil.
 335 Mis diseños y el visor
 336 Tu comentario avisará a todos los miembros del grupo.
+337 Correo electrónico
+338 Nombre que verán los demás
+339 Correo o contraseña incorrectos.
+340 Ya hay una cuenta con ese correo.
+341 La contraseña necesita al menos 8 caracteres.
+342 Te hemos enviado un correo. Abre el enlace para continuar.
+343 He olvidado la contraseña
+344 El correo no es válido.
+345 Has llegado al máximo de proyectos guardados. Borra alguno.
+346 Petición demasiado grande.
+347 Inicia sesión para aportar.
+348 Graba un vídeo en el que aparezcas junto al proyecto terminado, súbelo a YouTube como público u oculto y pega aquí el enlace.
+349 Enlace de YouTube
+350 El enlace no es de un vídeo de YouTube.
+351 Enviar el vídeo
+352 «{0}» está pendiente de revisión.
+353 Se creará una página pública con el nombre, la maqueta y la lista de componentes. Cualquiera podrá aportar {0} o más.
+354 Crea una cuenta para publicar proyectos, aportar, comentar y escribir a otros miembros. De momento, las donaciones son una simulación.

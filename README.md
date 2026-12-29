@@ -15,7 +15,17 @@ Open **https://blasllavero.com/andoit/** on a Quest 3, a computer or a phone. No
 
 Accounts, published projects and donations need the server below.
 
-## Put it online with accounts
+## Accounts on GitHub Pages with Supabase
+
+The static page can have accounts, groups, comments, messages and simulated donations without a server of your own.
+
+1. Create a project in Supabase, open **SQL Editor**, paste [`supabase/schema.sql`](supabase/schema.sql) and run it.
+2. Write the project URL and its **publishable** key in [`public/cloud.json`](public/cloud.json). Never put a secret key there.
+3. Sign up in the app and run `select andoit.admin('your@email')` in the SQL Editor to review new projects.
+
+Finished-project videos are YouTube links. Real payments still need the Node server below.
+
+## Put it online with accounts (Node server)
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/blas-llavero/andoit)
 

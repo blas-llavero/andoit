@@ -2,7 +2,7 @@
 // Reutiliza los módulos de /lib. El mapa de importación de index.html cambia los de Node por shim.js.
 globalThis.process ||= { env: {} };
 const lib = (f) => import(new URL('../lib/' + f, import.meta.url));
-const [ai, set, { COUNTRIES }, { getPrice }] = await Promise.all(['ai.js', 'settings.js', 'countries.js', 'prices.js'].map(lib));
+const [ai, set, { COUNTRIES }, { getPrice }] = await Promise.all(['ai.js', 'settings.js', 'countries.js', 'prices.js'].map(lib)), { cloudOn, cloudApi } = await import('./cloud.js');
 set.loadSettings('andoit.ai');
 
 const TEMP = 'andoit.oauth', HOME = new URL('.', location.href).href, FAIL = 'No se ha podido conectar. Vuelve a intentarlo.', BAD = 'La IA no ha podido responder. Prueba otra vez.';
@@ -28,7 +28,8 @@ export async function returning() {
 }
 export async function local(path, b) {
   const u = new URL(path, 'http://x'), q = u.searchParams, p = u.pathname;
-  if (p === '/api/config') return { web: true, ai: ai.aiMode(), aiName: ai.aiName(), webPrices: ai.canSearch(), models: false, prices: false, payments: false, pin: false, needsPin: false, songs: [], photo: false, countries: Object.fromEntries(Object.entries(COUNTRIES).map(([k, v]) => [k, { currency: v.currency }])) };
+  if (p === '/api/config') return { web: true, cloud: cloudOn, isPublic: true, videoDays: 180, goalYears: 4, ai: ai.aiMode(), aiName: ai.aiName(), webPrices: ai.canSearch(), models: false, prices: false, payments: false, pin: false, needsPin: false, songs: [], photo: false, countries: Object.fromEntries(Object.entries(COUNTRIES).map(([k, v]) => [k, { currency: v.currency }])) };
+  if (cloudOn && /^\/api\/(me$|my\/|projects$|campaigns\/|profile$)/.test(p)) return cloudApi(path, b);
   if (p === '/api/me') return { name: null };
   if (p === '/api/ai') return !b ? set.publicSettings() : b.remove ? set.removeProvider(b.provider) : safe(set.saveProvider(b.provider, b));
   if (p === '/api/analyze') return safe(ai.analyze(b.text, b.country, { lang: b.lang, eco: b.eco !== false, demo: b.demo }));

@@ -27,8 +27,10 @@ const cur = () => S.cfg.countries[S.country].currency;
 
 // ---------- Datos ----------
 let web = null; // módulo que sustituye al servidor cuando no lo hay
+const alone = () => web && !S.cfg.cloud; // sin servidor ni Supabase no hay cuentas ni recaudación
+const pageUrl = (p) => web ? `community.html?p=/${p}&lang=${S.lang}` : `/${p}?lang=${S.lang}`;
 async function api(path, data) {
-  if (web) try { return await web.local(path, data); } catch (e) { throw new Error(tErr(e.message)); }
+  if (web) try { return await web.local(path, data); } catch (e) { throw Object.assign(new Error(tErr(e.message)), { status: e.status }); }
   const headers = { 'x-pin': store.get('pin') || '' };
   if (data) headers['content-type'] = 'application/json';
   const r = await fetch(path, { method: data ? 'POST' : 'GET', headers, body: data && JSON.stringify(data) }).catch(() => { throw new Error(t('No hay conexión con el servidor.')); });
@@ -202,8 +204,9 @@ async function publish(story, unlist) {
   } catch (e) { h.note = e.message; if (e.status === 401 && !xr.session) { $('pubdlg').close(); if (S.me.name) askPin(); else { meErr = true; meMsg = t('Inicia sesión para publicar un proyecto.'); drawMe(); $('medlg').showModal(); } } }
   h.busy = false; render(); drawPub();
 }
+let seen = 0;
 setInterval(async () => {
-  if (S.sel?.hero && S.project.campaign && !(document.hidden && !xr.session)) { const p = S.project; try { p.campaign = { ...p.campaign, ...await api('/api/campaigns/' + p.campaign.id), solids: undefined }; render(); save(); } catch (e) { if (e.status === 404) { p.campaign = null; render(); save(); } } return; }
+  if (S.sel?.hero && S.project.campaign && !(document.hidden && !xr.session)) { if (web && Date.now() - seen < 30000) return; seen = Date.now(); const p = S.project; try { p.campaign = { ...p.campaign, ...await api('/api/campaigns/' + p.campaign.id), solids: undefined }; render(); save(); } catch (e) { if (e.status === 404) { p.campaign = null; render(); save(); } } return; }
   const it = S.sel, c = it?.c.campaign;
   if (!c || c.done || document.hidden && !xr.session) return;
   try { it.c.campaign = await api('/api/campaigns/' + c.id); render(); save(); }
@@ -357,8 +360,8 @@ function paintConsole(g, p, w, h) {
   EXAMPLES().forEach(([k, d], i) => { btn(g, p, 'e' + i, t(k), 40 + i * (bw + 14), 186, bw, 58, () => example(k, d), 'alt', 23); });
   btn(g, p, 'go', S.busy ? t('Pensando…') : t('Ver componentes'), 40, 266, 380, 84, S.busy ? null : analyze, 'hot', 32);
   btn(g, p, 'kb', t('Teclado de la app'), 434, 266, 250, 84, () => show('keyboard'), 'alt', 26);
-  btn(g, p, 'set', t('Ajustes'), 698, 266, pr && !web ? 180 : w - 738, 84, () => show('settings'), 'alt', 26);
-  if (pr && !web) btn(g, p, 'fundp', t('Financiar el proyecto'), 892, 266, w - 932, 84, () => select(S.hero), 'ink', 26);
+  btn(g, p, 'set', t('Ajustes'), 698, 266, pr && !alone() ? 180 : w - 738, 84, () => show('settings'), 'alt', 26);
+  if (pr && !alone()) btn(g, p, 'fundp', t('Financiar el proyecto'), 892, 266, w - 932, 84, () => select(S.hero), 'ink', 26);
   g.fillStyle = S.err ? HOT : INK; font(g, 30, S.msg && S.err ? 650 : 600);
   const status = S.msg || (S.trans ? t('Traduciendo los componentes…') : '') || (S.pending ? t('Diseñando los modelos 3D… quedan {0}', S.pending) : '');
   if (status) wrap(g, status, 44, 400, w - 88, 38, 2);
@@ -440,7 +443,7 @@ function paintHero(g, p, w, h, it) {
   if (it.done) { btn(g, p, 'rs', t(it.realSize ? 'Volver a la maqueta' : 'Ver a tamaño real delante de mí'), 44, y, W, 78, () => { it.realSize = !it.realSize; resetPose(it); render(); }, 'ink', 28); y += 92; }
   if (canDesign()) { btn(g, p, 'redo', t(it.designing ? 'Diseñando el modelo…' : 'Rehacer modelo 3D'), 44, y, W, 70, it.designing ? null : () => designHero(), 'alt', 28); y += 84; }
   const k = S.project.campaign;
-  if (!k && web) { /* sin servidor no se recauda */ } else if (!k) { btn(g, p, 'fundp', t('Pedir microdonaciones de {0}', coin(pcur())), 44, y, W, 84, it.busy || it.designing ? null : () => publish(), 'hot', 30); y += 118; g.fillStyle = SOFT; font(g, 22, 500); if (!it.note) { wrap(g, t('Al conseguir el objetivo, quien lo crea tiene {0} días para subir un vídeo en el que aparezca junto al proyecto hecho. Si no lo sube, se devuelve todo el dinero a quienes han aportado.', S.cfg.videoDays), 44, y, W, 28, 5); return; } }
+  if (!k && alone()) { /* sin servidor no se recauda */ } else if (!k) { btn(g, p, 'fundp', t('Pedir microdonaciones de {0}', coin(pcur())), 44, y, W, 84, it.busy || it.designing ? null : () => publish(), 'hot', 30); y += 118; g.fillStyle = SOFT; font(g, 22, 500); if (!it.note) { wrap(g, t('Al conseguir el objetivo, quien lo crea tiene {0} días para subir un vídeo en el que aparezca junto al proyecto hecho. Si no lo sube, se devuelve todo el dinero a quienes han aportado.', S.cfg.videoDays), 44, y, W, 28, 5); return; } }
   else { rr(g, 44, y, W, 24, 12, '#d6dcd5'); rr(g, 44, y, Math.max(24, W * Math.min(1, k.net / k.goalCents)), 24, 12, GREEN); y += 58; g.fillStyle = INK; fitText(g, raised(k) + ' · ' + t('{0} aportaciones', k.donors), 44, y, W, 28, 650); y += 20; btn(g, p, 'camp', t('Abrir la campaña'), 44, y, W, 76, () => openLink(k.url, c.name), 'hot', 28); y += 104; }
   g.fillStyle = it.note ? HOT : SOFT; font(g, 22, 500); wrap(g, it.note || t('Maqueta orientativa: no sirve como plano de construcción.'), 44, Math.min(y, h - 60), W, 28, 2);
 }
@@ -491,7 +494,7 @@ function render() {
         const b = el('button', { type: 'button' }, el('b', { textContent: i.c.name }), el('span', { textContent: i.c.price ? (i.c.price.real ? '' : '≈ ') + money(lineCost(i.c), pcur()) : '…' }), el('small', { textContent: '× ' + i.c.quantity }));
         b.dataset.f = 'i' + i.c.id; b.onclick = () => { select(i); $('detail').querySelector('button')?.focus(); }; return el('li', {}, b);
       })), el('p', { className: 'total' }, el('span', { textContent: t('Total') }), el('span', { textContent: money(total(), pcur()) })),
-      web ? '' : el('button', { type: 'button', className: 'hot', textContent: t('Financiar el proyecto'), onclick: openPub }),
+      alone() ? '' : el('button', { type: 'button', className: 'hot', textContent: t('Financiar el proyecto'), onclick: openPub }),
       p.campaign ? campBox(p.campaign) : '',
       p.eco ? el('p', { className: 'eco' }, el('b', { textContent: '🌱 ' + t('Sostenibilidad') + '. ' }), p.eco + ' ' + t('Valoración orientativa de la IA.')) : '',
       el('p', { className: 'small', textContent: t('≈ indica un precio estimado.') }),
@@ -504,7 +507,7 @@ function render() {
       el('p', { className: 'price', textContent: money(total(), pcur()) }), el('p', { className: 'small', textContent: t('Total de los componentes') + (it.done ? '. ' + sizeText(it) : '') }),
       el('div', { className: 'row' }, B(t('Reducir'), 'alt', () => zoom(it, 1 / 1.3)), B(t('Ampliar'), 'alt', () => zoom(it, 1.3))),
       el('div', { className: 'row' }, B(t('Girar'), 'alt', () => turn(it, [0, 1, 0], Math.PI / 4)), B(t('Restablecer'), 'alt', () => resetPose(it))),
-      canDesign() ? el('div', { className: 'stack' }, web ? '' : B(t('Financiar el proyecto'), 'hot', openPub), B(t(it.designing ? 'Diseñando el modelo…' : 'Rehacer modelo 3D'), 'alt', () => designHero(), it.designing)) : '',
+      canDesign() ? el('div', { className: 'stack' }, alone() ? '' : B(t('Financiar el proyecto'), 'hot', openPub), B(t(it.designing ? 'Diseñando el modelo…' : 'Rehacer modelo 3D'), 'alt', () => designHero(), it.designing)) : '',
       el('p', { className: it.note ? 'small err' : 'small', textContent: it.note || t('Maqueta orientativa: no sirve como plano de construcción.') + ' ' + t('Un profesional debe revisar la estructura, la electricidad y el gas.') }));
   } else if (it) {
     const c = it.c, k = c.campaign, B = (textContent, cls, fn, f) => { const b = el('button', { type: 'button', textContent, className: cls, onclick: fn }); b.dataset.f = f; return b; };
@@ -608,7 +611,7 @@ function campBox(k) {
 function openPub() { if (!S.project) return; $('pubstory').value = S.project.story || ''; drawPub(); if (!$('pubdlg').open) $('pubdlg').showModal(); }
 function drawPub() {
   if (!S.project || xr.session) return; const k = S.project.campaign, h = S.hero;
-  $('pubname').textContent = S.project.title; $('pubtotal').textContent = money(total(), pcur()); $('pubnote').textContent = t('Se creará una página pública con el nombre, la maqueta y la lista de componentes. Cualquiera podrá aportar {0} o más, una vez o cada mes.', coin(pcur()));
+  $('pubname').textContent = S.project.title; $('pubtotal').textContent = money(total(), pcur()); $('pubnote').textContent = web ? t('Se creará una página pública con el nombre, la maqueta y la lista de componentes. Cualquiera podrá aportar {0} o más.', coin(pcur())) : t('Se creará una página pública con el nombre, la maqueta y la lista de componentes. Cualquiera podrá aportar {0} o más, una vez o cada mes.', coin(pcur()));
   $('pubpact').hidden = !!k; $('pubyes').required = !k; $('pubyest').textContent = t('Acepto subir un vídeo junto al proyecto hecho antes de {0} días desde que se consiga el objetivo, o que se devuelva todo el dinero.', S.cfg.videoDays) + ' ' + t('Si en {0} años no se reúne el dinero, lo devolveré o pediré más tiempo a quienes han aportado.', S.cfg.goalYears);
   $('pubgo').textContent = t(k ? 'Actualizar' : 'Publicar'); $('pubgo').disabled = !!h.busy || !!h.designing; $('puboff').hidden = !k; $('pubmsg').textContent = h.designing ? heroState(h) : h.note || ''; $('pubcamp').replaceChildren(k ? campBox(k) : '');
 }
@@ -621,7 +624,7 @@ const face = (u) => u.photo ? el('img', { className: 'av', src: u.photo, alt: ''
 const openMe = () => { meMsg = ''; drawMe(); $('medlg').showModal(); };
 function drawMe() {
   const u = S.me; const b = $('mebtn'); b.className = u.name ? 'face' : 'alt'; b.ariaLabel = u.name ? t('Mi cuenta') : null; b.replaceChildren(u.name ? face(u) : t('Iniciar sesión'), u.name && u.unread ? el('i', { className: 'dot', textContent: Math.min(99, u.unread) }) : ''); $('metitle').textContent = t(u.name ? 'Mis diseños y el visor' : 'Iniciar sesión'); $('mepin').hidden = !S.cfg?.pin || !!u.member;
-  const link = (p, k, n) => el('a', { href: `/${p}?lang=${S.lang}` }, t(k), n ? el('i', { className: 'dot', textContent: Math.min(99, n) }) : ''), item = (k, fn) => el('button', { type: 'button', textContent: t(k), onclick: () => { $('memenu').hidden = true; fn(); } });
+  const link = (p, k, n) => el('a', { href: pageUrl(p) }, t(k), n ? el('i', { className: 'dot', textContent: Math.min(99, n) }) : ''), item = (k, fn) => el('button', { type: 'button', textContent: t(k), onclick: () => { $('memenu').hidden = true; fn(); } });
   if (u.name) $('memenu').replaceChildren(el('b', { textContent: u.name }), link('profile', 'Mi perfil'), link('notices', 'Avisos', u.unread), link('messages', 'Mensajes'), link('groups', 'Grupos que sigo'), link('account', 'Mis aportaciones y proyectos'), item('Configurar IA', openAi), item('Mis diseños y el visor', openMe), item('Cerrar sesión', () => meDo({ do: 'logout' }))); else $('memenu').hidden = true;
   $('mein').hidden = !!u.name; $('meout').hidden = !u.name; $('memsg').textContent = meMsg; $('memsg').className = meErr ? 'err' : 'okmsg';
   $('melist').replaceChildren(...(u.projects || []).map((x) => el('li', {}, el('button', { type: 'button', onclick: () => openMine(x.id) }, el('b', { textContent: x.title }), el('span', { textContent: x.id === S.project?.id ? '✓' : '' })), el('button', { type: 'button', className: 'del', ariaLabel: t('Borrar') + ': ' + x.title, textContent: '×', onclick: () => dropMine(x.id) }))));
@@ -639,10 +642,10 @@ async function openMine(id) { try { const p = await api('/api/my/' + id); S.text
 async function dropMine(id) { try { await api('/api/my/' + id, { remove: true }); S.me.projects = S.me.projects.filter((x) => x.id !== id); if (S.project?.id === id) { clearTimeout(cloud); S.project.id = newId(); } } catch (e) { meErr = true; meMsg = e.message; } drawMe(); }
 $('mebtn').onclick = (e) => { if (!S.me.name) return openMe(); e.stopPropagation(); drawMe(); $('memenu').hidden = !$('memenu').hidden; };
 document.addEventListener('click', (e) => { if (!$('memenu').contains(e.target)) $('memenu').hidden = true; });
-setInterval(async () => { if (!S.me.name || document.hidden || xr.session) return; const v = await api('/api/me').catch(() => null); if (v?.name && v.unread !== S.me.unread) { S.me = v; drawMe(); } }, 60000);
+setInterval(async () => { if (!S.me.name || document.hidden || xr.session) return; const v = await api('/api/me?n').catch(() => null); if (v?.name && v.unread !== S.me.unread) { S.me = v; drawMe(); } }, 60000);
 $('mepin').onclick = () => { $('medlg').close(); askPin(); }; $('meclose').onclick = () => $('medlg').close();
 $('meform').onsubmit = (e) => { e.preventDefault(); meDo({ do: 'login', name: $('mename').value, password: $('mepass').value }); };
-$('mereg').onclick = () => meDo({ do: 'register', name: $('mename').value, password: $('mepass').value });
+$('mereg').onclick = () => web ? location.assign(pageUrl('account')) : meDo({ do: 'register', name: $('mename').value, password: $('mepass').value });
 $('mecodeform').onsubmit = (e) => { e.preventDefault(); meDo({ do: 'code', code: $('mecode').value }); };
 $('mepair').onclick = () => meDo({ do: 'pair' }); $('melogout').onclick = () => meDo({ do: 'logout' }); $('medel').onsubmit = (e) => { e.preventDefault(); meDo({ do: 'delete', password: $('medelpass').value }); };
 
@@ -663,7 +666,7 @@ document.addEventListener('visibilitychange', () => { if (!xr.session && music.c
 function staticTexts() {
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); for (const e of document.querySelectorAll('[data-ph]')) e.placeholder = t(e.dataset.ph);
   for (const o of $('country').options) o.textContent = `${countryName(o.value)} (${S.cfg.countries[o.value].currency === 'EUR' ? '€' : '$'})`;
-  $('xrmsg').textContent = S.help ? t(S.help) : ''; $('explore').href = '/projects?lang=' + S.lang;
+  $('xrmsg').textContent = S.help ? t(S.help) : ''; $('explore').href = pageUrl('projects');
 }
 
 function setCountry(c) { S.country = c; store.set('country', c); if (S.project && S.project.country !== c) say(t('Pulsa «Ver componentes» para recalcular los precios con el nuevo país.')); else render(); }
@@ -892,7 +895,7 @@ async function start() {
   await setLang(S.lang); S.cfg = await api('/api/config').catch((e) => { if (e.status !== 404) throw e; });
   if (!S.cfg?.countries) { // página estática: la app trabaja sola en el navegador
     web = await import('./local.js'); const back = await web.returning(); S.cfg = await api('/api/config');
-    Object.assign(PICKS.chatgpt, { connect: 'openrouter', page: 'OpenRouter', want: 'openai', note: PICKS.claude.note }); $('mebtn').hidden = $('explore').hidden = true; $('aisafe').dataset.t = 'La clave se guarda solo en este navegador. No la uses en un dispositivo compartido y pon un límite de gasto.';
+    Object.assign(PICKS.chatgpt, { connect: 'openrouter', page: 'OpenRouter', want: 'openai', note: PICKS.claude.note }); $('mebtn').hidden = $('explore').hidden = !S.cfg.cloud; if (S.cfg.cloud) { $('mecodeform').hidden = $('mepair').hidden = true; $('mein').querySelector('.small').hidden = true; $('mename').type = 'email'; $('mename').maxLength = 200; document.querySelector('[for=mename]').dataset.t = 'Correo electrónico'; } $('aisafe').dataset.t = 'La clave se guarda solo en este navegador. No la uses en un dispositivo compartido y pon un límite de gasto.';
     if (back !== null) { S.text = sessionStorage.getItem('andoit.text') || ''; $('text').value = S.text; openAi().then(() => { AI.err = !!back; AI.msg = t(back || 'Conectado. Ya puedes crear cualquier proyecto.'); drawAi(); }); }
   }
   const eu = { 'Europe/Madrid': 'ES', 'Atlantic/Canary': 'ES', 'Africa/Ceuta': 'ES', 'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/Rome': 'IT', 'Europe/Dublin': 'IE', 'Europe/Amsterdam': 'NL', 'America/Mexico_City': 'MX', 'Europe/Lisbon': 'PT', 'Europe/Andorra': 'AD', 'Europe/Brussels': 'BE', 'Europe/Vienna': 'AT', 'Asia/Kolkata': 'IN', 'Asia/Dhaka': 'BD', 'Asia/Jakarta': 'ID', 'Asia/Shanghai': 'CN', 'America/Sao_Paulo': 'BR', 'Europe/Moscow': 'RU' };

@@ -334,3 +334,21 @@
 334 Saat Anda mengikuti grup, anggotanya dapat melihat profil Anda.
 335 Desain saya dan headset
 336 Komentar Anda akan memberi tahu semua anggota grup.
+337 Email
+338 Nama yang dilihat orang lain
+339 Email atau kata sandi salah.
+340 Sudah ada akun dengan email itu.
+341 Kata sandi minimal 8 karakter.
+342 Kami telah mengirim email. Buka tautannya untuk melanjutkan.
+343 Lupa kata sandi
+344 Email tidak valid.
+345 Anda sudah mencapai batas proyek tersimpan. Hapus salah satu.
+346 Permintaan terlalu besar.
+347 Masuk untuk berkontribusi.
+348 Rekam video Anda di samping proyek yang sudah jadi, unggah ke YouTube sebagai publik atau tidak terdaftar, lalu tempel tautannya di sini.
+349 Tautan YouTube
+350 Itu bukan tautan video YouTube.
+351 Kirim video
+352 “{0}” sedang menunggu peninjauan.
+353 Halaman publik akan dibuat dengan nama, maket, dan daftar komponen. Siapa pun dapat memberi {0} atau lebih.
+354 Buat akun untuk menerbitkan proyek, berkontribusi, berkomentar, dan menulis ke anggota lain. Untuk saat ini, donasi hanya simulasi.

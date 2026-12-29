@@ -334,3 +334,21 @@
 334 Quan segueixes un grup, els seus membres poden veure el teu perfil.
 335 Els meus dissenys i el visor
 336 El teu comentari avisarà tots els membres del grup.
+337 Correu electrònic
+338 Nom que veuran els altres
+339 Correu o contrasenya incorrectes.
+340 Ja hi ha un compte amb aquest correu.
+341 La contrasenya necessita almenys 8 caràcters.
+342 T'hem enviat un correu. Obre l'enllaç per continuar.
+343 He oblidat la contrasenya
+344 El correu no és vàlid.
+345 Has arribat al màxim de projectes desats. Esborra'n algun.
+346 Petició massa gran.
+347 Inicia la sessió per aportar.
+348 Grava un vídeo en què surtis al costat del projecte acabat, puja'l a YouTube com a públic o ocult i enganxa aquí l'enllaç.
+349 Enllaç de YouTube
+350 L'enllaç no és d'un vídeo de YouTube.
+351 Envia el vídeo
+352 «{0}» està pendent de revisió.
+353 Es crearà una pàgina pública amb el nom, la maqueta i la llista de components. Qualsevol podrà aportar {0} o més.
+354 Crea un compte per publicar projectes, aportar, comentar i escriure a altres membres. De moment, les donacions són una simulació.

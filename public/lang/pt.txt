@@ -334,3 +334,21 @@
 334 Ao seguir um grupo, os membros podem ver o seu perfil.
 335 Os meus desenhos e os óculos
 336 O seu comentário avisará todos os membros do grupo.
+337 E-mail
+338 Nome que os outros verão
+339 E-mail ou palavra-passe incorretos.
+340 Já existe uma conta com esse e-mail.
+341 A palavra-passe precisa de pelo menos 8 caracteres.
+342 Enviámos-lhe um e-mail. Abra a ligação para continuar.
+343 Esqueci-me da palavra-passe
+344 O e-mail não é válido.
+345 Atingiu o máximo de projetos guardados. Apague algum.
+346 Pedido demasiado grande.
+347 Inicie sessão para contribuir.
+348 Grave um vídeo em que apareça junto ao projeto terminado, publique-o no YouTube como público ou não listado e cole aqui a ligação.
+349 Ligação do YouTube
+350 A ligação não é de um vídeo do YouTube.
+351 Enviar o vídeo
+352 «{0}» está à espera de revisão.
+353 Será criada uma página pública com o nome, a maquete e a lista de componentes. Qualquer pessoa poderá contribuir com {0} ou mais.
+354 Crie uma conta para publicar projetos, contribuir, comentar e escrever a outros membros. Por enquanto, os donativos são uma simulação.
