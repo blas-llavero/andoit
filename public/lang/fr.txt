@@ -278,3 +278,59 @@
 278 Ce navigateur ne peut pas afficher de graphismes 3D (WebGL 2). Mettez-le à jour, activez l'accélération matérielle ou essayez un autre navigateur.
 279 Bougez le téléphone pour regarder autour de vous et touchez une pièce pour la voir de près.
 280 Impossible d'ouvrir la caméra. Autorisez-la dans le navigateur et réessayez.
+281 Mon profil
+282 Notifications
+283 Messages privés
+284 Groupes que je suis
+285 Mes contributions et projets
+286 Changer la photo
+287 Retirer la photo
+288 Nom affiché
+289 À propos de moi
+290 Autoriser les membres de mes groupes à m'écrire
+291 Enregistrer
+292 Changer le mot de passe
+293 Mot de passe actuel
+294 Nouveau mot de passe
+295 Suivre
+296 Ne plus suivre
+297 {0} membres
+298 Membres et donateurs
+299 Responsable
+300 Donateur
+301 Abonné
+302 Écrire un message
+303 Envoyer
+304 Commentaires
+305 Écrivez un commentaire
+306 Publier le commentaire
+307 Répondre
+308 Pas encore de commentaires.
+309 Pour commenter, connectez-vous et faites une contribution.
+310 Votre nom et votre photo de profil seront visibles.
+311 Message supprimé
+312 {0} a écrit dans « {1} ».
+313 {0} vous a répondu dans « {1} ».
+314 Nouvelles de « {0} ».
+315 Réussi ! « {0} » a réuni tout l'argent grâce à vos contributions.
+316 « {0} » est devenu réalité. Vous pouvez voir la vidéo.
+317 {0} a donné {1} à « {2} ».
+318 « {0} » demande plus de temps. Décidez si vous maintenez votre contribution.
+319 « {0} » a été annulé et l'argent est rendu.
+320 {0} vous a envoyé un message.
+321 Vous n'avez pas de notifications.
+322 Vous n'avez pas encore de messages.
+323 Vous ne suivez encore aucun groupe.
+324 Cette personne n'accepte pas les messages.
+325 Vous ne pouvez écrire qu'aux membres de vos groupes.
+326 Bloquer
+327 Débloquer
+328 La contribution est pour
+329 Tout le projet
+330 Les personnes anonymes n'apparaissent pas dans cette liste.
+331 Connectez-vous pour relier votre IA.
+332 Je suis administrateur
+333 L'image n'est pas valide.
+334 Quand vous suivez un groupe, ses membres peuvent voir votre profil.
+335 Mes créations et le casque
+336 Votre commentaire préviendra tous les membres du groupe.

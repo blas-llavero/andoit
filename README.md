@@ -15,6 +15,14 @@ Open **https://blasllavero.com/andoit/** on a Quest 3, a computer or a phone. No
 
 Accounts, published projects and donations need the server below.
 
+## Put it online with accounts
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/blas-llavero/andoit)
+
+`render.yaml` creates the web service with a persistent disk and a random administrator PIN. After the first deploy, find `ACCESS_PIN` in the service's Environment tab, sign in to Andoit, open **My designs and the headset → I'm an administrator** and enter it once. Each person signs up and connects their own AI. Donations stay simulated until you add Stripe keys.
+
+To send visitors from the project page to your server, write its address in `server.json`.
+
 ## Run the server
 
 You need [Node.js](https://nodejs.org) 20.12 or later. There is nothing else to install.

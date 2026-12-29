@@ -278,3 +278,59 @@
 278 Aquest navegador no pot mostrar gràfics 3D (WebGL 2). Actualitza'l, activa l'acceleració per maquinari o prova-ho amb un altre navegador.
 279 Mou el mòbil per mirar al teu voltant i toca una peça per veure-la de prop.
 280 No s'ha pogut obrir la càmera. Dona permís al navegador i torna-ho a provar.
+281 El meu perfil
+282 Avisos
+283 Missatges
+284 Grups que segueixo
+285 Les meves aportacions i projectes
+286 Canvia la foto
+287 Treu la foto
+288 Nom que es mostra
+289 Sobre mi
+290 Permet que els membres dels meus grups m'escriguin
+291 Desa
+292 Canvia la contrasenya
+293 Contrasenya actual
+294 Contrasenya nova
+295 Segueix
+296 Deixa de seguir
+297 {0} membres
+298 Membres i donants
+299 Gestor
+300 Donant
+301 Seguidor
+302 Escriu un missatge
+303 Envia
+304 Comentaris
+305 Escriu un comentari
+306 Publica el comentari
+307 Respon
+308 Encara no hi ha comentaris.
+309 Per comentar, inicia la sessió i fes una aportació.
+310 Es veuran el teu nom i la teva foto de perfil.
+311 Missatge eliminat
+312 {0} ha escrit a «{1}».
+313 {0} t'ha respost a «{1}».
+314 Novetats de «{0}».
+315 Aconseguit! «{0}» ja té tots els diners gràcies a qui hi heu aportat.
+316 «{0}» s'ha fet realitat. Ja pots veure el vídeo.
+317 {0} ha aportat {1} a «{2}».
+318 «{0}» demana més temps. Decideix si mantens la teva aportació.
+319 «{0}» s'ha cancel·lat i es tornen els diners.
+320 {0} t'ha enviat un missatge.
+321 No tens avisos.
+322 Encara no tens missatges.
+323 Encara no segueixes cap grup.
+324 Aquesta persona no accepta missatges.
+325 Només pots escriure a membres dels teus grups.
+326 Bloca
+327 Desbloca
+328 L'aportació és per a
+329 Tot el projecte
+330 Les persones anònimes no surten en aquesta llista.
+331 Inicia la sessió per connectar la teva IA.
+332 Soc administrador
+333 La imatge no és vàlida.
+334 Quan segueixes un grup, els seus membres poden veure el teu perfil.
+335 Els meus dissenys i el visor
+336 El teu comentari avisarà tots els membres del grup.

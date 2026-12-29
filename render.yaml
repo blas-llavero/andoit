@@ -1,0 +1,20 @@
+# Publica Andoit con cuentas en Render: New > Blueprint > este repositorio.
+services:
+  - type: web
+    name: andoit
+    runtime: node
+    region: frankfurt
+    buildCommand: node --version
+    startCommand: node server.js
+    healthCheckPath: /api/config
+    disk:
+      name: data
+      mountPath: /var/andoit
+      sizeGB: 1
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: DATA_DIR, value: /var/andoit }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: IP_HEADER, value: cf-connecting-ip }
+      - { key: ACCESS_PIN, generateValue: true }
+      - { key: VIDEO_MAX_MB, value: "100" }

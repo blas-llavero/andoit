@@ -278,3 +278,59 @@
 278 Browser ini tidak dapat menampilkan grafik 3D (WebGL 2). Perbarui, aktifkan akselerasi perangkat keras, atau coba browser lain.
 279 Gerakkan ponsel untuk melihat sekeliling, dan ketuk komponen untuk melihatnya dari dekat.
 280 Kamera tidak dapat dibuka. Izinkan di browser lalu coba lagi.
+281 Profil saya
+282 Pemberitahuan
+283 Pesan pribadi
+284 Grup yang saya ikuti
+285 Donasi dan proyek saya
+286 Ganti foto
+287 Hapus foto
+288 Nama yang ditampilkan
+289 Tentang saya
+290 Izinkan anggota grup saya mengirim pesan
+291 Simpan
+292 Ganti kata sandi
+293 Kata sandi saat ini
+294 Kata sandi baru
+295 Ikuti
+296 Berhenti mengikuti
+297 {0} anggota
+298 Anggota dan donatur
+299 Pengelola
+300 Donatur
+301 Pengikut
+302 Tulis pesan
+303 Kirim
+304 Komentar
+305 Tulis komentar
+306 Kirim komentar
+307 Balas
+308 Belum ada komentar.
+309 Untuk berkomentar, masuk dan berikan donasi.
+310 Nama dan foto profil Anda akan terlihat.
+311 Pesan dihapus
+312 {0} menulis di “{1}”.
+313 {0} membalas Anda di “{1}”.
+314 Kabar dari “{0}”.
+315 Berhasil! “{0}” sudah terdanai penuh berkat semua donatur.
+316 “{0}” telah terwujud. Anda bisa menonton videonya.
+317 {0} menyumbang {1} untuk “{2}”.
+318 “{0}” meminta waktu tambahan. Putuskan apakah donasi Anda dipertahankan.
+319 “{0}” dibatalkan dan uang dikembalikan.
+320 {0} mengirim pesan kepada Anda.
+321 Tidak ada pemberitahuan.
+322 Anda belum punya pesan.
+323 Anda belum mengikuti grup apa pun.
+324 Orang ini tidak menerima pesan.
+325 Anda hanya bisa menulis kepada anggota grup Anda.
+326 Blokir
+327 Buka blokir
+328 Donasi untuk
+329 Seluruh proyek
+330 Orang anonim tidak muncul di daftar ini.
+331 Masuk untuk menghubungkan AI Anda.
+332 Saya administrator
+333 Gambar tidak valid.
+334 Saat Anda mengikuti grup, anggotanya dapat melihat profil Anda.
+335 Desain saya dan headset
+336 Komentar Anda akan memberi tahu semua anggota grup.

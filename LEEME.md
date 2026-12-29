@@ -142,6 +142,29 @@ Pasados años, algunas tarjetas ya no existen y la devolución puede fallar. Esa
 
 Con `ACCESS_PIN`, cualquier persona registrada puede enviar un proyecto, pero no se ve ni recauda hasta que un administrador lo aprueba. Es administrador quien inicia sesión y escribe el PIN una vez. Sin PIN, los proyectos se publican directamente.
 
+### Perfiles, grupos y comentarios
+
+Cada persona que entra tiene su foto arriba a la derecha, con un menú: perfil, avisos, mensajes, grupos y aportaciones.
+
+- **Cada proyecto es un grupo.** Lo forman quien lo creó, quienes aportan con su nombre de perfil y quienes pulsan **Seguir**. Con sesión iniciada se ve la lista de miembros.
+- **Anonimato:** quien aporta sin nombre, o con un nombre distinto al de su perfil, no aparece en la lista de miembros ni se enlaza con su cuenta.
+- **Aportar a un componente:** al aportar se puede elegir una pieza concreta. Lo que sobre pasa a las demás.
+- **Comentarios:** los escriben quienes han aportado y quien gestiona el proyecto. Quien gestiona recibe un aviso y puede contestar o borrar. Si publica un comentario nuevo, avisa a todo el grupo.
+- **Mensajes privados:** solo entre miembros de un mismo grupo. Se pueden desactivar en el perfil o bloquear a una persona. Quien administra el servidor puede leerlos en `data/social.json`: no van cifrados.
+- **Objetivo conseguido:** avisa dentro de la app a todas las personas registradas que han colaborado. Con SMTP y pagos reales, también por correo a quienes aportaron sin cuenta.
+- **Cada persona usa su IA.** Los ejemplos funcionan sin IA. La del servidor solo la usa quien tiene el PIN.
+
+Si guardas datos de otras personas, publica una política de privacidad y atiende sus peticiones de acceso y borrado.
+
+### Publicarla en Render
+
+1. Crea una cuenta en https://render.com y pulsa **New → Blueprint**. Elige este repositorio y confirma.
+2. Al terminar, copia `ACCESS_PIN` desde **Environment**.
+3. Abre la dirección que te da Render, crea tu cuenta y escribe el PIN en tu menú, **Mis diseños y el visor → Soy administrador**.
+4. Escribe esa dirección en `server.json` para que la página del proyecto lleve allí.
+
+Los datos están en el disco del servicio. Descarga una copia de vez en cuando.
+
 ### Publicar la app en internet
 
 Hasta que no esté publicada, los enlaces solo funcionan en tu red y las donaciones son simuladas.

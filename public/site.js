@@ -11,6 +11,17 @@ for (const f of document.querySelectorAll('form[data-json]')) f.onsubmit = async
     if (data.want) location.href = f.dataset.next ? f.dataset.next + '?lang=' + lang : data.want; else location.reload();
   } catch (x) { m.textContent = x.message; bs.forEach((b) => { b.disabled = false; }); }
 };
+// Foto de perfil: se recorta y se reduce aquí, así no se sube la original ni sus datos ocultos.
+const ph = document.getElementById('photo');
+if (ph) ph.onchange = async () => {
+  const m = document.getElementById('photomsg'); m.textContent = '';
+  try {
+    const b = await createImageBitmap(ph.files[0]), s = Math.min(b.width, b.height), c = document.createElement('canvas'); c.width = c.height = 320; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 320, 320); g.imageSmoothingQuality = 'high'; g.drawImage(b, (b.width - s) / 2, (b.height - s) / 2, s, s, 0, 0, 320, 320);
+    const r = await fetch('/api/profile', { method: 'POST', headers: { 'content-type': 'application/json', 'x-lang': lang }, body: JSON.stringify({ do: 'photo', image: c.toDataURL('image/jpeg', .85) }) }); if (!r.ok) throw new Error((await r.json()).error); location.reload();
+  } catch (e) { m.textContent = e.message; }
+};
+document.querySelector('.chat')?.lastElementChild?.scrollIntoView({ block: 'nearest' });
+document.addEventListener('click', (e) => { for (const d of document.querySelectorAll('.memenu[open]')) if (!d.contains(e.target)) d.open = false; });
 const v = document.getElementById('video');
 if (v) v.onchange = () => {
   const file = v.files[0], m = document.getElementById('videomsg'), x = new XMLHttpRequest(); if (!file) return; v.disabled = true; m.className = '';

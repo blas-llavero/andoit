@@ -278,3 +278,59 @@
 278 Este navegador não consegue mostrar gráficos 3D (WebGL 2). Atualize-o, ative a aceleração por hardware ou experimente outro navegador.
 279 Mova o telemóvel para olhar à sua volta e toque numa peça para a ver de perto.
 280 Não foi possível abrir a câmara. Dê permissão no navegador e tente outra vez.
+281 O meu perfil
+282 Avisos
+283 Mensagens
+284 Grupos que sigo
+285 As minhas contribuições e projetos
+286 Mudar a foto
+287 Remover a foto
+288 Nome apresentado
+289 Sobre mim
+290 Permitir que os membros dos meus grupos me escrevam
+291 Guardar
+292 Mudar a palavra-passe
+293 Palavra-passe atual
+294 Nova palavra-passe
+295 Seguir
+296 Deixar de seguir
+297 {0} membros
+298 Membros e doadores
+299 Gestor
+300 Doador
+301 Seguidor
+302 Escrever uma mensagem
+303 Enviar
+304 Comentários
+305 Escreva um comentário
+306 Publicar comentário
+307 Responder
+308 Ainda não há comentários.
+309 Para comentar, inicie sessão e faça uma contribuição.
+310 Serão visíveis o seu nome e a sua foto de perfil.
+311 Mensagem eliminada
+312 {0} escreveu em «{1}».
+313 {0} respondeu-lhe em «{1}».
+314 Novidades de «{0}».
+315 Conseguido! «{0}» já tem todo o dinheiro graças a quem contribuiu.
+316 «{0}» tornou-se realidade. Já pode ver o vídeo.
+317 {0} contribuiu com {1} para «{2}».
+318 «{0}» pede mais tempo. Decida se mantém a sua contribuição.
+319 «{0}» foi cancelado e o dinheiro está a ser devolvido.
+320 {0} enviou-lhe uma mensagem.
+321 Não tem avisos.
+322 Ainda não tem mensagens.
+323 Ainda não segue nenhum grupo.
+324 Esta pessoa não aceita mensagens.
+325 Só pode escrever a membros dos seus grupos.
+326 Bloquear
+327 Desbloquear
+328 A contribuição é para
+329 Todo o projeto
+330 As pessoas anónimas não aparecem nesta lista.
+331 Inicie sessão para ligar a sua IA.
+332 Sou administrador
+333 A imagem não é válida.
+334 Ao seguir um grupo, os membros podem ver o seu perfil.
+335 Os meus desenhos e os óculos
+336 O seu comentário avisará todos os membros do grupo.

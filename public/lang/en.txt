@@ -278,3 +278,59 @@
 278 This browser can't show 3D graphics (WebGL 2). Update it, turn on hardware acceleration or try another browser.
 279 Move your phone to look around, and tap a part to see it up close.
 280 Couldn't open the camera. Allow it in the browser and try again.
+281 My profile
+282 Notifications
+283 Messages
+284 Groups I follow
+285 My contributions and projects
+286 Change photo
+287 Remove photo
+288 Display name
+289 About me
+290 Let members of my groups message me
+291 Save
+292 Change password
+293 Current password
+294 New password
+295 Follow
+296 Unfollow
+297 {0} members
+298 Members and donors
+299 Manager
+300 Donor
+301 Follower
+302 Write a message
+303 Send
+304 Comments
+305 Write a comment
+306 Post comment
+307 Reply
+308 No comments yet.
+309 To comment, sign in and make a contribution.
+310 Your profile name and photo will be shown.
+311 Message deleted
+312 {0} wrote in “{1}”.
+313 {0} replied to you in “{1}”.
+314 News from “{0}”.
+315 Done! “{0}” is fully funded thanks to everyone who contributed.
+316 “{0}” has been made real. You can watch the video now.
+317 {0} contributed {1} to “{2}”.
+318 “{0}” is asking for more time. Decide whether to keep your contribution.
+319 “{0}” was cancelled and the money is being returned.
+320 {0} sent you a message.
+321 You have no notifications.
+322 You have no messages yet.
+323 You don't follow any groups yet.
+324 This person doesn't accept messages.
+325 You can only write to members of your groups.
+326 Block
+327 Unblock
+328 Contribute to
+329 The whole project
+330 Anonymous people don't appear in this list.
+331 Sign in to connect your AI.
+332 I'm an administrator
+333 The image isn't valid.
+334 When you follow a group, its members can see your profile.
+335 My designs and the headset
+336 Your comment will notify every member of the group.

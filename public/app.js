@@ -225,7 +225,7 @@ function askPin() {
   if (xr.session) return;
   const i = el('input', { type: 'password', autocomplete: 'off', id: 'pin' });
   const f = el('form', {}, el('label', { htmlFor: 'pin', textContent: t('PIN de acceso') }), i, el('div', { className: 'row' }, el('button', { textContent: t('Entrar') })));
-  f.onsubmit = async (e) => { e.preventDefault(); store.set('pin', i.value); try { await api('/api/check', {}); S.cfg = await api('/api/config'); $('linkbar').hidden = true; say(t('Acceso correcto.')); } catch (x) { say(x.message, true); } };
+  f.onsubmit = async (e) => { e.preventDefault(); store.set('pin', i.value); try { await api('/api/check', {}); S.cfg = await api('/api/config'); if (S.me.name) { S.me = await api('/api/me'); drawMe(); } $('linkbar').hidden = true; say(t('Acceso correcto.')); } catch (x) { say(x.message, true); } };
   $('linkbar').replaceChildren(f); $('linkbar').hidden = false;
 }
 
@@ -545,7 +545,7 @@ const PICKS = {
 };
 async function openAi() {
   AI.msg = ''; AI.err = false; $('aikey').value = '';
-  try { AI.data = await api('/api/ai'); } catch (e) { say(e.message, true); if (e.status === 401) askPin(); return; }
+  try { AI.data = await api('/api/ai'); } catch (e) { if (e.status === 401 && !S.me.name) { meErr = true; meMsg = t('Inicia sesión para conectar tu IA.'); drawMe(); $('medlg').showModal(); } else say(e.message, true); return; }
   const act = AI.data.active; if (act) AI.pick = act === 'openai' ? 'chatgpt' : act === 'openrouter' ? /^anthropic/.test(AI.data.providers.openrouter.model) ? 'claude' : /^x-ai/.test(AI.data.providers.openrouter.model) ? 'grok' : web && /^openai/.test(AI.data.providers.openrouter.model) ? 'chatgpt' : 'openrouter' : act;
   $('aiown').open = false;
   drawAi(); if (!$('aidlg').open) $('aidlg').showModal();
@@ -617,8 +617,12 @@ $('puboff').onclick = () => publish(null, true); $('pubclose').onclick = () => $
 
 // ---------- Cuenta ----------
 let meMsg = '', meErr = false;
+const face = (u) => u.photo ? el('img', { className: 'av', src: u.photo, alt: '', width: 40, height: 40 }) : Object.assign(el('span', { className: 'av', textContent: [...u.name][0].toUpperCase() }), { style: 'width:40px;height:40px;font-size:17px;background:#0e6b53' });
+const openMe = () => { meMsg = ''; drawMe(); $('medlg').showModal(); };
 function drawMe() {
-  const u = S.me; $('mebtn').textContent = u.name || t('Iniciar sesión'); $('mebtn').className = 'alt'; $('metitle').textContent = u.name || t('Iniciar sesión');
+  const u = S.me; const b = $('mebtn'); b.className = u.name ? 'face' : 'alt'; b.ariaLabel = u.name ? t('Mi cuenta') : null; b.replaceChildren(u.name ? face(u) : t('Iniciar sesión'), u.name && u.unread ? el('i', { className: 'dot', textContent: Math.min(99, u.unread) }) : ''); $('metitle').textContent = t(u.name ? 'Mis diseños y el visor' : 'Iniciar sesión'); $('mepin').hidden = !S.cfg?.pin || !!u.member;
+  const link = (p, k, n) => el('a', { href: `/${p}?lang=${S.lang}` }, t(k), n ? el('i', { className: 'dot', textContent: Math.min(99, n) }) : ''), item = (k, fn) => el('button', { type: 'button', textContent: t(k), onclick: () => { $('memenu').hidden = true; fn(); } });
+  if (u.name) $('memenu').replaceChildren(el('b', { textContent: u.name }), link('profile', 'Mi perfil'), link('notices', 'Avisos', u.unread), link('messages', 'Mensajes'), link('groups', 'Grupos que sigo'), link('account', 'Mis aportaciones y proyectos'), item('Configurar IA', openAi), item('Mis diseños y el visor', openMe), item('Cerrar sesión', () => meDo({ do: 'logout' }))); else $('memenu').hidden = true;
   $('mein').hidden = !!u.name; $('meout').hidden = !u.name; $('memsg').textContent = meMsg; $('memsg').className = meErr ? 'err' : 'okmsg';
   $('melist').replaceChildren(...(u.projects || []).map((x) => el('li', {}, el('button', { type: 'button', onclick: () => openMine(x.id) }, el('b', { textContent: x.title }), el('span', { textContent: x.id === S.project?.id ? '✓' : '' })), el('button', { type: 'button', className: 'del', ariaLabel: t('Borrar') + ': ' + x.title, textContent: '×', onclick: () => dropMine(x.id) }))));
 }
@@ -633,7 +637,10 @@ async function loadMe(fresh) {
 }
 async function openMine(id) { try { const p = await api('/api/my/' + id); S.text = p.text || ''; $('text').value = S.text; S.msg = ''; setProject(p); $('medlg').close(); localize(); } catch (e) { meErr = true; meMsg = e.message; drawMe(); } }
 async function dropMine(id) { try { await api('/api/my/' + id, { remove: true }); S.me.projects = S.me.projects.filter((x) => x.id !== id); if (S.project?.id === id) { clearTimeout(cloud); S.project.id = newId(); } } catch (e) { meErr = true; meMsg = e.message; } drawMe(); }
-$('mebtn').onclick = () => { meMsg = ''; drawMe(); $('medlg').showModal(); }; $('meclose').onclick = () => $('medlg').close();
+$('mebtn').onclick = (e) => { if (!S.me.name) return openMe(); e.stopPropagation(); drawMe(); $('memenu').hidden = !$('memenu').hidden; };
+document.addEventListener('click', (e) => { if (!$('memenu').contains(e.target)) $('memenu').hidden = true; });
+setInterval(async () => { if (!S.me.name || document.hidden || xr.session) return; const v = await api('/api/me').catch(() => null); if (v?.name && v.unread !== S.me.unread) { S.me = v; drawMe(); } }, 60000);
+$('mepin').onclick = () => { $('medlg').close(); askPin(); }; $('meclose').onclick = () => $('medlg').close();
 $('meform').onsubmit = (e) => { e.preventDefault(); meDo({ do: 'login', name: $('mename').value, password: $('mepass').value }); };
 $('mereg').onclick = () => meDo({ do: 'register', name: $('mename').value, password: $('mepass').value });
 $('mecodeform').onsubmit = (e) => { e.preventDefault(); meDo({ do: 'code', code: $('mecode').value }); };
@@ -895,7 +902,7 @@ async function start() {
   $('country').onchange = (e) => setCountry(e.target.value);
   $('text').oninput = (e) => { S.text = e.target.value; S.demo = ''; con.dirty = true; };
   $('form').onsubmit = (e) => { e.preventDefault(); if (S.text !== $('text').value) setText($('text').value); analyze(); };
-  await loadMe(false); drawMe(); if (S.cfg.needsPin) askPin();
+  await loadMe(false); drawMe();
   const p = store.get('project'); if (p?.components?.length && S.cfg.countries[p.country]) { setProject(p); localize(); } else if (S.me.projects?.[0]) await openMine(S.me.projects[0].id); else render();
   requestAnimationFrame(flat);
   const help = (k) => { S.help = k; $('xrmsg').textContent = t(k); }, OPEN = 'Abre esta página en el navegador de tus Meta Quest para entrar en realidad mixta.';

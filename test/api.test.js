@@ -62,14 +62,15 @@ const mock = http.createServer(async (q, r) => {
 let proc; const dir = mkdtempSync(join(tmpdir(), 'andoit-'));
 before(async () => {
   await new Promise((r) => mock.listen(UP, r));
-  proc = spawn(process.execPath, ['server.js'], { cwd: join(import.meta.dirname, '..'), env: { ...process.env, PORT: APP, HTTPS_PORT: 4012, DATA_DIR: dir, PUBLIC_URL: '', ACCESS_PIN: '1234', ANTHROPIC_API_KEY: 'k', ANTHROPIC_MODEL: 'm', ANTHROPIC_API: up, OPENAI_API: up, OPENAI_API_KEY: '', OPENROUTER_API: up + '/or', OPENAI_AUTH: up, OPENROUTER_API_KEY: '', OLLAMA_URL: 'http://localhost:4999', HF_TOKEN: '', POLYPIZZA_API_KEY: 'pp', POLYPIZZA_API: up, POLYPIZZA_STATIC: up, EBAY_CLIENT_ID: 'i', EBAY_CLIENT_SECRET: 's', EBAY_API: up, STRIPE_SECRET_KEY: 'sk_test', STRIPE_WEBHOOK_SECRET: 'whsec', STRIPE_API: up, ORGANIZER_NAME: 'Taller <b>X</b>' }, stdio: ['ignore', 'pipe', 'inherit'] });
+  proc = spawn(process.execPath, ['server.js'], { cwd: join(import.meta.dirname, '..'), env: { ...process.env, PORT: APP, HTTPS_PORT: 4012, DATA_DIR: dir, PUBLIC_URL: '', ACCESS_PIN: '1234', IP_HEADER: 'x-ip', ANTHROPIC_API_KEY: 'k', ANTHROPIC_MODEL: 'm', ANTHROPIC_API: up, OPENAI_API: up, OPENAI_API_KEY: '', OPENROUTER_API: up + '/or', OPENAI_AUTH: up, OPENROUTER_API_KEY: '', OLLAMA_URL: 'http://localhost:4999', HF_TOKEN: '', POLYPIZZA_API_KEY: 'pp', POLYPIZZA_API: up, POLYPIZZA_STATIC: up, EBAY_CLIENT_ID: 'i', EBAY_CLIENT_SECRET: 's', EBAY_API: up, STRIPE_SECRET_KEY: 'sk_test', STRIPE_WEBHOOK_SECRET: 'whsec', STRIPE_API: up, ORGANIZER_NAME: 'Taller <b>X</b>' }, stdio: ['ignore', 'pipe', 'inherit'] });
   await new Promise((r) => proc.stdout.on('data', (d) => /IA:/.test(d) && r()));
 });
 after(() => { proc.kill(); mock.close(); rmSync(dir, { recursive: true }); });
 const call = (p, data, pin = '1234') => fetch(app + p, { method: data ? 'POST' : 'GET', headers: { 'x-pin': pin, ...(data && { 'content-type': 'application/json' }) }, body: data && JSON.stringify(data), redirect: 'manual' });
 
 test('el PIN protege la IA y las campañas', async () => {
-  assert.equal((await call('/api/analyze', { text: 'un dron' }, 'mal')).status, 401);
+  assert.equal((await (await call('/api/analyze', { text: 'un dron' }, 'mal')).json()).source, 'demo'); // los ejemplos son libres; la IA del servidor, no
+  assert.ok((await call('/api/analyze', { text: 'una casa de madera' }, 'mal')).status >= 400); assert.equal(seen.ai, undefined);
   assert.equal((await call('/api/campaigns', { name: 'x' }, '')).status, 401);
 });
 test('la IA devuelve componentes validados', async () => {
@@ -173,7 +174,7 @@ test('cuentas: registro, sesión, código para el visor y proyectos privados', a
   await as('eva', '/api/me', { do: 'register', name: 'Eva', password: 'otra-secreta' }); assert.equal((await as('eva', '/api/my/proyecto01')).s, 404); assert.equal((await as('nadie', '/api/my/proyecto01')).s, 401);
 });
 test('conectar sin copiar claves: cada usuario usa su propia IA', async () => {
-  assert.equal((await as('ana', '/api/analyze', { text: 'un dron' })).s, 401); // sin PIN ni IA propia no gasta la del servidor
+  const cal = seen.ai; assert.equal((await as('ana', '/api/analyze', { text: 'un dron' })).j.source, 'demo'); assert.ok((await as('ana', '/api/analyze', { text: 'una casa de madera' })).s >= 400); assert.equal(seen.ai, cal); // sin PIN ni IA propia no gasta la del servidor
   assert.equal((await as('ana', '/api/ai')).j.active, null);
   const u = new URL((await as('ana', '/api/connect', { provider: 'openrouter', want: 'claude' })).j.url); assert.equal(u.searchParams.get('callback_url'), `http://localhost:${APP}/auth/callback`);
   assert.equal((await fetch(`${app}/auth/callback?code=c&state=falso`)).status, 400);
@@ -254,4 +255,25 @@ test('con Stripe: pide el correo solo al preguntar, y sin SMTP deja los enlaces 
   D.add(id, 'cs_test_m', 1000, { name: 'Pau', lang: 'ca' }, t0); await D.tick(end); D.askMore(id, 1, 'Hola', 'https://a.es', 'es', end); await D.tick(end);
   const l = D.untold(D.get(id)); assert.equal(l.length, 1); assert.match(l[0], /^pau@b\.es +https:\/\/a\.es\/c\/[a-f0-9]{12}\?lang=ca&k=[\w-]{24}$/); assert.ok(!/pau@/.test(JSON.stringify(D.view(id))));
   seen.refunds = []; await D.tick(end + 31 * 864e5); assert.equal(D.view(id).state, 'refunded'); assert.equal(seen.refunds[0][0], 'pi_m'); assert.ok(!/pau@/.test(readFileSync(join(dir, 'avisos.json'), 'utf8'))); process.env = old;
+});
+test('comunidad: comentarios, respuestas, avisos, grupos y mensajes', async () => {
+  const card = {}; for (const n of ['gestora', 'dona', 'fan', 'lejos', 'oculta']) { assert.equal((await as(n, '/api/me', { do: 'register', name: n, password: 'secreta-larga' }, { 'x-ip': '9.9.9.9' })).s, 200); card[n] = (await as(n, '/api/me')).j; } await as('gestora', '/api/check', {}, { 'x-pin': '1234' });
+  const { j: c } = await publicar('gestora', { parts: [{ name: 'Madera', quantity: 1, cost: 10 }, { name: 'Tornillos', quantity: 1, cost: 4 }] }), G = (who, d) => as(who, '/api/group', { id: c.id, ...d });
+  const pay = async (id, n, who, extra = {}) => { sessions[id] = { id, payment_intent: 'pi_' + id, payment_status: 'paid', currency: 'eur', amount_total: n, metadata: { campaign: c.id, ...extra } }; await fetch(`${app}/c/${c.id}?session_id=${id}`); };
+  await as('gestora', '/api/profile', { do: 'save', shown: 'Gestora Pública' }); assert.equal((await as('', '/api/campaigns/' + c.id)).j.ownerName, 'Gestora Pública'); await as('gestora', '/api/profile', { do: 'save', shown: 'gestora', dm: '1' });
+  await form('dona', c.id, { amount: '3', name: 'dona', part: '1' }); const meta = Object.fromEntries(['uid', 'name', 'pub', 'part'].map((k) => [k, seen.stripe.get(`metadata[${k}]`)])); assert.equal(meta.pub, '1'); assert.equal(meta.part, '1'); await pay('cs_test_c1', 300, 'dona', meta);
+  await form('oculta', c.id, { amount: '3', name: 'Seudónimo' }); assert.equal(seen.stripe.get('metadata[pub]'), null); await pay('cs_test_c2', 200, 'oculta', { uid: seen.stripe.get('metadata[uid]'), name: 'Seudónimo' });
+  let v = (await as('', '/api/campaigns/' + c.id)).j; assert.deepEqual(v.parts[1].by, ['dona']); assert.ok(v.parts[1].got > 0 && v.parts[1].got < 400); assert.equal(v.supporters.find((x) => x.name === 'dona').pid, card.dona.pid); assert.ok(!v.supporters.find((x) => x.name === 'Seudónimo').pid); assert.ok(!/"uid"|"pub"/.test(JSON.stringify(v)));
+  assert.equal((await G('nadie', { do: 'comment', text: 'x' })).s, 401); assert.equal((await G('fan', { do: 'follow' })).s, 200); assert.equal((await G('fan', { do: 'comment', text: 'x' })).s, 403);
+  assert.equal((await G('dona', { do: 'comment', text: '¿Cuándo empezáis? <script>' })).s, 200); assert.equal((await as('gestora', '/api/me')).j.unread, 3); // dos aportaciones y un comentario
+  const html = async (who, p) => (await fetch(app + p, { headers: { cookie: jar[who] || '' } })).text(); let page = await html('gestora', `/c/${c.id}`); assert.match(page, /¿Cuándo empezáis\? &#60;script&#62;/); const cid = /name="reply" value="([a-f0-9]{12})"/.exec(page)[1];
+  await G('gestora', { do: 'comment', text: 'En enero', reply: cid }); assert.equal((await as('dona', '/api/me')).j.unread, 1); assert.match(await html('dona', '/notices?lang=es'), /gestora te ha respondido/); assert.equal((await as('dona', '/api/me')).j.unread, 0);
+  await G('gestora', { do: 'comment', text: 'Novedad' }); assert.equal((await as('fan', '/api/me')).j.unread, 1); assert.equal((await G('fan', { do: 'erase', comment: cid })).s, 404); assert.equal((await G('dona', { do: 'erase', comment: cid })).s, 200); assert.doesNotMatch(await html('', `/c/${c.id}`), /Cuándo empezáis/);
+  page = await html('fan', `/c/${c.id}/people`); for (const n of ['gestora', 'dona', 'fan']) assert.match(page, new RegExp('>' + n + '<')); assert.doesNotMatch(page, /oculta|Seudónimo|lejos/); assert.equal((await fetch(`${app}/c/${c.id}/people`, { redirect: 'manual' })).status, 303);
+  const dm = (a, b, text = 'Hola') => as(a, '/api/dm', { to: card[b].pid, text }); assert.equal((await dm('lejos', 'dona')).s, 403); assert.equal((await dm('fan', 'oculta')).s, 403); assert.equal((await dm('fan', 'dona')).s, 200); assert.match(await html('dona', '/messages'), /Hola/); assert.equal((await fetch(app + '/messages/' + card.fan.pid, { redirect: 'manual' })).status, 303);
+  await as('dona', '/api/profile', { do: 'block', pid: card.fan.pid, on: '1' }); assert.equal((await dm('fan', 'dona')).s, 403); assert.ok(!(await html('lejos', '/messages/' + card.dona.pid)).includes('Hola'));
+  await pay('cs_test_c3', 1200, '', {}); assert.equal((await as('', '/api/campaigns/' + c.id)).j.state, 'funded'); for (const n of ['dona', 'oculta', 'fan', 'gestora']) assert.match(await html(n, '/notices?lang=es'), /¡Conseguido!/, n);
+  assert.equal((await as('fan', '/api/profile', { do: 'photo', image: 'data:image/jpeg;base64,' + Buffer.from('<svg>').toString('base64') })).s, 400); const jpg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(100)]); const ph = await as('fan', '/api/profile', { do: 'photo', image: 'data:image/jpeg;base64,' + jpg.toString('base64') }); assert.equal(ph.s, 200); assert.equal((await fetch(app + ph.j.photo)).headers.get('content-type'), 'image/jpeg');
+  await as('fan', '/api/profile', { do: 'save', shown: 'Fan <b>', bio: 'Hola' }); assert.equal((await as('fan', '/api/me')).j.name, 'Fan b'); assert.equal((await as('fan', '/api/profile', { do: 'password', old: 'mal', password: 'otra-secreta' })).s, 400); assert.equal((await as('fan', '/api/profile', { do: 'password', old: 'secreta-larga', password: 'otra-secreta' })).s, 200); assert.equal((await as('fan', '/api/me')).j.login, 'fan');
+  assert.equal((await as('fan', '/api/me', { do: 'delete', password: 'otra-secreta' })).s, 200); assert.ok(!(await html('dona', `/c/${c.id}/people`)).includes('Fan b')); assert.equal((await fetch(app + ph.j.photo)).status, 404);
 });

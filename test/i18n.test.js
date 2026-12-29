@@ -12,7 +12,7 @@ test('idiomas completos', () => {
 });
 test('todas las frases usadas están en la lista', () => {
   const keys = new Set(parse(raw('es').join('\n'))), miss = new Set();
-  for (const f of ['public/app.js', 'public/index.html', 'lib/page.js', 'server.js']) { const s = readFileSync(join(root, f), 'utf8');
+  for (const f of ['public/app.js', 'public/index.html', 'lib/page.js', 'lib/people.js', 'server.js']) { const s = readFileSync(join(root, f), 'utf8');
     for (const m of s.matchAll(/\bt\(([^()]*?)'([^']+)'(?:\s*:\s*'([^']+)')?/g)) for (const k of [m[2], m[3]]) if (k && /[a-zñ≈{]/i.test(k) && !keys.has(k)) miss.add(k);
     for (const m of s.matchAll(/data-t="([^"]+)"/g)) if (!keys.has(m[1])) miss.add(m[1]); }
   for (const f of ['lib/ai.js', 'lib/settings.js', 'lib/demo.js', 'lib/donations.js']) for (const m of readFileSync(join(root, f), 'utf8').matchAll(/Error\('([^']+)'\)/g)) if (!keys.has(m[1])) console.log('# sin traducir (error poco frecuente):', m[1]);

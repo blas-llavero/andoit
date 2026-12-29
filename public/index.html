@@ -5,7 +5,7 @@
 <script type="importmap">{"imports":{"node:fs":"./shim.js","node:path":"./shim.js","node:async_hooks":"./shim.js"}}</script></head>
 <body>
 <aside>
-  <header><p class="brand">Andoit</p><div class="row"><button type="button" id="setbtn" class="alt" data-t="Ajustes"></button><button type="button" id="mebtn" class="alt"></button></div></header>
+  <header><p class="brand">Andoit</p><div class="row"><button type="button" id="setbtn" class="alt" data-t="Ajustes"></button><button type="button" id="mebtn" class="alt"></button></div><div id="memenu" hidden></div></header>
   <div class="row"><button type="button" id="aibtn"></button><a class="btn alt" id="explore" href="/projects" data-t="Ver proyectos"></a></div>
   <div class="country"><label for="country" data-t="País de compra"></label><select id="country"></select></div>
   <form id="form">
@@ -50,6 +50,7 @@
   <p id="memsg" role="status"></p>
   <div id="meout"><p class="small" id="mecodehelp" data-t="Escribe este código en el otro dispositivo. Caduca en 5 minutos." hidden></p><button type="button" class="alt" id="mepair" data-t="Entrar en el visor con un código"></button>
     <p class="lbl" data-t="Mis proyectos"></p><ul id="melist"></ul>
+    <button type="button" class="alt" id="mepin" data-t="Soy administrador" hidden></button>
     <button type="button" class="alt" id="melogout" data-t="Cerrar sesión"></button>
     <details><summary data-t="Eliminar la cuenta"></summary><form id="medel"><label for="medelpass" data-t="Contraseña"></label><div class="row"><input id="medelpass" type="password" autocomplete="current-password" required><button class="hot" data-t="Eliminar la cuenta"></button></div></form></details></div>
   <button type="button" class="alt wide" id="meclose" data-t="Cerrar"></button></dialog>
