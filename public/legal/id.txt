@@ -1,6 +1,6 @@
 Andoit bisa digunakan tanpa akun. Jika Anda membuat akun, kami hanya menyimpan yang diperlukan agar layanan berfungsi. Kami tidak menjual data, tidak menampilkan iklan, dan tidak memakai alat analitik.
 # Siapa yang bertanggung jawab
-{name}. Alamat: {address}. Kontak untuk semua hal terkait privasi: {email}.
+{name}. Kontak untuk semua hal terkait privasi: {contact}.
 # Data yang kami proses
 - Saat mengunjungi halaman: halaman ini dihosting di GitHub Pages, dan GitHub mencatat alamat IP Anda demi keamanan.
 - Tanpa akun: desain, bahasa, negara, dan pengaturan Anda tetap di browser Anda.
@@ -24,6 +24,7 @@ Jika Anda menghubungkan AI, tulisan Anda dikirim langsung dari browser ke layana
 # Dengan siapa kami berbagi data
 - Supabase: menyimpan akun dan basis data atas nama kami. Data utama berada di Frankfurt (Jerman), di server Amazon Web Services.
 - GitHub: menghosting halaman.
+- Google: menerima apa yang Anda tulis di formulir kontak, yang memakai Google Forms.
 - Pihak berwenang: hanya jika diwajibkan hukum.
 Kontribusi bersifat simulasi dan kami tidak meminta data pembayaran. Kami akan memperbarui kebijakan ini sebelum menerima pembayaran nyata.
 # Transfer internasional
@@ -31,13 +32,13 @@ Supabase, GitHub, dan penyedianya dapat memproses data dari negara lain, seperti
 # Berapa lama kami menyimpannya
 Selama Anda memiliki akun. Anda bisa menghapusnya dari aplikasi: email, profil, desain, pemberitahuan, pesan pribadi, teks komentar, dan proyek tanpa kontribusi akan dihapus. Kontribusi Anda tetap ada tanpa nama atau kaitan dengan Anda. Cadangan dan log teknis dihapus sesuai jadwal setiap penyedia. Kami menyimpan lebih lama hanya yang diwajibkan hukum.
 # Hak Anda
-Anda bisa meminta akses ke data, memperbaikinya, menghapusnya, menerima salinan dalam format yang dapat digunakan kembali, membatasi penggunaannya, mengajukan keberatan, dan menarik persetujuan tanpa memengaruhi hal yang sudah dilakukan. Tulis ke {email}. Gratis, dan kami akan menjawab dalam satu bulan, kecuali hukum mengizinkan perpanjangan.
+Anda bisa meminta akses ke data, memperbaikinya, menghapusnya, menerima salinan dalam format yang dapat digunakan kembali, membatasi penggunaannya, mengajukan keberatan, dan menarik persetujuan tanpa memengaruhi hal yang sudah dilakukan. Tulis kepada kami: {contact}. Gratis, dan kami akan menjawab dalam satu bulan, kecuali hukum mengizinkan perpanjangan.
 Anda juga bisa mengadu ke Badan Perlindungan Data Spanyol (www.aepd.es) atau otoritas di negara Anda.
 # Sesuai tempat tinggal Anda
 - Wilayah Ekonomi Eropa, Britania Raya, dan Swiss: Anda memiliki semua hak di atas.
 - Brasil: Anda juga bisa menanyakan dengan siapa data Anda dibagikan dan menghubungi ANPD.
 - Amerika Serikat: kami tidak menjual data Anda atau membagikannya untuk iklan, dan menggunakan hak Anda tidak memengaruhi layanan.
-- India: Anda bisa menarik persetujuan, mengirim keluhan ke {email}, dan menghubungi otoritas perlindungan data.
+- India: Anda bisa menarik persetujuan, mengirim keluhan kepada kami ({contact}), dan menghubungi otoritas perlindungan data.
 - Negara lain: kami menghormati hak yang diberikan hukum Anda dan yang tidak dapat Anda lepaskan.
 - Rusia dan Tiongkok daratan: hukumnya menetapkan syarat yang saat ini tidak dapat kami penuhi, jadi kami tidak menawarkan akun kepada penduduk di sana. Aplikasi tanpa akun tidak mengirim data kepada kami.
 # Anak di bawah umur

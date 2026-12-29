@@ -1,6 +1,6 @@
 Andoit es pot fer servir sense compte. Si en crees un, desem només el necessari perquè funcioni. No venem dades, no mostrem publicitat i no fem servir eines d'analítica.
 # Qui n'és el responsable
-{name}. Adreça: {address}. Contacte per a qualsevol qüestió de privacitat: {email}.
+{name}. Contacte per a qualsevol qüestió de privacitat: {contact}.
 # Quines dades tractem
 - Quan visites la pàgina: està allotjada a GitHub Pages, i GitHub registra la teva adreça IP per seguretat.
 - Sense compte: els teus dissenys, idioma, país i configuració es queden al teu navegador.
@@ -24,6 +24,7 @@ Si connectes una IA, el que escrius va directament del teu navegador al servei q
 # Amb qui compartim les dades
 - Supabase: desa els comptes i la base de dades per encàrrec nostre. Les dades principals són a Frankfurt (Alemanya), en servidors d'Amazon Web Services.
 - GitHub: allotja la pàgina.
+- Google: rep el que escriguis al formulari de contacte, que fa servir Google Forms.
 - Autoritats: només quan la llei hi obligui.
 Les aportacions són simulades i no demanem dades de pagament. Abans d'acceptar pagaments reals actualitzarem aquesta política.
 # Transferències internacionals
@@ -31,13 +32,13 @@ Supabase, GitHub i els seus proveïdors poden tractar dades des d'altres països
 # Quant de temps les desem
 Mentre tinguis el compte. El pots eliminar des de l'app: s'esborren el correu, el perfil, els dissenys, els avisos i els missatges privats, el text dels comentaris i els projectes sense aportacions. Les teves aportacions queden sense nom ni vincle amb tu. Les còpies de seguretat i els registres tècnics s'esborren segons els terminis de cada proveïdor. Conservarem més temps només el que exigeixi la llei.
 # Els teus drets
-Pots demanar accés a les teves dades, corregir-les, esborrar-les, rebre'n una còpia en un format reutilitzable, limitar-ne l'ús, oposar-t'hi i retirar el consentiment sense que afecti el que s'ha fet abans. Escriu a {email}. És gratuït i respondrem en el termini d'un mes, tret que la llei permeti ampliar-lo.
+Pots demanar accés a les teves dades, corregir-les, esborrar-les, rebre'n una còpia en un format reutilitzable, limitar-ne l'ús, oposar-t'hi i retirar el consentiment sense que afecti el que s'ha fet abans. Escriu-nos: {contact}. És gratuït i respondrem en el termini d'un mes, tret que la llei permeti ampliar-lo.
 També pots reclamar davant l'Agència Espanyola de Protecció de Dades (www.aepd.es) o l'autoritat del teu país.
 # Segons on visquis
 - Espai Econòmic Europeu, Regne Unit i Suïssa: tens tots els drets anteriors.
 - Brasil: també pots demanar amb qui es comparteixen les teves dades i adreçar-te a l'ANPD.
 - Estats Units: no venem les teves dades ni les compartim per a publicitat, i exercir els teus drets no tindrà conseqüències en el servei.
-- Índia: pots retirar el consentiment, presentar una queixa a {email} i adreçar-te a l'autoritat de protecció de dades.
+- Índia: pots retirar el consentiment, presentar una queixa ({contact}) i adreçar-te a l'autoritat de protecció de dades.
 - Altres països: es respecten els drets que la teva llei et reconegui i als quals no puguis renunciar.
 - Rússia i Xina continental: les seves lleis imposen requisits que avui no podem complir, així que no oferim comptes a qui hi resideix. L'app sense compte no ens envia dades.
 # Menors d'edat

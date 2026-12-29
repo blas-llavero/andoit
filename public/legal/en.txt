@@ -1,6 +1,6 @@
 You can use Andoit without an account. If you create one, we store only what is needed to make it work. We do not sell data, show advertising or use analytics tools.
 # Who is responsible
-{name}. Address: {address}. Contact for any privacy matter: {email}.
+{name}. Contact for any privacy matter: {contact}.
 # What data we process
 - When you visit the page: it is hosted on GitHub Pages, and GitHub logs your IP address for security.
 - Without an account: your designs, language, country and settings stay in your browser.
@@ -24,6 +24,7 @@ If you connect an AI, what you type goes directly from your browser to the servi
 # Who we share data with
 - Supabase: stores accounts and the database on our behalf. The primary data is in Frankfurt (Germany), on Amazon Web Services servers.
 - GitHub: hosts the page.
+- Google: receives what you write in the contact form, which uses Google Forms.
 - Authorities: only when the law requires it.
 Contributions are simulated and we ask for no payment details. We will update this policy before accepting real payments.
 # International transfers
@@ -31,13 +32,13 @@ Supabase, GitHub and their providers may process data from other countries, such
 # How long we keep it
 For as long as you have the account. You can delete it from the app: this erases your email, profile, designs, notices and private messages, the text of your comments and any projects without contributions. Your contributions remain without your name or any link to you. Backups and technical logs are erased according to each provider's schedule. We will keep longer only what the law requires.
 # Your rights
-You can ask to access your data, correct it, delete it, receive a copy in a reusable format, restrict its use, object, and withdraw your consent without affecting what was done before. Write to {email}. It is free and we will reply within one month, unless the law allows more time.
+You can ask to access your data, correct it, delete it, receive a copy in a reusable format, restrict its use, object, and withdraw your consent without affecting what was done before. Write to us: {contact}. It is free and we will reply within one month, unless the law allows more time.
 You can also complain to the Spanish Data Protection Agency (www.aepd.es) or to the authority in your country.
 # Depending on where you live
 - European Economic Area, United Kingdom and Switzerland: you have all the rights above.
 - Brazil: you can also ask who your data is shared with and contact the ANPD.
 - United States: we do not sell your data or share it for advertising, and using your rights will not affect the service you receive.
-- India: you can withdraw your consent, send a complaint to {email} and contact the data protection authority.
+- India: you can withdraw your consent, send us a complaint ({contact}) and contact the data protection authority.
 - Other countries: we respect the rights your law gives you and that you cannot waive.
 - Russia and mainland China: their laws set requirements we cannot meet today, so we do not offer accounts to people who live there. The app without an account sends us no data.
 # Minors

@@ -173,7 +173,7 @@ Para probar el esquema en un PostgreSQL propio: `ANDOIT_PG=1 PGHOST=… PGPORT=�
 
 ### Política de privacidad
 
-El texto está en `public/legal/`, un archivo por idioma, y se ve en `public/privacy.html`. Escribe tu dirección y tu correo de contacto en `public/legal.json`. Tras la revisión de un profesional, cambia `"draft": true` por `false`. Si cambias qué datos trata Andoit, cambia también el texto. Es un punto de partida, no asesoramiento legal.
+El texto está en `public/legal/`, un archivo por idioma, y se ve en `public/privacy.html`. El nombre del responsable y el enlace de contacto están en `public/legal.json`. Para añadir una dirección, ponla ahí como `address` y escribe `{address}` en los textos. Tras la revisión de un profesional, cambia `"draft": true` por `false`. Si cambias qué datos trata Andoit, cambia también el texto. Es un punto de partida, no asesoramiento legal.
 
 ### Publicarla en Render
 

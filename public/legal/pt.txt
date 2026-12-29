@@ -1,6 +1,6 @@
 Pode usar o Andoit sem conta. Se criar uma, guardamos apenas o necessário para que funcione. Não vendemos dados, não mostramos publicidade e não usamos ferramentas de análise.
 # Quem é o responsável
-{name}. Morada: {address}. Contacto para qualquer questão de privacidade: {email}.
+{name}. Contacto para qualquer questão de privacidade: {contact}.
 # Que dados tratamos
 - Ao visitar a página: está alojada no GitHub Pages, e o GitHub regista o seu endereço IP por segurança.
 - Sem conta: os seus desenhos, idioma, país e definições ficam no seu navegador.
@@ -24,6 +24,7 @@ Se ligar uma IA, o que escreve vai diretamente do seu navegador para o serviço 
 # Com quem partilhamos os dados
 - Supabase: guarda as contas e a base de dados por nossa conta. Os dados principais estão em Frankfurt (Alemanha), em servidores da Amazon Web Services.
 - GitHub: aloja a página.
+- Google: recebe o que escrever no formulário de contacto, que usa o Google Forms.
 - Autoridades: apenas quando a lei obrigar.
 As contribuições são simuladas e não pedimos dados de pagamento. Atualizaremos esta política antes de aceitar pagamentos reais.
 # Transferências internacionais
@@ -31,13 +32,13 @@ A Supabase, o GitHub e os seus fornecedores podem tratar dados a partir de outro
 # Quanto tempo os guardamos
 Enquanto tiver a conta. Pode eliminá-la na aplicação: apagam-se o e-mail, o perfil, os desenhos, avisos e mensagens privadas, o texto dos comentários e os projetos sem contribuições. As suas contribuições ficam sem nome nem ligação a si. As cópias de segurança e os registos técnicos apagam-se segundo os prazos de cada fornecedor. Só guardaremos mais tempo o que a lei exigir.
 # Os seus direitos
-Pode pedir acesso aos seus dados, corrigi-los, apagá-los, receber uma cópia num formato reutilizável, limitar o seu uso, opor-se e retirar o consentimento sem afetar o que foi feito antes. Escreva para {email}. É gratuito e responderemos no prazo de um mês, salvo se a lei permitir prolongá-lo.
+Pode pedir acesso aos seus dados, corrigi-los, apagá-los, receber uma cópia num formato reutilizável, limitar o seu uso, opor-se e retirar o consentimento sem afetar o que foi feito antes. Escreva-nos: {contact}. É gratuito e responderemos no prazo de um mês, salvo se a lei permitir prolongá-lo.
 Também pode reclamar junto da Agência Espanhola de Proteção de Dados (www.aepd.es) ou da autoridade do seu país.
 # Consoante o local onde vive
 - Espaço Económico Europeu, Reino Unido e Suíça: tem todos os direitos anteriores.
 - Brasil: também pode pedir informações sobre com quem os seus dados são partilhados e recorrer à ANPD.
 - Estados Unidos: não vendemos os seus dados nem os partilhamos para publicidade, e exercer os seus direitos não terá consequências no serviço.
-- Índia: pode retirar o consentimento, apresentar uma queixa em {email} e recorrer à autoridade de proteção de dados.
+- Índia: pode retirar o consentimento, apresentar uma queixa ({contact}) e recorrer à autoridade de proteção de dados.
 - Outros países: respeitamos os direitos que a sua lei lhe reconheça e a que não possa renunciar.
 - Rússia e China continental: as suas leis impõem requisitos que hoje não podemos cumprir, por isso não oferecemos contas a quem lá reside. A aplicação sem conta não nos envia dados.
 # Menores

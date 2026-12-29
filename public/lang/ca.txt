@@ -359,3 +359,4 @@
 359 Es carregarà des de YouTube, que rebrà la teva adreça IP.
 360 Esborrany: falta la revisió d'un professional.
 361 pendent
+362 contacte
