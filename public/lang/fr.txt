@@ -352,3 +352,10 @@
 352 « {0} » est en attente de vérification.
 353 Une page publique sera créée avec le nom, la maquette et la liste des composants. Chacun pourra donner {0} ou plus.
 354 Créez un compte pour publier des projets, contribuer, commenter et écrire aux autres membres. Pour l'instant, les dons sont simulés.
+355 Politique de confidentialité
+356 J'ai 18 ans ou plus, je ne réside ni en Russie ni en Chine continentale et j'ai lu la politique de confidentialité.
+357 Cochez la case pour créer le compte.
+358 Voir la vidéo
+359 Elle se chargera depuis YouTube, qui recevra votre adresse IP.
+360 Brouillon : relecture par un professionnel à faire.
+361 à compléter

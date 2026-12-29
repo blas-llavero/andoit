@@ -22,6 +22,7 @@ if (ph) ph.onchange = async () => {
     await post('/api/profile', { do: 'photo', image: c.toDataURL('image/jpeg', .85) }); location.reload();
   } catch (e) { m.textContent = e.message; }
 };
+for (const b of document.querySelectorAll('[data-yt]')) b.onclick = () => b.replaceWith(Object.assign(document.createElement('iframe'), { src: `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1`, title: 'YouTube', allow: 'autoplay; fullscreen', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin' }));
 document.querySelector('.chat')?.lastElementChild?.scrollIntoView({ block: 'nearest' });
 document.addEventListener('click', (e) => { for (const d of document.querySelectorAll('.memenu[open]')) if (!d.contains(e.target)) d.open = false; });
 const v = document.getElementById('video');

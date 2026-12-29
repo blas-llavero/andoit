@@ -12,7 +12,7 @@ test('idiomas completos', () => {
 });
 test('todas las frases usadas están en la lista', () => {
   const keys = new Set(parse(raw('es').join('\n'))), miss = new Set();
-  for (const f of ['public/app.js', 'public/index.html', 'lib/page.js', 'lib/people.js', 'server.js', 'public/community.js']) { const s = readFileSync(join(root, f), 'utf8');
+  for (const f of ['public/app.js', 'public/index.html', 'lib/page.js', 'lib/people.js', 'server.js', 'public/community.js', 'public/privacy.js']) { const s = readFileSync(join(root, f), 'utf8');
     for (const m of s.matchAll(/\bt\(([^()]*?)'([^']+)'(?:\s*:\s*'([^']+)')?/g)) for (const k of [m[2], m[3]]) if (k && /[a-zñ≈{]/i.test(k) && !keys.has(k)) miss.add(k);
     for (const m of s.matchAll(/data-t="([^"]+)"/g)) if (!keys.has(m[1])) miss.add(m[1]); }
   for (const f of ['lib/ai.js', 'lib/settings.js', 'lib/demo.js', 'lib/donations.js']) for (const m of readFileSync(join(root, f), 'utf8').matchAll(/Error\('([^']+)'\)/g)) if (!keys.has(m[1])) console.log('# sin traducir (error poco frecuente):', m[1]);
@@ -25,4 +25,9 @@ test('los ejemplos están traducidos a todos los idiomas y coinciden con los del
   const get = (l) => parse(readFileSync(new URL(`../public/demo/${l}.txt`, import.meta.url), 'utf8')), es = get('es');
   assert.deepEqual(es, ['dron', 'riego', 'robot', 'lámpara'].flatMap((k) => { const p = demoProject(k); return [p.title, p.summary, ...p.components.flatMap((c) => [c.name, c.role])]; }));
   for (const l of Object.keys(LANGS)) { const v = get(l); assert.equal(v.length, es.length, l); assert.ok(v.every(Boolean), l); }
+});
+
+test('la política de privacidad tiene la misma estructura en todos los idiomas', () => {
+  const form = (l) => readFileSync(join(root, 'public/legal', l + '.txt'), 'utf8').trim().split('\n').map((x) => (/^(# |- )/.exec(x)?.[0] || 'p') + (x.match(/\{\w+\}/g) || []).sort().join());
+  for (const l of Object.keys(LANGS)) assert.deepEqual(form(l), form('es'), l);
 });

@@ -1,0 +1,50 @@
+Andoit es pot fer servir sense compte. Si en crees un, desem només el necessari perquè funcioni. No venem dades, no mostrem publicitat i no fem servir eines d'analítica.
+# Qui n'és el responsable
+{name}. Adreça: {address}. Contacte per a qualsevol qüestió de privacitat: {email}.
+# Quines dades tractem
+- Quan visites la pàgina: està allotjada a GitHub Pages, i GitHub registra la teva adreça IP per seguretat.
+- Sense compte: els teus dissenys, idioma, país i configuració es queden al teu navegador.
+- Amb compte: el correu, la contrasenya (només es desa de manera xifrada i irreversible), el nom que triïs i, si vols, una foto i una descripció. També es registren la data i l'adreça IP dels accessos.
+- La teva activitat: dissenys desats, projectes, aportacions, comentaris, grups, avisos, missatges privats i bloquejos.
+- Càmera, sensors i mans: es processen al teu dispositiu. No es graven ni s'envien.
+No demanem dades sensibles, com ara salut, religió o ideologia. No les publiquis, ni teves ni d'altres persones.
+# Què veuen els altres
+- Qualsevol: el teu nom, la foto, els projectes, els comentaris i les aportacions que facis amb el teu nom.
+- Els usuaris amb la sessió iniciada: a més, la teva descripció i els grups on surts.
+- Si aportes sense nom, els altres et veuen com a anònim, però l'aportació queda vinculada al teu compte a la base de dades.
+- Els missatges privats no estan xifrats d'extrem a extrem. Qui administra Andoit només hi accedirà si cal per seguretat, per una denúncia o per obligació legal.
+# Per a què les fem servir i amb quina base legal
+- Compte, projectes, aportacions, comentaris i missatges: per prestar-te el servei que demanes (contracte).
+- Foto i descripció: amb el teu consentiment. Les pots esborrar quan vulguis.
+- Seguretat, prevenció d'abusos i revisió de projectes: interès legítim a protegir els usuaris.
+- Peticions d'autoritats i conservació obligatòria: obligació legal.
+No prenem decisions automatitzades que t'afectin ni creem perfils comercials. El correu i la contrasenya són obligatoris per tenir compte; la resta és opcional.
+# Intel·ligència artificial, vídeos i enllaços
+Si connectes una IA, el que escrius va directament del teu navegador al servei que has triat, amb la teva pròpia clau, que es desa només al teu navegador. Els vídeos es carreguen des de YouTube només quan prems per veure'ls. Les botigues i xarxes socials reben dades només si n'obres els enllaços. Cada servei aplica la seva política de privacitat.
+# Amb qui compartim les dades
+- Supabase: desa els comptes i la base de dades per encàrrec nostre. Les dades principals són a Frankfurt (Alemanya), en servidors d'Amazon Web Services.
+- GitHub: allotja la pàgina.
+- Autoritats: només quan la llei hi obligui.
+Les aportacions són simulades i no demanem dades de pagament. Abans d'acceptar pagaments reals actualitzarem aquesta política.
+# Transferències internacionals
+Supabase, GitHub i els seus proveïdors poden tractar dades des d'altres països, com els Estats Units o Singapur. En aquests casos s'apliquen les clàusules contractuals tipus de la Comissió Europea o una altra garantia legal. Ens en pots demanar més informació. Si et connectes des de fora de la Unió Europea, les teves dades viatgen a Alemanya.
+# Quant de temps les desem
+Mentre tinguis el compte. El pots eliminar des de l'app: s'esborren el correu, el perfil, els dissenys, els avisos i els missatges privats, el text dels comentaris i els projectes sense aportacions. Les teves aportacions queden sense nom ni vincle amb tu. Les còpies de seguretat i els registres tècnics s'esborren segons els terminis de cada proveïdor. Conservarem més temps només el que exigeixi la llei.
+# Els teus drets
+Pots demanar accés a les teves dades, corregir-les, esborrar-les, rebre'n una còpia en un format reutilitzable, limitar-ne l'ús, oposar-t'hi i retirar el consentiment sense que afecti el que s'ha fet abans. Escriu a {email}. És gratuït i respondrem en el termini d'un mes, tret que la llei permeti ampliar-lo.
+També pots reclamar davant l'Agència Espanyola de Protecció de Dades (www.aepd.es) o l'autoritat del teu país.
+# Segons on visquis
+- Espai Econòmic Europeu, Regne Unit i Suïssa: tens tots els drets anteriors.
+- Brasil: també pots demanar amb qui es comparteixen les teves dades i adreçar-te a l'ANPD.
+- Estats Units: no venem les teves dades ni les compartim per a publicitat, i exercir els teus drets no tindrà conseqüències en el servei.
+- Índia: pots retirar el consentiment, presentar una queixa a {email} i adreçar-te a l'autoritat de protecció de dades.
+- Altres països: es respecten els drets que la teva llei et reconegui i als quals no puguis renunciar.
+- Rússia i Xina continental: les seves lleis imposen requisits que avui no podem complir, així que no oferim comptes a qui hi resideix. L'app sense compte no ens envia dades.
+# Menors d'edat
+Els comptes són només per a majors de 18 anys. Si saps que un menor en té un, escriu-nos i l'esborrarem.
+# Dades al teu navegador
+No fem servir galetes de publicitat ni de seguiment. Andoit desa al teu navegador la sessió, l'idioma, la configuració, els dissenys i, si la connectes, la clau de la teva IA. És necessari perquè funcioni i ho pots esborrar des del navegador.
+# Seguretat
+La connexió va xifrada i la base de dades limita el que pot fer cada usuari. Cap sistema és infal·lible. Si hi hagués un incident que t'afectés, avisaríem l'autoritat i a tu tal com exigeixi la llei.
+# Canvis i idiomes
+Si canviem res important, ho avisarem a Andoit abans d'aplicar-ho. Si hi ha diferències entre idiomes, val la versió en castellà, tret que la teva llei disposi una altra cosa. Última actualització: {date}.

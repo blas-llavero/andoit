@@ -352,3 +352,10 @@
 352 «{0}» está à espera de revisão.
 353 Será criada uma página pública com o nome, a maquete e a lista de componentes. Qualquer pessoa poderá contribuir com {0} ou mais.
 354 Crie uma conta para publicar projetos, contribuir, comentar e escrever a outros membros. Por enquanto, os donativos são uma simulação.
+355 Política de privacidade
+356 Tenho 18 anos ou mais, não resido na Rússia nem na China continental e li a política de privacidade.
+357 Marque a caixa para criar a conta.
+358 Ver o vídeo
+359 Será carregado do YouTube, que receberá o seu endereço IP.
+360 Rascunho: falta a revisão de um profissional.
+361 pendente

@@ -352,3 +352,10 @@
 352 “{0}” is waiting for review.
 353 A public page will be created with the name, the model and the list of components. Anyone will be able to give {0} or more.
 354 Create an account to publish projects, contribute, comment and write to other members. For now, donations are simulated.
+355 Privacy policy
+356 I am 18 or over, I do not live in Russia or mainland China, and I have read the privacy policy.
+357 Tick the box to create the account.
+358 Watch the video
+359 It will load from YouTube, which will receive your IP address.
+360 Draft: not yet reviewed by a professional.
+361 pending

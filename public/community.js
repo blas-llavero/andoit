@@ -39,6 +39,7 @@ if (html) {
   for (const i of d.querySelectorAll('img[src^="/img/"]')) { const c = i.dataset.src; if (c) i.src = c; else i.remove(); }
   for (const f of d.querySelectorAll('form:not([data-json])')) if (f.method === 'get') { const s = new URL(f.getAttribute('action') || path, 'http://x').pathname; f.setAttribute('action', 'community.html'); f.prepend(Object.assign(d.createElement('input'), { type: 'hidden', name: 'p', value: s })); } else f.setAttribute('data-json', '');
   document.title = d.title; document.body.className = d.body.className; document.body.replaceChildren(...d.body.childNodes);
+  const legal = document.createElement('p'); legal.className = 'foot small'; legal.append(Object.assign(document.createElement('a'), { href: 'privacy.html?lang=' + l, textContent: t('Política de privacidad') })); document.body.append(legal);
   if (d.querySelector('meta[name=robots]')) document.head.append(d.querySelector('meta[name=robots]'));
   // site.js y viewer.js usan esto en lugar de pedir los datos al servidor.
   globalThis.andoit = { link, project: shown, post: async (a, b) => { try { return await C.cloudApi(a, b); } catch (e) { throw new Error(t(e.message)); } } };

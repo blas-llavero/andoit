@@ -1,0 +1,50 @@
+Andoit se puede usar sin cuenta. Si creas una, guardamos solo lo necesario para que funcione. No vendemos datos, no mostramos publicidad y no usamos herramientas de analítica.
+# Quién es el responsable
+{name}. Dirección: {address}. Contacto para cualquier cuestión de privacidad: {email}.
+# Qué datos tratamos
+- Al visitar la página: está alojada en GitHub Pages, y GitHub registra tu dirección IP por seguridad.
+- Sin cuenta: tus diseños, idioma, país y ajustes se quedan en tu navegador.
+- Con cuenta: tu correo, tu contraseña (solo se guarda de forma cifrada e irreversible), el nombre que elijas y, si quieres, una foto y una descripción. También se registran la fecha y la dirección IP de los accesos.
+- Tu actividad: diseños guardados, proyectos, aportaciones, comentarios, grupos, avisos, mensajes privados y bloqueos.
+- Cámara, sensores y manos: se procesan en tu dispositivo. No se graban ni se envían.
+No pedimos datos sensibles, como salud, religión o ideología. No los publiques, ni tuyos ni de otras personas.
+# Qué ven los demás
+- Cualquiera: tu nombre, tu foto, tus proyectos, tus comentarios y las aportaciones que hagas con tu nombre.
+- Los usuarios con sesión iniciada: además, tu descripción y los grupos en los que apareces.
+- Si aportas sin nombre, los demás te ven como anónimo, pero la aportación queda vinculada a tu cuenta en la base de datos.
+- Los mensajes privados no están cifrados de extremo a extremo. Quien administra Andoit solo accederá a ellos si hace falta por seguridad, por una denuncia o por obligación legal.
+# Para qué los usamos y con qué base legal
+- Cuenta, proyectos, aportaciones, comentarios y mensajes: para prestarte el servicio que pides (contrato).
+- Foto y descripción: con tu consentimiento. Puedes borrarlas cuando quieras.
+- Seguridad, prevención de abusos y revisión de proyectos: interés legítimo en proteger a los usuarios.
+- Peticiones de autoridades y conservación obligatoria: obligación legal.
+No tomamos decisiones automatizadas que te afecten ni creamos perfiles comerciales. El correo y la contraseña son obligatorios para tener cuenta; el resto es opcional.
+# Inteligencia artificial, vídeos y enlaces
+Si conectas una IA, lo que escribes va directamente de tu navegador al servicio que has elegido, con tu propia clave, que se guarda solo en tu navegador. Los vídeos se cargan desde YouTube solo cuando pulsas para verlos. Las tiendas y redes sociales reciben datos solo si abres sus enlaces. Cada servicio aplica su propia política de privacidad.
+# Con quién compartimos los datos
+- Supabase: guarda las cuentas y la base de datos por encargo nuestro. Los datos principales están en Fráncfort (Alemania), en servidores de Amazon Web Services.
+- GitHub: aloja la página.
+- Autoridades: solo cuando la ley obligue.
+Las aportaciones son simuladas y no pedimos datos de pago. Antes de aceptar pagos reales actualizaremos esta política.
+# Transferencias internacionales
+Supabase, GitHub y sus proveedores pueden tratar datos desde otros países, como Estados Unidos o Singapur. En esos casos se aplican las cláusulas contractuales tipo de la Comisión Europea u otra garantía legal. Puedes pedirnos más información. Si te conectas desde fuera de la Unión Europea, tus datos viajan a Alemania.
+# Cuánto tiempo los guardamos
+Mientras tengas la cuenta. Puedes eliminarla desde la app: se borran tu correo, tu perfil, tus diseños, avisos y mensajes privados, el texto de tus comentarios y los proyectos sin aportaciones. Tus aportaciones quedan sin nombre ni vínculo contigo. Las copias de seguridad y los registros técnicos se borran según los plazos de cada proveedor. Conservaremos más tiempo solo lo que exija la ley.
+# Tus derechos
+Puedes pedir acceso a tus datos, corregirlos, borrarlos, recibir una copia en un formato reutilizable, limitar su uso, oponerte y retirar tu consentimiento sin que afecte a lo anterior. Escribe a {email}. Es gratis y responderemos en el plazo de un mes, salvo que la ley permita ampliarlo.
+También puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es) o ante la autoridad de tu país.
+# Según dónde vivas
+- Espacio Económico Europeo, Reino Unido y Suiza: tienes todos los derechos anteriores.
+- Brasil: también puedes pedir información sobre con quién se comparten tus datos y acudir a la ANPD.
+- Estados Unidos: no vendemos tus datos ni los compartimos para publicidad, y ejercer tus derechos no tendrá consecuencias en el servicio.
+- India: puedes retirar tu consentimiento, presentar una queja en {email} y acudir a la autoridad de protección de datos.
+- Otros países: se respetan los derechos que tu ley te reconozca y a los que no puedas renunciar.
+- Rusia y China continental: sus leyes imponen requisitos que hoy no podemos cumplir, así que no ofrecemos cuentas a quienes residen allí. La app sin cuenta no nos envía datos.
+# Menores de edad
+Las cuentas son solo para mayores de 18 años. Si sabes que un menor tiene una, escríbenos y la borraremos.
+# Datos en tu navegador
+No usamos cookies de publicidad ni de seguimiento. Andoit guarda en tu navegador la sesión, el idioma, los ajustes, los diseños y, si la conectas, la clave de tu IA. Es necesario para que funcione y puedes borrarlo desde el navegador.
+# Seguridad
+La conexión va cifrada y la base de datos limita lo que puede hacer cada usuario. Ningún sistema es infalible. Si hubiera un incidente que te afectara, avisaríamos a la autoridad y a ti como exija la ley.
+# Cambios e idiomas
+Si cambiamos algo importante, lo avisaremos en Andoit antes de aplicarlo. Si hay diferencias entre idiomas, vale la versión en español, salvo que tu ley disponga otra cosa. Última actualización: {date}.

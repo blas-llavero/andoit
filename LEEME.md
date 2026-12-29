@@ -171,6 +171,10 @@ Diferencias con el servidor de Node: para aportar hay que tener cuenta (se puede
 
 Para probar el esquema en un PostgreSQL propio: `ANDOIT_PG=1 PGHOST=… PGPORT=… npm test`. Necesita el esquema `auth` y los roles `anon` y `authenticated`.
 
+### Política de privacidad
+
+El texto está en `public/legal/`, un archivo por idioma, y se ve en `public/privacy.html`. Escribe tu dirección y tu correo de contacto en `public/legal.json`. Tras la revisión de un profesional, cambia `"draft": true` por `false`. Si cambias qué datos trata Andoit, cambia también el texto. Es un punto de partida, no asesoramiento legal.
+
 ### Publicarla en Render
 
 1. Crea una cuenta en https://render.com y pulsa **New → Blueprint**. Elige este repositorio y confirma.

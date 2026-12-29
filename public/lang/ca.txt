@@ -352,3 +352,10 @@
 352 «{0}» està pendent de revisió.
 353 Es crearà una pàgina pública amb el nom, la maqueta i la llista de components. Qualsevol podrà aportar {0} o més.
 354 Crea un compte per publicar projectes, aportar, comentar i escriure a altres membres. De moment, les donacions són una simulació.
+355 Política de privacitat
+356 Tinc 18 anys o més, no resideixo a Rússia ni a la Xina continental i he llegit la política de privacitat.
+357 Marca la casella per crear el compte.
+358 Mira el vídeo
+359 Es carregarà des de YouTube, que rebrà la teva adreça IP.
+360 Esborrany: falta la revisió d'un professional.
+361 pendent

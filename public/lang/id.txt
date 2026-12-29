@@ -352,3 +352,10 @@
 352 “{0}” sedang menunggu peninjauan.
 353 Halaman publik akan dibuat dengan nama, maket, dan daftar komponen. Siapa pun dapat memberi {0} atau lebih.
 354 Buat akun untuk menerbitkan proyek, berkontribusi, berkomentar, dan menulis ke anggota lain. Untuk saat ini, donasi hanya simulasi.
+355 Kebijakan privasi
+356 Saya berusia 18 tahun atau lebih, tidak tinggal di Rusia atau Tiongkok daratan, dan sudah membaca kebijakan privasi.
+357 Centang kotak untuk membuat akun.
+358 Tonton video
+359 Video akan dimuat dari YouTube, yang akan menerima alamat IP Anda.
+360 Draf: belum ditinjau oleh profesional.
+361 belum diisi

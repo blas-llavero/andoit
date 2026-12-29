@@ -1,0 +1,50 @@
+You can use Andoit without an account. If you create one, we store only what is needed to make it work. We do not sell data, show advertising or use analytics tools.
+# Who is responsible
+{name}. Address: {address}. Contact for any privacy matter: {email}.
+# What data we process
+- When you visit the page: it is hosted on GitHub Pages, and GitHub logs your IP address for security.
+- Without an account: your designs, language, country and settings stay in your browser.
+- With an account: your email, your password (stored only in an encrypted form that cannot be reversed), the name you choose and, if you wish, a photo and a description. The date and IP address of sign-ins are also logged.
+- Your activity: saved designs, projects, contributions, comments, groups, notices, private messages and blocks.
+- Camera, sensors and hands: processed on your device. They are not recorded or sent.
+We do not ask for sensitive data such as health, religion or political views. Do not publish it, about yourself or anyone else.
+# What others can see
+- Anyone: your name, photo, projects, comments and the contributions you make under your name.
+- Signed-in users: also your description and the groups you appear in.
+- If you contribute without a name, others see you as anonymous, but the contribution is linked to your account in the database.
+- Private messages are not end-to-end encrypted. Whoever administers Andoit will access them only when needed for security, because of a report or because the law requires it.
+# Why we use it and on what legal basis
+- Account, projects, contributions, comments and messages: to provide the service you ask for (contract).
+- Photo and description: with your consent. You can delete them at any time.
+- Security, abuse prevention and project review: our legitimate interest in protecting users.
+- Requests from authorities and mandatory retention: legal obligation.
+We make no automated decisions that affect you and build no commercial profiles. Email and password are required to have an account; everything else is optional.
+# Artificial intelligence, videos and links
+If you connect an AI, what you type goes directly from your browser to the service you chose, using your own key, which is stored only in your browser. Videos load from YouTube only when you press to watch them. Shops and social networks receive data only if you open their links. Each service applies its own privacy policy.
+# Who we share data with
+- Supabase: stores accounts and the database on our behalf. The primary data is in Frankfurt (Germany), on Amazon Web Services servers.
+- GitHub: hosts the page.
+- Authorities: only when the law requires it.
+Contributions are simulated and we ask for no payment details. We will update this policy before accepting real payments.
+# International transfers
+Supabase, GitHub and their providers may process data from other countries, such as the United States or Singapore. In those cases the European Commission's standard contractual clauses or another legal safeguard apply. You can ask us for more information. If you connect from outside the European Union, your data travels to Germany.
+# How long we keep it
+For as long as you have the account. You can delete it from the app: this erases your email, profile, designs, notices and private messages, the text of your comments and any projects without contributions. Your contributions remain without your name or any link to you. Backups and technical logs are erased according to each provider's schedule. We will keep longer only what the law requires.
+# Your rights
+You can ask to access your data, correct it, delete it, receive a copy in a reusable format, restrict its use, object, and withdraw your consent without affecting what was done before. Write to {email}. It is free and we will reply within one month, unless the law allows more time.
+You can also complain to the Spanish Data Protection Agency (www.aepd.es) or to the authority in your country.
+# Depending on where you live
+- European Economic Area, United Kingdom and Switzerland: you have all the rights above.
+- Brazil: you can also ask who your data is shared with and contact the ANPD.
+- United States: we do not sell your data or share it for advertising, and using your rights will not affect the service you receive.
+- India: you can withdraw your consent, send a complaint to {email} and contact the data protection authority.
+- Other countries: we respect the rights your law gives you and that you cannot waive.
+- Russia and mainland China: their laws set requirements we cannot meet today, so we do not offer accounts to people who live there. The app without an account sends us no data.
+# Minors
+Accounts are only for people aged 18 or over. If you know that a minor has one, write to us and we will delete it.
+# Data in your browser
+We use no advertising or tracking cookies. Andoit stores in your browser your session, language, settings, designs and, if you connect it, your AI key. This is necessary for it to work, and you can clear it from the browser.
+# Security
+The connection is encrypted and the database limits what each user can do. No system is infallible. If an incident affected you, we would notify the authority and you as the law requires.
+# Changes and languages
+If we change anything important, we will announce it in Andoit before it applies. If language versions differ, the Spanish version prevails, unless your law says otherwise. Last updated: {date}.
