@@ -32,7 +32,7 @@ export async function local(path, b) {
   if (cloudOn && /^\/api\/(me$|my\/|projects$|campaigns\/|profile$)/.test(p)) return cloudApi(path, b);
   if (p === '/api/me') return { name: null };
   if (p === '/api/ai') return !b ? set.publicSettings() : b.remove ? set.removeProvider(b.provider) : safe(set.saveProvider(b.provider, b));
-  if (p === '/api/analyze') return safe(ai.analyze(b.text, b.country, { lang: b.lang, eco: b.eco !== false, demo: b.demo }));
+  if (p === '/api/analyze') return safe(ai.analyze(b.text, b.country, { lang: b.lang, eco: b.eco !== false, demo: b.demo, sample: b.sample && !!b.demo }));
   if (p === '/api/translate') return safe(ai.translate(b, b.lang));
   if (p === '/api/design') return { solids: await safe(ai.design(b)) };
   if (p === '/api/webprice') return safe(ai.webPrice(String(b.q).slice(0, 90), String(b.name || b.q).slice(0, 80), Object.hasOwn(COUNTRIES, b.country || '') ? b.country : 'XX'));

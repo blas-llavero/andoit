@@ -47,7 +47,7 @@ async function analyze() {
   S.busy = true; S.view = 'prompt'; say(t('Deduciendo los componentes…'));
   try {
     S.cfg = await api('/api/config'); // la IA puede haberse configurado desde otro dispositivo
-    const p = await api('/api/analyze', { text, country: S.country, lang: S.lang, eco: S.set.eco, demo: S.demo });
+    const p = await api('/api/analyze', { text, country: S.country, lang: S.lang, eco: S.set.eco, demo: S.demo, sample: S.home });
     S.busy = false; S.real = false;
     say(p.source === 'demo' ? t('Proyecto de ejemplo. Pulsa «Configurar IA» para crear el tuyo.') : '');
     S.text = text; setProject({ ...p, country: S.country }); localize();
@@ -380,11 +380,13 @@ const push = (o) => { nav = o; history.pushState(o, ''); };
 async function example(k, d) {
   if (S.busy) return; const p = S.project, was = sample() ? before : p && { p, text: S.text };
   S.text = t(k); $('text').value = S.text; S.demo = d || ''; await analyze();
-  if (S.project === p || !S.project) return; before = was; S.project.sample = true; store.set('project', S.project); if (!nav && !xr.session) push({ sample: true }); render();
+  if (S.project === p || !S.project) return; before = was || null; store.set('before', before); S.project.sample = true; store.set('project', S.project); if (!nav && !xr.session && !S.home) push({ sample: true }); render();
 }
-const goBack = () => { if (nav?.sample && !xr.session) history.back(); else leaveSample(); };
+const goBack = () => { if (S.home) return leaveHome(); if (nav?.sample && !xr.session) history.back(); else leaveSample(); };
+// Si el ejemplo se abrió desde la portada, volver lleva allí y se recupera el proyecto que hubiera.
+function leaveHome() { if (S.busy) return; store.set('project', before?.p || null); store.set('before', null); location.href = '../'; }
 function leaveSample() {
-  if (S.busy || !sample()) return; const b = before; before = null; S.msg = ''; S.err = false; S.demo = ''; S.text = b?.text || ''; $('text').value = S.text;
+  if (S.busy || !sample()) return; const b = before; before = null; store.set('before', null); S.msg = ''; S.err = false; S.demo = ''; S.text = b?.text || ''; $('text').value = S.text;
   if (b) { setProject(b.p); localize(); return; }
   run++; queue.length = 0; S.pending = 0; S.finding = false; all().forEach((it) => { eng.free(it.model); it.label.destroy(); }); S.project = S.hero = S.sel = null; S.items = []; store.set('project', null); render();
 }
@@ -922,7 +924,10 @@ async function start() {
   $('text').oninput = (e) => { S.text = e.target.value; S.demo = ''; con.dirty = true; };
   $('form').onsubmit = (e) => { e.preventDefault(); if (S.text !== $('text').value) setText($('text').value); analyze(); };
   await loadMe(false); drawMe();
-  const p = store.get('project'); if (p?.components?.length && S.cfg.countries[p.country]) { setProject(p); localize(); } else if (S.me.projects?.[0]) await openMine(S.me.projects[0].id); else render();
+  before = store.get('before'); if (!before?.p?.components?.length) before = null; const p = store.get('project'); if (p?.components?.length && S.cfg.countries[p.country]) { setProject(p); localize(); } else if (S.me.projects?.[0]) await openMine(S.me.projects[0].id); else render();
+  const q0 = new URLSearchParams(location.search), ex = q0.get('ex'), known = [['Dron con cámara', 'dron'], ['Robot autónomo', 'robot'], ['Riego automático', 'riego'], ['Lámpara de escritorio', 'lámpara']].find((x) => x[1] === ex);
+  if (ex || q0.has('new')) history.replaceState(history.state, '', location.pathname);
+  if (known && web) { S.home = true; await example(...known); } else if (q0.has('new')) { if (sample()) leaveSample(); if (!isPhone) $('text').focus(); }
   requestAnimationFrame(flat);
   const help = (k) => { S.help = k; $('xrmsg').textContent = t(k); }, OPEN = 'Abre esta página en el navegador de tus Meta Quest para entrar en realidad mixta.';
   if (!window.isSecureContext) help('Para usar el visor, abre la dirección que empieza por https://');
