@@ -360,3 +360,5 @@
 360 Esborrany: falta la revisió d'un professional.
 361 pendent
 362 contacte
+363 Torna enrere
+364 Publicat. Ja es veu a la llista de projectes.

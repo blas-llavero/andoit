@@ -360,3 +360,5 @@
 360 Borrador: falta la revisión de un profesional.
 361 pendiente
 362 contacto
+363 Volver
+364 Publicado. Ya se ve en la lista de proyectos.

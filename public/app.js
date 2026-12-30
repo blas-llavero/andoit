@@ -57,7 +57,7 @@ const newId = () => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => (
 let cloud = 0;
 function save() {
   const p = S.project; if (!p) return; p.id ||= newId(); store.set('project', p);
-  if (!S.me.name) return; clearTimeout(cloud); // con cuenta, también en el servidor
+  if (!S.me.name || (sample() && !p.campaign)) return; clearTimeout(cloud); // con cuenta, también en el servidor; los ejemplos, solo si se publican
   cloud = setTimeout(() => api('/api/my/' + p.id, { project: p }).then(() => { const l = S.me.projects ||= []; if (!l.some((x) => x.id === p.id)) l.unshift({ id: p.id, title: p.title }); }).catch((e) => console.warn(e.message)), 1500);
 }
 // ---------- Textos del proyecto en el idioma elegido ----------
@@ -196,13 +196,13 @@ function snapshot() {
   const b = el('canvas', { width: 800, height: 500 }); const h = b.getContext('2d'); h.imageSmoothingQuality = 'high'; h.drawImage(a, 0, 0, 800, 500); return b.toDataURL('image/jpeg', .84);
 }
 async function publish(story, unlist) {
-  const p = S.project, h = S.hero; if (h.busy) return; h.busy = true; h.note = t('Creando la campaña…'); render();
+  const p = S.project, h = S.hero; if (h.busy) return; h.busy = true; h.ok = false; h.note = t('Creando la campaña…'); render(); drawPub();
   try {
     const v = await api('/api/projects', unlist ? { id: p.campaign.id, unlist: true } : { id: p.campaign?.id, name: p.title, summary: p.summary, story: story ?? p.story ?? '', eco: p.eco, currency: pcur(), image: h.done ? snapshot() : '',
       solids: p.heroSolids || (LIB[p.hero] ? LIB[p.hero]() : []), parts: S.items.map(({ c }) => ({ name: c.name, quantity: c.quantity, cost: lineCost(c), url: c.price?.url })) });
-    if (unlist) p.campaign = null; else { p.campaign = { ...v, url: v.url || p.campaign?.url }; p.story = story ?? p.story ?? ''; } h.note = v.state === 'pending' && !unlist ? t('Publicado. Se verá en la lista cuando se revise.') : ''; save();
+    if (unlist) p.campaign = null; else { p.campaign = { ...v, url: v.url || p.campaign?.url }; p.story = story ?? p.story ?? ''; } h.note = v.state === 'pending' && !unlist ? t('Publicado. Se verá en la lista cuando se revise.') : unlist ? '' : t('Publicado. Ya se ve en la lista de proyectos.'); h.ok = true; save();
   } catch (e) { h.note = e.message; if (e.status === 401 && !xr.session) { $('pubdlg').close(); if (S.me.name) askPin(); else { meErr = true; meMsg = t('Inicia sesión para publicar un proyecto.'); drawMe(); $('medlg').showModal(); } } }
-  h.busy = false; render(); drawPub();
+  h.busy = false; render(); drawPub(); $('pubmsg').scrollIntoView({ block: 'nearest' });
 }
 let seen = 0;
 setInterval(async () => {
@@ -358,7 +358,8 @@ function paintConsole(g, p, w, h) {
   }
   const bw = (w - 80 - 42) / 4, pr = S.project;
   EXAMPLES().forEach(([k, d], i) => { btn(g, p, 'e' + i, t(k), 40 + i * (bw + 14), 186, bw, 58, () => example(k, d), 'alt', 23); });
-  btn(g, p, 'go', S.busy ? t('Pensando…') : t('Ver componentes'), 40, 266, 380, 84, S.busy ? null : analyze, 'hot', 32);
+  if (sample()) btn(g, p, 'home', document.documentElement.dir === 'rtl' ? '→' : '←', 40, 266, 84, 84, S.busy ? null : goBack, 'alt', 36);
+  btn(g, p, 'go', S.busy ? t('Pensando…') : t('Ver componentes'), sample() ? 138 : 40, 266, sample() ? 282 : 380, 84, S.busy ? null : analyze, 'hot', 32);
   btn(g, p, 'kb', t('Teclado de la app'), 434, 266, 250, 84, () => show('keyboard'), 'alt', 26);
   btn(g, p, 'set', t('Ajustes'), 698, 266, pr && !alone() ? 180 : w - 738, 84, () => show('settings'), 'alt', 26);
   if (pr && !alone()) btn(g, p, 'fundp', t('Financiar el proyecto'), 892, 266, w - 932, 84, () => select(S.hero), 'ink', 26);
@@ -372,7 +373,21 @@ function paintConsole(g, p, w, h) {
   btn(g, p, 'place', t('Recolocar'), pr ? 266 : 40, 464, 212, 76, () => { xr.placed = 5; layout(); }, 'alt', 26);
   btn(g, p, 'exit', t('Salir'), 944, 464, 216, 76, () => xr.session.end(), 'alt', 26);
 }
-const example = (k, d) => { S.text = t(k); $('text').value = S.text; S.demo = d || ''; analyze(); };
+// Al abrir un ejemplo se recuerda lo que había antes, para poder volver con el botón o con Atrás.
+const sample = () => !!S.project && (S.project.sample || S.project.source === 'demo');
+let before = null, nav = history.state;
+const push = (o) => { nav = o; history.pushState(o, ''); };
+async function example(k, d) {
+  if (S.busy) return; const p = S.project, was = sample() ? before : p && { p, text: S.text };
+  S.text = t(k); $('text').value = S.text; S.demo = d || ''; await analyze();
+  if (S.project === p || !S.project) return; before = was; S.project.sample = true; store.set('project', S.project); if (!nav && !xr.session) push({ sample: true }); render();
+}
+const goBack = () => { if (nav?.sample && !xr.session) history.back(); else leaveSample(); };
+function leaveSample() {
+  if (S.busy || !sample()) return; const b = before; before = null; S.msg = ''; S.err = false; S.demo = ''; S.text = b?.text || ''; $('text').value = S.text;
+  if (b) { setProject(b.p); localize(); return; }
+  run++; queue.length = 0; S.pending = 0; S.finding = false; all().forEach((it) => { eng.free(it.model); it.label.destroy(); }); S.project = S.hero = S.sel = null; S.items = []; store.set('project', null); render();
+}
 // ---------- Ajustes ----------
 const songName = (x) => SONGS[x] ? t(SONGS[x]) : x.replace(/\.\w+$/, '');
 const songs = () => [...TRACK_IDS, ...S.cfg.songs], grounds = () => [...Object.keys(SCENES), ...(S.cfg.photo ? ['photo'] : []), 'none'];
@@ -488,7 +503,7 @@ function render() {
   list.hidden = !S.project || !!it; d.hidden = !it;
   if (S.project && !it) {
     const p = S.project, someReal = S.items.some((i) => i.c.price?.real);
-    list.replaceChildren(el('h2', { textContent: p.title }), el('p', { className: 'small', textContent: p.summary }),
+    list.replaceChildren(sample() ? el('button', { type: 'button', className: 'alt', id: 'goback', disabled: S.busy, onclick: goBack, textContent: (document.documentElement.dir === 'rtl' ? '→ ' : '← ') + t('Volver') }) : '', el('h2', { textContent: p.title }), el('p', { className: 'small', textContent: p.summary }),
       Object.assign(el('button', { type: 'button', className: 'alt', disabled: !S.hero.done && !canDesign(), onclick: () => select(S.hero), textContent: S.hero.done ? t('Ver el proyecto terminado') : heroState(S.hero) })),
       el('ul', {}, ...S.items.map((i) => {
         const b = el('button', { type: 'button' }, el('b', { textContent: i.c.name }), el('span', { textContent: i.c.price ? (i.c.price.real ? '' : '≈ ') + money(lineCost(i.c), pcur()) : '…' }), el('small', { textContent: '× ' + i.c.quantity }));
@@ -508,7 +523,7 @@ function render() {
       el('div', { className: 'row' }, B(t('Reducir'), 'alt', () => zoom(it, 1 / 1.3)), B(t('Ampliar'), 'alt', () => zoom(it, 1.3))),
       el('div', { className: 'row' }, B(t('Girar'), 'alt', () => turn(it, [0, 1, 0], Math.PI / 4)), B(t('Restablecer'), 'alt', () => resetPose(it))),
       canDesign() ? el('div', { className: 'stack' }, alone() ? '' : B(t('Financiar el proyecto'), 'hot', openPub), B(t(it.designing ? 'Diseñando el modelo…' : 'Rehacer modelo 3D'), 'alt', () => designHero(), it.designing)) : '',
-      el('p', { className: it.note ? 'small err' : 'small', textContent: it.note || t('Maqueta orientativa: no sirve como plano de construcción.') + ' ' + t('Un profesional debe revisar la estructura, la electricidad y el gas.') }));
+      el('p', { className: it.note && !it.ok && !it.busy ? 'small err' : 'small', textContent: it.note || t('Maqueta orientativa: no sirve como plano de construcción.') + ' ' + t('Un profesional debe revisar la estructura, la electricidad y el gas.') }));
   } else if (it) {
     const c = it.c, k = c.campaign, B = (textContent, cls, fn, f) => { const b = el('button', { type: 'button', textContent, className: cls, onclick: fn }); b.dataset.f = f; return b; };
     const kids = [B(t('Volver a la lista'), 'alt', () => { const id = 'i' + c.id; select(null); document.querySelector(`[data-f="${id}"]`)?.focus(); }, 'back'),
@@ -613,8 +628,9 @@ function drawPub() {
   if (!S.project || xr.session) return; const k = S.project.campaign, h = S.hero;
   $('pubname').textContent = S.project.title; $('pubtotal').textContent = money(total(), pcur()); $('pubnote').textContent = web ? t('Se creará una página pública con el nombre, la maqueta y la lista de componentes. Cualquiera podrá aportar {0} o más.', coin(pcur())) : t('Se creará una página pública con el nombre, la maqueta y la lista de componentes. Cualquiera podrá aportar {0} o más, una vez o cada mes.', coin(pcur()));
   $('pubpact').hidden = !!k; $('pubyes').required = !k; $('pubyest').textContent = t('Acepto subir un vídeo junto al proyecto hecho antes de {0} días desde que se consiga el objetivo, o que se devuelva todo el dinero.', S.cfg.videoDays) + ' ' + t('Si en {0} años no se reúne el dinero, lo devolveré o pediré más tiempo a quienes han aportado.', S.cfg.goalYears);
-  $('pubgo').textContent = t(k ? 'Actualizar' : 'Publicar'); $('pubgo').disabled = !!h.busy || !!h.designing; $('puboff').hidden = !k; $('pubmsg').textContent = h.designing ? heroState(h) : h.note || ''; $('pubcamp').replaceChildren(k ? campBox(k) : '');
+  $('pubgo').textContent = t(k ? 'Actualizar' : 'Publicar'); $('pubgo').disabled = !!h.busy || !!h.designing; $('puboff').hidden = !k; $('pubmsg').textContent = h.designing ? heroState(h) : h.note || ''; $('pubmsg').className = h.ok || h.busy ? 'okmsg' : 'err'; $('pubcamp').replaceChildren(k ? campBox(k) : '');
 }
+$('pubstory').oninput = (e) => { if (S.project) { S.project.story = e.target.value; store.set('project', S.project); } };
 $('pubform').onsubmit = (e) => { e.preventDefault(); publish($('pubstory').value.trim()); };
 $('puboff').onclick = () => publish(null, true); $('pubclose').onclick = () => $('pubdlg').close();
 
@@ -697,7 +713,7 @@ async function enterCam() {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } }); await ask;
     const v = el('video', { muted: true, playsInline: true, autoplay: true, id: 'camera', srcObject: stream }); $('stage').prepend(v); v.play().catch(() => {});
     Object.assign(look, { on: true, video: v, R: null, now: null, zero: null }); cam.yaw = cam.pitch = 0; addEventListener('deviceorientation', tilt); document.body.classList.add('cam'); $('camtip').hidden = false; $('xrmsg').textContent = '';
-    history.pushState({ cam: true }, ''); // el botón Atrás del móvil cierra la cámara
+    push({ cam: true }); // el botón Atrás del móvil cierra la cámara
     if (!S.project && !S.busy && S.cfg.ai === 'demo') example(...EXAMPLES()[0]); layout(); render(); scrollTo(0, 0);
   } catch (e) { console.warn(e); S.help = 'No se ha podido abrir la cámara. Da permiso en el navegador y vuelve a intentarlo.'; $('xrmsg').textContent = t(S.help); }
 }
@@ -705,7 +721,7 @@ function leaveCam(back) {
   if (!look.on) return; look.on = false; removeEventListener('deviceorientation', tilt); look.video.srcObject.getTracks().forEach((x) => x.stop()); look.video.remove(); look.video = null;
   document.body.classList.remove('cam'); $('camtip').hidden = true; cam.fov = .8; cam.yaw = cam.pitch = 0; select(null); layout(); render(); if (!back && history.state?.cam) history.back();
 }
-addEventListener('popstate', () => leaveCam(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) leaveCam(); });
+addEventListener('popstate', (e) => { const was = nav; nav = e.state; if (look.on || was?.cam) leaveCam(true); else if (was?.sample && !nav?.sample) leaveSample(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) leaveCam(); });
 const ball = eng.fromBuilder(new Builder().sph(1, 0, 0, 0, 0xffffff)), beam = eng.fromBuilder(new Builder().cyl(1, 1, 0, 0, -.5, 0xffffff, 'z', 1, 8));
 let beach = null, beachTime = 0;
 function readyBeach() { // se prepara antes de dibujar: usa sus propios búferes
