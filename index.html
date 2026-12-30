@@ -42,5 +42,5 @@ s.append(...Object.entries(LANGS).map(([k, v]) => new Option(v, k)));
 s.onchange = () => { try { localStorage.setItem('andoit.lang', JSON.stringify(s.value)); } catch { /* sin almacenamiento */ } show(s.value); };
 await show(Object.hasOwn(T, saved() || '') ? saved() : pickLang(navigator.languages?.length ? navigator.languages : [navigator.language]));
 // Con sesión iniciada, la foto de perfil sustituye al botón.
-if (cloud && (() => { try { return localStorage.getItem('andoit.session'); } catch { return null; } })()) import('./public/cloud.js').then(({ me }) => me()).then((u) => { if (u?.name) { user = u; face(); } }).catch(() => {});
+if (cloud && (() => { try { return localStorage.getItem('andoit.session'); } catch { return null; } })()) { globalThis.process ||= { env: {} }; import('./public/cloud.js').then(({ me }) => me()).then((u) => { if (u?.name) { user = u; face(); } }).catch((e) => console.warn(e)); }
 </script></body></html>
