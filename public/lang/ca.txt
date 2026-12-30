@@ -3,7 +3,7 @@
 3 Escriu què vols construir.
 4 Deduint els components…
 5 Projecte d'exemple. Prem «Configura la IA» per crear el teu.
-6 Aquest projecte és d'una versió anterior. Prem «Mostra els components» per refer-lo.
+6 Aquest projecte és d'una versió anterior. Prem «Crea el teu projecte» per refer-lo.
 7 Buscant el preu…
 8 Preu que la IA ha trobat a {0}. Confirma'l a la botiga.
 9 Paquet de {0}: {1}.
@@ -31,7 +31,7 @@
 31 Espai
 32 Esborra
 33 Tanca
-34 Mostra els components
+34 Crea el teu projecte
 35 Pensant…
 36 Teclat de l'app
 37 Configuració
@@ -81,7 +81,7 @@
 81 Per fer servir el visor, obre l'adreça que comença per https://
 82 No s'ha pogut iniciar: {0}
 83 País de compra
-84 Prem «Mostra els components» per recalcular els preus amb el nou país.
+84 Prem «Crea el teu projecte» per recalcular els preus amb el nou país.
 85 Refugi d'emergència
 86 Hort per a una família
 87 Cuina solar
@@ -148,7 +148,7 @@
 148 Gràcies per la teva aportació.
 149 Estem confirmant el teu pagament; pot trigar un moment.
 150 Mostra-ho a la botiga
-151 Busca projectes
+151 Cercar projectes
 152 Encara no hi ha projectes publicats.
 153 Sostenibilitat
 154 Valoració orientativa de la IA.
@@ -362,3 +362,28 @@
 362 contacte
 363 Torna enrere
 364 Publicat. Ja es veu a la llista de projectes.
+365 Menú
+366 Recents
+367 Compartits amb mi
+368 Ajuda
+369 Buida la llista
+370 Desats al teu compte
+371 Els projectes que obris o creïs sortiran aquí.
+372 Projectes que he compartit
+373 Publica un projecte i sortirà aquí.
+374 Quan obris un enllaç que algú ha compartit, sortirà aquí.
+375 Inicia la sessió per veure els projectes que has publicat.
+376 Aquesta llista es desa només en aquest navegador.
+377 Per crear el teu projecte, connecta una IA. El teu text es conserva.
+378 Escriu una paraula al cercador per trobar projectes que necessiten ajuda. Si el deixes buit, els veuràs tots.
+379 Descriu què vols construir. La IA dedueix els components, calcula els preus i dissenya els models 3D. Abans has de connectar la teva IA; els exemples funcionen sense.
+380 Mirar les peces en 3D
+381 Toca una peça per veure'n el preu, les mides i on comprar-la. Arrossega-la per girar-la i fes servir «Amplia» i «Redueix». La fletxa de dalt et porta enrere.
+382 Inicia la sessió, obre el teu projecte, prem «Finança el projecte» i explica per a qui és. Es veurà a la llista quan es revisi.
+383 Donar suport a un projecte
+384 Obre un projecte, tria una peça o el projecte sencer i aporta 1 € o més. De moment és una simulació: no es mouen diners.
+385 Parlar amb el grup
+386 Si has aportat, pots escriure comentaris. També pots seguir projectes i enviar missatges als seus membres. Els avisos surten a la teva foto.
+387 Fer servir el visor o el mòbil
+388 A les Meta Quest 3, obre aquesta pàgina al navegador del visor i entra en realitat mixta o virtual. Al mòbil, prem «Realitat mixta» i permet fer servir la càmera.
+389 Necessites més ajuda? Escriu-nos.

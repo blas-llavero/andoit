@@ -44,7 +44,7 @@ També pots reclamar davant l'Agència Espanyola de Protecció de Dades (www.aep
 # Menors d'edat
 Els comptes són només per a majors de 18 anys. Si saps que un menor en té un, escriu-nos i l'esborrarem.
 # Dades al teu navegador
-No fem servir galetes de publicitat ni de seguiment. Andoit desa al teu navegador la sessió, l'idioma, la configuració, els dissenys i, si la connectes, la clau de la teva IA. És necessari perquè funcioni i ho pots esborrar des del navegador.
+No fem servir galetes de publicitat ni de seguiment. Andoit desa al teu navegador la sessió, l'idioma, la configuració, els dissenys, els projectes recents i, si la connectes, la clau de la teva IA. És necessari perquè funcioni i ho pots esborrar des del navegador.
 # Seguretat
 La connexió va xifrada i la base de dades limita el que pot fer cada usuari. Cap sistema és infal·lible. Si hi hagués un incident que t'afectés, avisaríem l'autoritat i a tu tal com exigeixi la llei.
 # Canvis i idiomes

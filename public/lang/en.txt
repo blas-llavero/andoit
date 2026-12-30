@@ -3,7 +3,7 @@
 3 Write what you want to build.
 4 Working out the components…
 5 Sample project. Press “Set up AI” to create your own.
-6 This project comes from an older version. Press “Show components” to rebuild it.
+6 This project comes from an older version. Press “Create your project” to rebuild it.
 7 Finding price…
 8 Price the AI found at {0}. Confirm it in the shop.
 9 Pack of {0}: {1}.
@@ -31,7 +31,7 @@
 31 Space
 32 Delete
 33 Close
-34 Show components
+34 Create your project
 35 Thinking…
 36 App keyboard
 37 Settings
@@ -81,7 +81,7 @@
 81 To use the headset, open the address that starts with https://
 82 Couldn't start: {0}
 83 Shopping country
-84 Press “Show components” to recalculate prices for the new country.
+84 Press “Create your project” to recalculate prices for the new country.
 85 Emergency shelter
 86 Family vegetable garden
 87 Solar cooker
@@ -362,3 +362,28 @@
 362 contact
 363 Go back
 364 Published. It now appears in the project list.
+365 Menu
+366 Recent
+367 Shared with me
+368 Help
+369 Clear the list
+370 Saved in your account
+371 Projects you open or create will appear here.
+372 Projects I have shared
+373 Publish a project and it will appear here.
+374 When you open a link someone has shared, it will appear here.
+375 Sign in to see the projects you have published.
+376 This list is stored only in this browser.
+377 To create your project, connect an AI. Your text is kept.
+378 Type a word in the search box to find projects that need help. Leave it empty to see them all.
+379 Describe what you want to build. The AI works out the components, estimates prices and designs the 3D models. You need to connect your AI first; the examples work without it.
+380 Look at the parts in 3D
+381 Tap a part to see its price, its size and where to buy it. Drag it to turn it, and use the buttons to enlarge or shrink it. The arrow at the top takes you back.
+382 Sign in, open your project, press the funding button and explain who it is for. It will appear in the list once it has been reviewed.
+383 Support a project
+384 Open a project, choose a part or the whole project and give €1 or more. For now it is a simulation: no money moves.
+385 Talk to the group
+386 If you have contributed, you can write comments. You can also follow projects and send messages to their members. Notices appear on your photo.
+387 Use the headset or your phone
+388 On Meta Quest 3, open this page in the headset browser and enter mixed or virtual reality. On a phone, press “Mixed reality” and allow the camera.
+389 Need more help? Write to us.

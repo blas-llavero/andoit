@@ -3,7 +3,7 @@
 3 Tulis apa yang ingin Anda bangun.
 4 Menentukan komponen…
 5 Proyek contoh. Tekan “Atur AI” untuk membuat proyek Anda.
-6 Proyek ini dari versi lama. Tekan “Lihat komponen” untuk membuatnya ulang.
+6 Proyek ini dari versi lama. Tekan “Buat proyek Anda” untuk membuatnya ulang.
 7 Mencari harga…
 8 Harga yang ditemukan AI di {0}. Pastikan di toko.
 9 Paket isi {0}: {1}.
@@ -31,7 +31,7 @@
 31 Spasi
 32 Hapus
 33 Tutup
-34 Lihat komponen
+34 Buat proyek Anda
 35 Berpikir…
 36 Papan ketik aplikasi
 37 Pengaturan
@@ -81,7 +81,7 @@
 81 Untuk memakai headset, buka alamat yang diawali https://
 82 Tidak dapat memulai: {0}
 83 Negara pembelian
-84 Tekan “Lihat komponen” untuk menghitung ulang harga dengan negara baru.
+84 Tekan “Buat proyek Anda” untuk menghitung ulang harga dengan negara baru.
 85 Tempat berlindung darurat
 86 Kebun sayur keluarga
 87 Kompor surya
@@ -362,3 +362,28 @@
 362 kontak
 363 Kembali
 364 Diterbitkan. Sekarang tampil di daftar proyek.
+365 Menu
+366 Terbaru
+367 Dibagikan kepada saya
+368 Bantuan
+369 Kosongkan daftar
+370 Tersimpan di akun Anda
+371 Proyek yang Anda buka atau buat akan muncul di sini.
+372 Proyek yang saya bagikan
+373 Terbitkan proyek dan akan muncul di sini.
+374 Saat Anda membuka tautan yang dibagikan seseorang, proyeknya akan muncul di sini.
+375 Masuk untuk melihat proyek yang Anda terbitkan.
+376 Daftar ini hanya disimpan di browser ini.
+377 Untuk membuat proyek Anda, hubungkan AI. Teks Anda tetap tersimpan.
+378 Ketik kata di pencarian untuk menemukan proyek yang membutuhkan bantuan. Kosongkan untuk melihat semuanya.
+379 Jelaskan apa yang ingin Anda bangun. AI menentukan komponen, menghitung harga, dan merancang model 3D. Anda perlu menghubungkan AI terlebih dahulu; contoh berfungsi tanpanya.
+380 Melihat komponen dalam 3D
+381 Ketuk sebuah komponen untuk melihat harga, ukuran, dan tempat membelinya. Seret untuk memutarnya dan gunakan tombol untuk memperbesar atau memperkecil. Panah di atas membawa Anda kembali.
+382 Masuk, buka proyek Anda, tekan tombol pendanaan, dan jelaskan untuk siapa proyek itu. Proyek akan muncul di daftar setelah ditinjau.
+383 Mendukung proyek
+384 Buka proyek, pilih satu komponen atau seluruh proyek, lalu berikan 1 € atau lebih. Untuk saat ini hanya simulasi: tidak ada uang yang berpindah.
+385 Berbicara dengan grup
+386 Jika sudah berkontribusi, Anda bisa menulis komentar. Anda juga bisa mengikuti proyek dan mengirim pesan ke anggotanya. Pemberitahuan muncul di foto Anda.
+387 Memakai headset atau ponsel
+388 Di Meta Quest 3, buka halaman ini di browser headset lalu masuk ke realitas campuran atau virtual. Di ponsel, tekan tombol realitas campuran dan izinkan kamera.
+389 Butuh bantuan lagi? Hubungi kami.

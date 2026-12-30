@@ -44,7 +44,7 @@ Anda juga bisa mengadu ke Badan Perlindungan Data Spanyol (www.aepd.es) atau oto
 # Anak di bawah umur
 Akun hanya untuk orang berusia 18 tahun ke atas. Jika Anda tahu ada anak di bawah umur yang memilikinya, hubungi kami dan kami akan menghapusnya.
 # Data di browser Anda
-Kami tidak memakai cookie iklan atau pelacakan. Andoit menyimpan di browser Anda sesi, bahasa, pengaturan, desain dan, jika Anda menghubungkannya, kunci AI Anda. Ini diperlukan agar berfungsi dan bisa Anda hapus dari browser.
+Kami tidak memakai cookie iklan atau pelacakan. Andoit menyimpan di browser Anda sesi, bahasa, pengaturan, desain, proyek terbaru dan, jika Anda menghubungkannya, kunci AI Anda. Ini diperlukan agar berfungsi dan bisa Anda hapus dari browser.
 # Keamanan
 Koneksi dienkripsi dan basis data membatasi apa yang bisa dilakukan setiap pengguna. Tidak ada sistem yang sempurna. Jika terjadi insiden yang memengaruhi Anda, kami akan memberi tahu otoritas dan Anda sebagaimana diwajibkan hukum.
 # Perubahan dan bahasa

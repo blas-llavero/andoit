@@ -44,7 +44,7 @@ Vous pouvez aussi saisir l'Agence espagnole de protection des données (www.aepd
 # Mineurs
 Les comptes sont réservés aux personnes de 18 ans ou plus. Si vous savez qu'un mineur en a un, écrivez-nous et nous le supprimerons.
 # Données dans votre navigateur
-Nous n'utilisons pas de cookies publicitaires ni de suivi. Andoit conserve dans votre navigateur la session, la langue, les réglages, les créations et, si vous la connectez, la clé de votre IA. C'est nécessaire à son fonctionnement et vous pouvez l'effacer depuis le navigateur.
+Nous n'utilisons pas de cookies publicitaires ni de suivi. Andoit conserve dans votre navigateur la session, la langue, les réglages, les créations, les projets récents et, si vous la connectez, la clé de votre IA. C'est nécessaire à son fonctionnement et vous pouvez l'effacer depuis le navigateur.
 # Sécurité
 La connexion est chiffrée et la base de données limite ce que chaque utilisateur peut faire. Aucun système n'est infaillible. Si un incident vous touchait, nous préviendrions l'autorité et vous-même comme la loi l'exige.
 # Modifications et langues

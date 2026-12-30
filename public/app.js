@@ -3,6 +3,7 @@ import { part } from './parts.js';
 import { LIB } from './library.js';
 import { Beach, SCENES } from './beach.js';
 import { Music, TRACK_IDS } from './music.js';
+import { keepDoc, menu, openDoc, seen } from './menu.js';
 import { LANGS, has, parse, pickLang, setLang, t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -44,6 +45,7 @@ async function analyze() {
   const text = S.text.trim();
   if (S.busy) return;
   if (text.length < 3) return say(t('Escribe qué quieres construir.'), true);
+  if (!canDesign() && !S.demo && !xr.session) { AI.err = false; await openAi(); AI.msg = t('Para crear tu proyecto, conecta una IA. Tu texto se conserva.'); return drawAi(); }
   S.busy = true; S.view = 'prompt'; say(t('Deduciendo los componentes…'));
   try {
     S.cfg = await api('/api/config'); // la IA puede haberse configurado desde otro dispositivo
@@ -56,7 +58,7 @@ async function analyze() {
 const newId = () => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => (x % 36).toString(36)).join('');
 let cloud = 0;
 function save() {
-  const p = S.project; if (!p) return; p.id ||= newId(); store.set('project', p);
+  const p = S.project; if (!p) return; p.id ||= newId(); store.set('project', p); note();
   if (!S.me.name || (sample() && !p.campaign)) return; clearTimeout(cloud); // con cuenta, también en el servidor; los ejemplos, solo si se publican
   cloud = setTimeout(() => api('/api/my/' + p.id, { project: p }).then(() => { const l = S.me.projects ||= []; if (!l.some((x) => x.id === p.id)) l.unshift({ id: p.id, title: p.title }); }).catch((e) => console.warn(e.message)), 1500);
 }
@@ -134,7 +136,7 @@ function setProject(p) {
   if (p.heroSolids) setHero(p.heroSolids);
   else if (demo) { const m = eng.fromBuilder(part(demo)); setModel(S.hero, m); S.hero.c.size = m.size.map((v) => v * 10); S.hero.done = true; }
   layout(); render(); save();
-  if (old) say(t('Este proyecto es de una versión anterior. Pulsa «Ver componentes» para rehacerlo.'));
+  if (old) say(t('Este proyecto es de una versión anterior. Pulsa «Crea tu proyecto» para rehacerlo.'));
   else if (!S.hero.done && canDesign()) designHero();
   S.items.forEach(async (it) => {
     const c = it.c;
@@ -204,9 +206,9 @@ async function publish(story, unlist) {
   } catch (e) { h.note = e.message; if (e.status === 401 && !xr.session) { $('pubdlg').close(); if (S.me.name) askPin(); else { meErr = true; meMsg = t('Inicia sesión para publicar un proyecto.'); drawMe(); $('medlg').showModal(); } } }
   h.busy = false; render(); drawPub(); $('pubmsg').scrollIntoView({ block: 'nearest' });
 }
-let seen = 0;
+let polled = 0;
 setInterval(async () => {
-  if (S.sel?.hero && S.project.campaign && !(document.hidden && !xr.session)) { if (web && Date.now() - seen < 30000) return; seen = Date.now(); const p = S.project; try { p.campaign = { ...p.campaign, ...await api('/api/campaigns/' + p.campaign.id), solids: undefined }; render(); save(); } catch (e) { if (e.status === 404) { p.campaign = null; render(); save(); } } return; }
+  if (S.sel?.hero && S.project.campaign && !(document.hidden && !xr.session)) { if (web && Date.now() - polled < 30000) return; polled = Date.now(); const p = S.project; try { p.campaign = { ...p.campaign, ...await api('/api/campaigns/' + p.campaign.id), solids: undefined }; render(); save(); } catch (e) { if (e.status === 404) { p.campaign = null; render(); save(); } } return; }
   const it = S.sel, c = it?.c.campaign;
   if (!c || c.done || document.hidden && !xr.session) return;
   try { it.c.campaign = await api('/api/campaigns/' + c.id); render(); save(); }
@@ -353,13 +355,13 @@ function paintConsole(g, p, w, h) {
     btn(g, p, 'space', t('Espacio'), 260, y, 270, kh, () => type(' '), 'alt', 28);
     btn(g, p, 'del', '⌫', 540, y, 130, kh, () => { setText(S.text.slice(0, -1)); render(); }, 'alt', 34);
     btn(g, p, 'back', t('Cerrar'), 680, y, 190, kh, () => show('prompt'), 'alt', 28);
-    btn(g, p, 'go', t('Ver componentes'), 880, y, w - 920, kh, analyze, 'hot', 28);
+    btn(g, p, 'go', t('Crea tu proyecto'), 880, y, w - 920, kh, analyze, 'hot', 28);
     return;
   }
   const bw = (w - 80 - 42) / 4, pr = S.project;
   EXAMPLES().forEach(([k, d], i) => { btn(g, p, 'e' + i, t(k), 40 + i * (bw + 14), 186, bw, 58, () => example(k, d), 'alt', 23); });
   if (sample()) btn(g, p, 'home', document.documentElement.dir === 'rtl' ? '→' : '←', 40, 266, 84, 84, S.busy ? null : goBack, 'alt', 36);
-  btn(g, p, 'go', S.busy ? t('Pensando…') : t('Ver componentes'), sample() ? 138 : 40, 266, sample() ? 282 : 380, 84, S.busy ? null : analyze, 'hot', 32);
+  btn(g, p, 'go', S.busy ? t('Pensando…') : t('Crea tu proyecto'), sample() ? 138 : 40, 266, sample() ? 282 : 380, 84, S.busy ? null : analyze, 'hot', 32);
   btn(g, p, 'kb', t('Teclado de la app'), 434, 266, 250, 84, () => show('keyboard'), 'alt', 26);
   btn(g, p, 'set', t('Ajustes'), 698, 266, pr && !alone() ? 180 : w - 738, 84, () => show('settings'), 'alt', 26);
   if (pr && !alone()) btn(g, p, 'fundp', t('Financiar el proyecto'), 892, 266, w - 932, 84, () => select(S.hero), 'ink', 26);
@@ -380,9 +382,9 @@ const push = (o) => { nav = o; history.pushState(o, ''); };
 async function example(k, d) {
   if (S.busy) return; const p = S.project, was = sample() ? before : p && { p, text: S.text };
   S.text = t(k); $('text').value = S.text; S.demo = d || ''; await analyze();
-  if (S.project === p || !S.project) return; before = was || null; store.set('before', before); S.project.sample = true; store.set('project', S.project); if (!nav && !xr.session && !S.home) push({ sample: true }); render();
+  if (S.project === p || !S.project) return; if (d) S.project.ex = d; before = was || null; store.set('before', before); S.project.sample = true; store.set('project', S.project); note(); if (!nav && !xr.session && !S.home) push({ sample: true }); render();
 }
-const goBack = () => { if (S.home) return leaveHome(); if (nav?.sample && !xr.session) history.back(); else leaveSample(); };
+const goBack = () => { if (S.home || (web && !before && !xr.session)) return leaveHome(); if (nav?.sample && !xr.session) history.back(); else leaveSample(); };
 // Si el ejemplo se abrió desde la portada, volver lleva allí y se recupera el proyecto que hubiera.
 function leaveHome() { if (S.busy) return; store.set('project', before?.p || null); store.set('before', null); location.href = '../'; }
 function leaveSample() {
@@ -496,8 +498,8 @@ function editText() {
 function render() {
   document.body.classList.toggle('sel', !!S.sel); con.dirty = det.dirty = true; all().forEach((i) => { i.label.dirty = true; });
   $('msg').textContent = S.msg || (S.trans ? t('Traduciendo los componentes…') : '') || (S.pending ? t('Diseñando los modelos 3D… quedan {0}', S.pending) : ''); $('msg').className = S.err ? 'err' : '';
-  $('go').disabled = S.busy; $('go').textContent = t(S.busy ? 'Pensando…' : 'Ver componentes');
-  $('spin').hidden = !S.project; $('spin').textContent = t(S.spin ? 'Parar giro' : 'Activar giro');
+  $('go').disabled = S.busy; $('go').textContent = t(S.busy ? 'Pensando…' : 'Crea tu proyecto');
+  if (backBtn) backBtn.hidden = !(S.sel || web || sample()); $('spin').hidden = !S.project; $('spin').textContent = t(S.spin ? 'Parar giro' : 'Activar giro');
   $('country').value = S.country; $('aibtn').textContent = aiLabel(); $('aibtn').className = S.cfg.ai === 'demo' ? '' : 'alt';
   $('examples').replaceChildren(...EXAMPLES().map(([k, d]) => el('button', { type: 'button', className: 'alt chip', textContent: t(k), onclick: () => example(k, d) })));
   if (xr.session) return;
@@ -505,7 +507,7 @@ function render() {
   list.hidden = !S.project || !!it; d.hidden = !it;
   if (S.project && !it) {
     const p = S.project, someReal = S.items.some((i) => i.c.price?.real);
-    list.replaceChildren(sample() ? el('button', { type: 'button', className: 'alt', id: 'goback', disabled: S.busy, onclick: goBack, textContent: (document.documentElement.dir === 'rtl' ? '→ ' : '← ') + t('Volver') }) : '', el('h2', { textContent: p.title }), el('p', { className: 'small', textContent: p.summary }),
+    list.replaceChildren(el('h2', { textContent: p.title }), el('p', { className: 'small', textContent: p.summary }),
       Object.assign(el('button', { type: 'button', className: 'alt', disabled: !S.hero.done && !canDesign(), onclick: () => select(S.hero), textContent: S.hero.done ? t('Ver el proyecto terminado') : heroState(S.hero) })),
       el('ul', {}, ...S.items.map((i) => {
         const b = el('button', { type: 'button' }, el('b', { textContent: i.c.name }), el('span', { textContent: i.c.price ? (i.c.price.real ? '' : '≈ ') + money(lineCost(i.c), pcur()) : '…' }), el('small', { textContent: '× ' + i.c.quantity }));
@@ -619,9 +621,10 @@ $('airemove').onclick = () => sendAi({ provider: AI.data.active, remove: true },
 $('aiclose').onclick = () => $('aidlg').close();
 
 // Progreso de una campaña y botones para darla a conocer.
+const shareUrl = (k) => web ? k.url + '&s=1' : k.url;
 function campBox(k) {
   const i = el('i'); i.style.width = Math.min(100, k.net / k.goalCents * 100) + '%'; const note = el('p', { className: 'small', role: 'status' });
-  const share = el('button', { type: 'button', className: 'alt', textContent: t(navigator.share ? 'Compartir' : 'Copiar enlace'), onclick: async () => { const text = t('Ayuda a hacer realidad este proyecto: {0}. Cada {1} cuenta.', k.name, coin(k.currency)); try { if (navigator.share) await navigator.share({ title: k.name, text, url: k.url }); else { await navigator.clipboard.writeText(k.url); note.textContent = t('Enlace copiado.'); } } catch (e) { if (e.name !== 'AbortError') note.textContent = k.url; } } });
+  const share = el('button', { type: 'button', className: 'alt', textContent: t(navigator.share ? 'Compartir' : 'Copiar enlace'), onclick: async () => { const text = t('Ayuda a hacer realidad este proyecto: {0}. Cada {1} cuenta.', k.name, coin(k.currency)); try { if (navigator.share) await navigator.share({ title: k.name, text, url: shareUrl(k) }); else { await navigator.clipboard.writeText(shareUrl(k)); note.textContent = t('Enlace copiado.'); } } catch (e) { if (e.name !== 'AbortError') note.textContent = k.url; } } });
   return el('div', { className: 'stack' }, el('div', { className: 'bar' }, i), el('p', { className: 'small', textContent: k.done ? t('Conseguido: ya se puede comprar.') : raised(k) + '. ' + t('Faltan {0} para conseguirlo.', money(k.missing / 100, k.currency)) }),
     k.live ? null : el('p', { className: 'small', textContent: t('Simulación: aquí no se mueve dinero real.') }), el('button', { type: 'button', className: 'alt', textContent: t('Abrir la campaña'), onclick: () => openLink(k.url, k.name) }), share, note, S.cfg.isPublic ? null : el('p', { className: 'small', textContent: t('Este enlace solo funciona en tu red. Publica la app para recibir donaciones.') }));
 }
@@ -673,7 +676,7 @@ function drawSettings() {
   opts('setlang', Object.entries(LANGS), S.lang); opts('setsong', songs().map((x) => [x, songName(x)]), o.track); opts('setbg', grounds().map((x) => [x, t(GROUND[x])]), o.bg);
   $('setmusic').checked = o.music; $('seteco').checked = o.eco; $('setvol').value = o.vol; $('setsea').value = o.sea;
 }
-$('setbtn').onclick = () => { drawSettings(); $('setdlg').showModal(); }; $('setclose').onclick = () => $('setdlg').close();
+const openSet = () => { drawSettings(); $('setdlg').showModal(); }; $('setclose').onclick = () => $('setdlg').close();
 $('setlang').onchange = (e) => changeLang(e.target.value); $('setsong').onchange = (e) => setOpt('track', e.target.value); $('setbg').onchange = (e) => setOpt('bg', e.target.value);
 $('setmusic').onchange = (e) => setOpt('music', e.target.checked); $('seteco').onchange = (e) => setOpt('eco', e.target.checked);
 for (const [id, k] of [['setvol', 'vol'], ['setsea', 'sea']]) $(id).oninput = (e) => { S.set[k] = +e.target.value; store.set('settings', S.set); applySound(); };
@@ -684,10 +687,21 @@ document.addEventListener('visibilitychange', () => { if (!xr.session && music.c
 function staticTexts() {
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); for (const e of document.querySelectorAll('[data-ph]')) e.placeholder = t(e.dataset.ph);
   for (const o of $('country').options) o.textContent = `${countryName(o.value)} (${S.cfg.countries[o.value].currency === 'EUR' ? '€' : '$'})`;
-  $('xrmsg').textContent = S.help ? t(S.help) : ''; $('explore').href = pageUrl('projects');
+  $('xrmsg').textContent = S.help ? t(S.help) : ''; ui?.relabel(); if (backBtn) backBtn.ariaLabel = backBtn.title = t('Volver');
 }
 
-function setCountry(c) { S.country = c; store.set('country', c); if (S.project && S.project.country !== c) say(t('Pulsa «Ver componentes» para recalcular los precios con el nuevo país.')); else render(); }
+// ---------- Menú, ayuda, búsqueda y flecha para volver ----------
+let ui = null, backBtn = null;
+function stepBack() { if (S.sel) select(null); else if (sample()) goBack(); else if (web) location.href = '../'; }
+function chrome() {
+  ui = menu({ app: web ? './' : '/', page: (p) => web ? `community.html?p=${p}&lang=${S.lang}` : `${p}?lang=${S.lang}`, settings: openSet, account: async () => S.me.name ? { saved: S.me.projects || [], owned: web && S.cfg.cloud ? (await web.ownedProjects()) : [] } : null });
+  $('topl').append(ui.bars); $('topr').prepend(ui.help); backBtn = ui.back('button'); backBtn.onclick = stepBack; $('backbox').replaceWith(backBtn);
+  $('find').onsubmit = (e) => { e.preventDefault(); location.href = pageUrl('projects') + '&q=' + encodeURIComponent($('q').value.trim()); };
+}
+// Apunta el proyecto en Recientes; se agrupa para no escribir en cada cambio.
+let noted = 0;
+function note() { clearTimeout(noted); noted = setTimeout(() => { const p = S.project; if (!p) return; if (p.ex) seen('e', p.ex, p.title); else if (p.source !== 'demo') { seen('d', p.id, p.title); keepDoc(p); } }, 800); }
+function setCountry(c) { S.country = c; store.set('country', c); if (S.project && S.project.country !== c) say(t('Pulsa «Crea tu proyecto» para recalcular los precios con el nuevo país.')); else render(); }
 
 // ---------- Dibujo ----------
 const cam = { fov: .8, yaw: 0, pitch: 0, fit: 0, z: 0 };
@@ -913,7 +927,7 @@ async function start() {
   await setLang(S.lang); S.cfg = await api('/api/config').catch((e) => { if (e.status !== 404) throw e; });
   if (!S.cfg?.countries) { // página estática: la app trabaja sola en el navegador
     web = await import('./local.js'); const back = await web.returning(); S.cfg = await api('/api/config');
-    Object.assign(PICKS.chatgpt, { connect: 'openrouter', page: 'OpenRouter', want: 'openai', note: PICKS.claude.note }); $('mebtn').hidden = $('explore').hidden = !S.cfg.cloud; if (S.cfg.cloud) { $('mecodeform').hidden = $('mepair').hidden = true; $('mein').querySelector('.small').hidden = true; $('mename').type = 'email'; $('mename').maxLength = 200; document.querySelector('[for=mename]').dataset.t = 'Correo electrónico'; } $('aisafe').dataset.t = 'La clave se guarda solo en este navegador. No la uses en un dispositivo compartido y pon un límite de gasto.';
+    Object.assign(PICKS.chatgpt, { connect: 'openrouter', page: 'OpenRouter', want: 'openai', note: PICKS.claude.note }); $('mebtn').hidden = $('find').hidden = !S.cfg.cloud; if (S.cfg.cloud) { $('mecodeform').hidden = $('mepair').hidden = true; $('mein').querySelector('.small').hidden = true; $('mename').type = 'email'; $('mename').maxLength = 200; document.querySelector('[for=mename]').dataset.t = 'Correo electrónico'; } $('aisafe').dataset.t = 'La clave se guarda solo en este navegador. No la uses en un dispositivo compartido y pon un límite de gasto.';
     if (back !== null) { S.text = sessionStorage.getItem('andoit.text') || ''; $('text').value = S.text; openAi().then(() => { AI.err = !!back; AI.msg = t(back || 'Conectado. Ya puedes crear cualquier proyecto.'); drawAi(); }); }
   }
   const eu = { 'Europe/Madrid': 'ES', 'Atlantic/Canary': 'ES', 'Africa/Ceuta': 'ES', 'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/Rome': 'IT', 'Europe/Dublin': 'IE', 'Europe/Amsterdam': 'NL', 'America/Mexico_City': 'MX', 'Europe/Lisbon': 'PT', 'Europe/Andorra': 'AD', 'Europe/Brussels': 'BE', 'Europe/Vienna': 'AT', 'Asia/Kolkata': 'IN', 'Asia/Dhaka': 'BD', 'Asia/Jakarta': 'ID', 'Asia/Shanghai': 'CN', 'America/Sao_Paulo': 'BR', 'Europe/Moscow': 'RU' };
@@ -923,11 +937,16 @@ async function start() {
   $('country').onchange = (e) => setCountry(e.target.value);
   $('text').oninput = (e) => { S.text = e.target.value; S.demo = ''; con.dirty = true; };
   $('form').onsubmit = (e) => { e.preventDefault(); if (S.text !== $('text').value) setText($('text').value); analyze(); };
-  await loadMe(false); drawMe();
-  before = store.get('before'); if (!before?.p?.components?.length) before = null; const p = store.get('project'); if (p?.components?.length && S.cfg.countries[p.country]) { setProject(p); localize(); } else if (S.me.projects?.[0]) await openMine(S.me.projects[0].id); else render();
+  chrome(); staticTexts(); await loadMe(false); drawMe();
+  before = store.get('before'); if (!before?.p?.components?.length) before = null; const p = store.get('project'); if (p?.components?.length && S.cfg.countries[p.country]) { setProject(p); localize(); S.demo = p.ex || ''; } else if (S.me.projects?.[0]) await openMine(S.me.projects[0].id); else render();
   const q0 = new URLSearchParams(location.search), ex = q0.get('ex'), known = [['Dron con cámara', 'dron'], ['Robot autónomo', 'robot'], ['Riego automático', 'riego'], ['Lámpara de escritorio', 'lámpara']].find((x) => x[1] === ex);
-  if (ex || q0.has('new')) history.replaceState(history.state, '', location.pathname);
-  if (known && web) { S.home = true; await example(...known); } else if (q0.has('new')) { if (sample()) leaveSample(); if (!isPhone) $('text').focus(); }
+  const make = web && sessionStorage.getItem('andoit.make'), want = q0.get('open'); if (make) sessionStorage.removeItem('andoit.make');
+  if (location.search) history.replaceState(history.state, '', location.pathname);
+  if (known && web) { S.home = true; await example(...known); }
+  else if (make) { if (sample()) leaveSample(); setText(make); $('text').value = S.text; analyze(); }
+  else if (q0.has('new')) { if (sample()) leaveSample(); if (!isPhone) $('text').focus(); }
+  else if (want) { const d = openDoc(want); if (d?.components?.length && S.cfg.countries[d.country]) { S.text = d.text || ''; $('text').value = S.text; setProject(d); localize(); } else if (S.me.name) await openMine(want); }
+  if (q0.has('ai')) openAi(); else if (q0.has('set')) openSet();
   requestAnimationFrame(flat);
   const help = (k) => { S.help = k; $('xrmsg').textContent = t(k); }, OPEN = 'Abre esta página en el navegador de tus Meta Quest para entrar en realidad mixta.';
   if (!window.isSecureContext) help('Para usar el visor, abre la dirección que empieza por https://');

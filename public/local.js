@@ -2,7 +2,8 @@
 // Reutiliza los módulos de /lib. El mapa de importación de index.html cambia los de Node por shim.js.
 globalThis.process ||= { env: {} };
 const lib = (f) => import(new URL('../lib/' + f, import.meta.url));
-const [ai, set, { COUNTRIES }, { getPrice }] = await Promise.all(['ai.js', 'settings.js', 'countries.js', 'prices.js'].map(lib)), { cloudOn, cloudApi } = await import('./cloud.js');
+const [ai, set, { COUNTRIES }, { getPrice }] = await Promise.all(['ai.js', 'settings.js', 'countries.js', 'prices.js'].map(lib)), { cloudOn, cloudApi, call } = await import('./cloud.js');
+export const ownedProjects = async () => (await call('account')).owned;
 set.loadSettings('andoit.ai');
 
 const TEMP = 'andoit.oauth', HOME = new URL('.', location.href).href, FAIL = 'No se ha podido conectar. Vuelve a intentarlo.', BAD = 'La IA no ha podido responder. Prueba otra vez.';

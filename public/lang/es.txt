@@ -3,7 +3,7 @@
 3 Escribe qué quieres construir.
 4 Deduciendo los componentes…
 5 Proyecto de ejemplo. Pulsa «Configurar IA» para crear el tuyo.
-6 Este proyecto es de una versión anterior. Pulsa «Ver componentes» para rehacerlo.
+6 Este proyecto es de una versión anterior. Pulsa «Crea tu proyecto» para rehacerlo.
 7 Buscando precio…
 8 Precio que la IA ha encontrado en {0}. Confírmalo en la tienda.
 9 Paquete de {0}: {1}.
@@ -31,7 +31,7 @@
 31 Espacio
 32 Borrar
 33 Cerrar
-34 Ver componentes
+34 Crea tu proyecto
 35 Pensando…
 36 Teclado de la app
 37 Ajustes
@@ -81,7 +81,7 @@
 81 Para usar el visor, abre la dirección que empieza por https://
 82 No se ha podido iniciar: {0}
 83 País de compra
-84 Pulsa «Ver componentes» para recalcular los precios con el nuevo país.
+84 Pulsa «Crea tu proyecto» para recalcular los precios con el nuevo país.
 85 Refugio de emergencia
 86 Huerto para una familia
 87 Cocina solar
@@ -362,3 +362,28 @@
 362 contacto
 363 Volver
 364 Publicado. Ya se ve en la lista de proyectos.
+365 Menú
+366 Recientes
+367 Compartidos conmigo
+368 Ayuda
+369 Vaciar la lista
+370 Guardados en tu cuenta
+371 Los proyectos que abras o crees saldrán aquí.
+372 Proyectos que he compartido
+373 Publica un proyecto y saldrá aquí.
+374 Cuando abras un enlace que alguien ha compartido, saldrá aquí.
+375 Inicia sesión para ver los proyectos que has publicado.
+376 Esta lista se guarda solo en este navegador.
+377 Para crear tu proyecto, conecta una IA. Tu texto se conserva.
+378 Escribe una palabra en el buscador para encontrar proyectos que necesitan ayuda. Si lo dejas vacío, los verás todos.
+379 Describe qué quieres construir. La IA deduce los componentes, calcula los precios y diseña los modelos 3D. Antes tienes que conectar tu IA; los ejemplos funcionan sin ella.
+380 Mirar las piezas en 3D
+381 Toca una pieza para ver su precio, sus medidas y dónde comprarla. Arrástrala para girarla y usa «Ampliar» y «Reducir». La flecha de arriba te lleva atrás.
+382 Inicia sesión, abre tu proyecto, pulsa «Financiar el proyecto» y explica para quién es. Se verá en la lista cuando se revise.
+383 Apoyar un proyecto
+384 Abre un proyecto, elige una pieza o el proyecto entero y aporta 1 € o más. De momento es una simulación: no se mueve dinero.
+385 Hablar con el grupo
+386 Si has aportado, puedes escribir comentarios. También puedes seguir proyectos y enviar mensajes a sus miembros. Los avisos salen en tu foto.
+387 Usar el visor o el móvil
+388 En Meta Quest 3, abre esta página en el navegador del visor y entra en realidad mixta o virtual. En el móvil, pulsa «Realidad mixta» y permite usar la cámara.
+389 ¿Necesitas más ayuda? Escríbenos.

@@ -3,7 +3,7 @@
 3 Écrivez ce que vous voulez construire.
 4 Recherche des composants…
 5 Projet d'exemple. Appuyez sur « Configurer l'IA » pour créer le vôtre.
-6 Ce projet vient d'une ancienne version. Appuyez sur « Voir les composants » pour le refaire.
+6 Ce projet vient d'une ancienne version. Appuyez sur « Créez votre projet » pour le refaire.
 7 Recherche du prix…
 8 Prix trouvé par l'IA sur {0}. Vérifiez-le dans la boutique.
 9 Lot de {0} : {1}.
@@ -31,7 +31,7 @@
 31 Espace
 32 Effacer
 33 Fermer
-34 Voir les composants
+34 Créez votre projet
 35 Réflexion…
 36 Clavier de l'appli
 37 Réglages
@@ -81,7 +81,7 @@
 81 Pour utiliser le casque, ouvrez l'adresse qui commence par https://
 82 Démarrage impossible : {0}
 83 Pays d'achat
-84 Appuyez sur « Voir les composants » pour recalculer les prix avec le nouveau pays.
+84 Appuyez sur « Créez votre projet » pour recalculer les prix avec le nouveau pays.
 85 Abri d'urgence
 86 Potager familial
 87 Cuiseur solaire
@@ -362,3 +362,28 @@
 362 contact
 363 Retour
 364 Publié. Le projet apparaît maintenant dans la liste.
+365 Menu
+366 Récents
+367 Partagés avec moi
+368 Aide
+369 Vider la liste
+370 Enregistrés dans votre compte
+371 Les projets que vous ouvrez ou créez apparaîtront ici.
+372 Projets que j'ai partagés
+373 Publiez un projet et il apparaîtra ici.
+374 Quand vous ouvrirez un lien partagé par quelqu'un, il apparaîtra ici.
+375 Connectez-vous pour voir les projets que vous avez publiés.
+376 Cette liste est conservée uniquement dans ce navigateur.
+377 Pour créer votre projet, connectez une IA. Votre texte est conservé.
+378 Écrivez un mot dans la recherche pour trouver des projets qui ont besoin d'aide. Laissez vide pour les voir tous.
+379 Décrivez ce que vous voulez construire. L'IA déduit les composants, estime les prix et conçoit les modèles 3D. Il faut d'abord connecter votre IA ; les exemples fonctionnent sans elle.
+380 Regarder les pièces en 3D
+381 Touchez une pièce pour voir son prix, ses dimensions et où l'acheter. Faites-la glisser pour la tourner et utilisez les boutons pour l'agrandir ou la réduire. La flèche du haut vous ramène en arrière.
+382 Connectez-vous, ouvrez votre projet, appuyez sur le bouton de financement et expliquez à qui il est destiné. Il apparaîtra dans la liste après vérification.
+383 Soutenir un projet
+384 Ouvrez un projet, choisissez une pièce ou le projet entier et donnez 1 € ou plus. Pour l'instant, c'est une simulation : aucun argent ne circule.
+385 Parler avec le groupe
+386 Si vous avez contribué, vous pouvez écrire des commentaires. Vous pouvez aussi suivre des projets et écrire à leurs membres. Les avis s'affichent sur votre photo.
+387 Utiliser le casque ou le téléphone
+388 Sur Meta Quest 3, ouvrez cette page dans le navigateur du casque et entrez en réalité mixte ou virtuelle. Sur un téléphone, appuyez sur le bouton de réalité mixte et autorisez la caméra.
+389 Besoin d'aide supplémentaire ? Écrivez-nous.

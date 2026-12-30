@@ -44,7 +44,7 @@ También puedes reclamar ante la Agencia Española de Protección de Datos (www.
 # Menores de edad
 Las cuentas son solo para mayores de 18 años. Si sabes que un menor tiene una, escríbenos y la borraremos.
 # Datos en tu navegador
-No usamos cookies de publicidad ni de seguimiento. Andoit guarda en tu navegador la sesión, el idioma, los ajustes, los diseños y, si la conectas, la clave de tu IA. Es necesario para que funcione y puedes borrarlo desde el navegador.
+No usamos cookies de publicidad ni de seguimiento. Andoit guarda en tu navegador la sesión, el idioma, los ajustes, los diseños, los proyectos recientes y, si la conectas, la clave de tu IA. Es necesario para que funcione y puedes borrarlo desde el navegador.
 # Seguridad
 La conexión va cifrada y la base de datos limita lo que puede hacer cada usuario. Ningún sistema es infalible. Si hubiera un incidente que te afectara, avisaríamos a la autoridad y a ti como exija la ley.
 # Cambios e idiomas

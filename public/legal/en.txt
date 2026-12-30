@@ -44,7 +44,7 @@ You can also complain to the Spanish Data Protection Agency (www.aepd.es) or to 
 # Minors
 Accounts are only for people aged 18 or over. If you know that a minor has one, write to us and we will delete it.
 # Data in your browser
-We use no advertising or tracking cookies. Andoit stores in your browser your session, language, settings, designs and, if you connect it, your AI key. This is necessary for it to work, and you can clear it from the browser.
+We use no advertising or tracking cookies. Andoit stores in your browser your session, language, settings, designs, recent projects and, if you connect it, your AI key. This is necessary for it to work, and you can clear it from the browser.
 # Security
 The connection is encrypted and the database limits what each user can do. No system is infallible. If an incident affected you, we would notify the authority and you as the law requires.
 # Changes and languages

@@ -24,12 +24,13 @@ async function page() {
   if ((m = /^\/messages\/([a-f0-9]{16})$/.exec(path))) { const c = await C.call('chat', { pid: m[1] }); user.unread = (await C.call('unread')).unread; return H.chatPage({ ...o, ...c }); }
   if ((m = /^\/c\/([a-f0-9]{12})\/people$/.exec(path))) { const { c, members } = await C.call('people', { id: m[1] }); return H.membersPage({ ...o, c, members }); }
   if ((m = /^\/c\/([a-f0-9]{12})$/.exec(path))) {
-    const c = C.full(await C.call('project', { id: m[1] })), g = c.group; shown = c;
-    return P.campaignPage(c, { ...o, origin: '', url: C.pageOf(c.id), organizer: '', notice: '', vote: c.vote && { key: '', said: c.vote.said }, manage: c.manage && { ...c.manage, untold: [], link: true },
+    const c = C.full(await C.call('project', { id: m[1] })), g = c.group; shown = c; seen('c', c.id, c.name); if (q.get('s') === '1' && g.role !== 'owner') sharedWithMe(c.id, c.name); if (q.has('s')) { q.delete('s'); history.replaceState(null, '', '?' + q.toString().replaceAll('%2F', '/') + location.hash); }
+    return P.campaignPage(c, { ...o, origin: '', url: C.pageOf(c.id) + '&s=1', organizer: '', notice: '', vote: c.vote && { key: '', said: c.vote.said }, manage: c.manage && { ...c.manage, untold: [], link: true },
       group: { ...g, user, comments: g.comments.map((k) => ({ ...k, uid: k.pid, author: k.pid ? { pid: k.pid, name: k.name, photo: g.faces[k.pid] || '' } : null })) } });
   }
   return P.messagePage(t('Página no encontrada.'), l, false);
 }
+import { menu, seen, sharedWithMe } from './menu.js';
 let shown = null, html;
 try { html = await page(); } catch (e) { html = P.messagePage(t(e.message), l, false); if (!/\.$/.test(e.message)) console.error(e); }
 if (html) {
@@ -43,5 +44,8 @@ if (html) {
   if (d.querySelector('meta[name=robots]')) document.head.append(d.querySelector('meta[name=robots]'));
   // site.js y viewer.js usan esto en lugar de pedir los datos al servidor.
   globalThis.andoit = { link, project: shown, post: async (a, b) => { try { return await C.cloudApi(a, b); } catch (e) { throw new Error(t(e.message)); } } };
+  const ui = menu({ app: './', page: (p) => link(p + '?lang=' + l), lang: (x) => { const s = new URLSearchParams(location.search); s.set('lang', x); location.search = s; }, account: async () => { if (!C.signedIn()) return null; const [x, a] = await Promise.all([C.me(), C.call('account')]); return { saved: x.projects || [], owned: a.owned }; } });
+  const top = document.querySelector('nav.top'); if (top) { top.prepend(ui.bars); top.querySelector('.brand').href = '../'; const u = top.lastElementChild; u.before(ui.help); }
+  if (document.getElementById('v')) { const b = ui.back('a'); b.href = link('/projects?lang=' + l); document.getElementById('v').parentElement.append(b); }
   await import('./site.js'); if (document.getElementById('v')) import('./viewer.js'); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

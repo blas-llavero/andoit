@@ -5,22 +5,23 @@
 <script type="importmap">{"imports":{"node:fs":"./shim.js","node:path":"./shim.js","node:async_hooks":"./shim.js"}}</script></head>
 <body>
 <aside>
-  <header><p class="brand">Andoit</p><div class="row"><button type="button" id="setbtn" class="alt" data-t="Ajustes"></button><button type="button" id="mebtn" class="alt"></button></div><div id="memenu" hidden></div></header>
-  <div class="row"><button type="button" id="aibtn"></button><a class="btn alt" id="explore" href="/projects" data-t="Ver proyectos"></a></div>
-  <div class="country"><label for="country" data-t="País de compra"></label><select id="country"></select></div>
+  <header><div class="row" id="topl"></div><div class="row" id="topr"><button type="button" id="mebtn" class="alt"></button></div><div id="memenu" hidden></div></header>
+  <h1 class="appname">Andoit</h1>
+  <form id="find" class="beside"><label for="q" class="sr" data-t="Buscar proyectos"></label><input id="q" type="search" data-ph="Buscar proyectos" maxlength="60" enterkeyhint="search"><button class="alt" data-t="Buscar proyectos"></button></form>
   <form id="form">
     <label for="text" data-t="¿Qué quieres construir?"></label>
-    <textarea id="text" rows="3" maxlength="2000"></textarea>
+    <div class="beside"><textarea id="text" rows="3" maxlength="2000"></textarea><button id="go"></button></div>
     <div class="row" id="examples"></div>
-    <button id="go"></button>
   </form>
+  <div class="country"><label for="country" data-t="País de compra"></label><select id="country"></select></div>
+  <div class="row"><button type="button" id="aibtn"></button></div>
   <p id="msg" role="status"></p>
   <div id="linkbar" hidden></div>
   <section id="list"></section>
   <section id="detail" hidden></section>
 </aside>
 <div id="stage"><canvas id="cv" aria-label="Vista 3D de los componentes"></canvas>
-  <button id="spin" class="alt" hidden></button>
+  <button id="spin" class="alt" hidden></button><span id="backbox"></span>
   <div id="modes"><button id="ar" hidden data-t="Realidad mixta"></button><button id="vr" class="alt" hidden data-t="Realidad virtual"></button><p id="xrmsg"></p></div>
   <div id="camtip" hidden><p data-t="Mueve el móvil para mirar a tu alrededor y toca una pieza para verla de cerca."></p><button type="button" id="camend" class="alt" data-t="Salir"></button></div>
 </div>
